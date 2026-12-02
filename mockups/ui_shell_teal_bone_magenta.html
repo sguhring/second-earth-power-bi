@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI shell mockup</title>
+<style>
+body{margin:0;background:#dcd6c6;color:#0E3B2E;font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}
+h2{font-size:17px;font-weight:600;margin:36px 0 8px}
+p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#3d5a50;max-width:900px}
+svg{width:100%;height:auto;display:block;border:1px solid #b9b3a3}
+text{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>UI shell: deep teal, bone, magenta</h1>
+<p>Structure only. Dashed boxes are slots for visuals; their content is decided later. Bone is the page, deep teal is ink and the rail, magenta marks exactly one thing per page: where you are and the one number or action that matters.</p>
+<h2>1 · Census</h2><svg id="P1" viewBox="0 0 1920 1080" role="img" aria-label="Census UI shell"></svg>
+<h2>2 · Shortlist</h2><svg id="P2" viewBox="0 0 1920 1080" role="img" aria-label="Shortlist UI shell"></svg>
+<h2>3 · How sure are we?</h2><svg id="P3" viewBox="0 0 1920 1080" role="img" aria-label="How sure UI shell"></svg>
+<h2>4 · Planet card</h2><svg id="P4" viewBox="0 0 1920 1080" role="img" aria-label="Planet card UI shell"></svg>
+<h2>Components and states</h2><svg id="K" viewBox="0 0 1920 520" role="img" aria-label="Component states"></svg>
+</main>
+<script>
+const TEAL="#0E3B2E", BONE="#F8F0DC", MAG="#C2278F", PANEL="#FFFAEC", LINE="#D9CFB4", SOFT="#4E6B60", RAILSUB="#B9CFC4", RAILLINE="#27564A", SLOT="#EFE6CE";
+const SERIF="Georgia, 'Times New Roman', serif";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const R=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${o.rx??0}" ${o.s?`stroke="${o.s}" stroke-width="${o.sw??1}"`:""} ${o.dash?`stroke-dasharray="${o.dash}"`:""}/>`;
+const T=(x,y,z,t,f,o={})=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="${o.a??"start"}" font-weight="${o.w??400}" font-family="${o.ff??"Segoe UI, system-ui, sans-serif"}" ${o.ls?`letter-spacing="${o.ls}"`:""}>${esc(t)}</text>`;
+const L=(x1,y1,x2,y2,c,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${o.sw??1}" ${o.cap?`stroke-linecap="${o.cap}"`:""}/>`;
+const C=(x,y,r,f,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o.s?`stroke="${o.s}" stroke-width="${o.sw??2}"`:""}/>`;
+const slot=(x,y,w,h,title,note)=>R(x,y,w,h,PANEL,{rx:6,s:LINE})+T(x+24,y+38,19,title,TEAL,{w:600})+R(x+24,y+58,w-48,h-82,SLOT,{rx:4,s:"#C9BE9F",dash:"6 6"})+T(x+w/2,y+58+(h-82)/2+5,15,note,SOFT,{a:"middle"});
+const PAGES=["Census","Shortlist","How sure are we?"];
+
+function shell(active,eyebrow,l1,l2,sub,controls){
+  let s=R(0,0,1920,1080,BONE)+R(0,0,264,1080,TEAL);
+  s+=T(32,64,26,"Second Earth",BONE,{ff:SERIF})+T(32,90,14,"Telescope target selection",RAILSUB)+L(32,116,232,116,RAILLINE);
+  PAGES.forEach((n,i)=>{const y=168+i*56,on=i===active;
+    if(on) s+=R(0,y-34,264,52,"#174A3B")+R(0,y-34,6,52,MAG);
+    s+=T(32,y,14,"0"+(i+1),on?"#F4A6DA":RAILSUB)+T(66,y,17,n,on?BONE:RAILSUB,{w:on?600:400});});
+  if(active===3) s+=R(0,326,264,52,"#174A3B")+R(0,326,6,52,MAG)+T(32,360,14,"↳",'#F4A6DA')+T(66,360,17,"Planet card",BONE,{w:600});
+  s+=L(32,412,232,412,RAILLINE)+(controls||"");
+  s+=L(32,960,232,960,RAILLINE)+T(32,992,13,"NASA Exoplanet Archive",RAILSUB)+T(32,1012,13,"Frozen 15 Nov 2026",RAILSUB)+T(32,1032,13,"6,470 planets",RAILSUB);
+  s+=T(312,62,14,eyebrow,MAG,{w:600})+T(312,112,44,l1,TEAL,{ff:SERIF})+T(312,164,44,l2,SOFT,{ff:SERIF})+(sub?T(312,200,16,sub,SOFT):"");
+  return s;
+}
+const ctlTitle=(y,t)=>T(32,y,13,t,RAILSUB);
+const radio=(y,items)=>items.map((n,i)=>C(42,y+i*38-5,8,"none",{s:i?RAILSUB:"#F4A6DA"})+(i?"":C(42,y-5,4,"#F4A6DA"))+T(64,y+i*38,16,n,i?RAILSUB:BONE,{w:i?400:600})).join("");
+const next=(label)=>R(1548,1000,324,52,MAG,{rx:6})+T(1710,1033,17,label,"#FFFFFF",{a:"middle",w:600});
+const foot=(t)=>T(312,1033,15,t,SOFT);
+
+(function(){
+  let s=shell(0,"01  CENSUS  ·  for everyone","6,470 planets, found in 34 years.","Eighteen of them might be like Earth.","",ctlTitle(448,"Discovery era")+radio(486,["All years","Early ground surveys","Kepler era","TESS era"]));
+  [["6,470","planets"],["4,862","host stars"],["1,073","stars with several planets"],["541","within 100 light-years"],["18","might be like Earth"]].forEach((k,i)=>{const x=312+i*312,last=i===4;
+    s+=(i?L(x-24,224,x-24,286,LINE):"")+T(x,262,38,k[0],last?MAG:TEAL,{ff:SERIF})+T(x,286,15,k[1],SOFT);});
+  s+=slot(296,312,980,340,"When were they found?","hero visual · widest slot")+slot(1292,312,580,340,"How were they found?","supporting visual");
+  s+=slot(296,668,620,308,"What kinds of worlds?","supporting visual")+slot(932,668,460,308,"How few are like Earth?","supporting visual");
+  s+=R(1408,668,464,308,TEAL,{rx:6})+T(1436,716,13,"THE TAKEAWAY",'#F4A6DA',{w:600});
+  ["188 planets sit in a habitable","zone. None of the 81 around","Sun-like stars is rocky-sized."].forEach((t,i)=>s+=T(1436,762+i*34,23,t,BONE,{ff:SERIF}));
+  s+=T(1436,900,15,"One dark panel per page holds the single",RAILSUB)+T(1436,922,15,"sentence a reader should leave with.",RAILSUB);
+  s+=foot("Hover any mark for detail. Use the era filter on the left to replay the story.")+next("See the shortlist  →");
+  document.getElementById("P1").innerHTML=s;
+})();
+(function(){
+  let s=shell(1,"02  SHORTLIST  ·  for the board","Eighteen worlds pass the test.","Ten of them almost certainly.","Earth-like = rocky size, inside the star's habitable zone, not disputed.",ctlTitle(448,"Rank by")+radio(486,["Confidence-weighted","Cautious","Central"])+T(32,628,13,"Changes the order, never the list.",RAILSUB));
+  s+=R(296,224,1576,752,PANEL,{rx:6,s:LINE})+T(320,262,19,"Most to least suitable",TEAL,{w:600})+T(1848,262,14,"one row per planet · right-click a row for its card",SOFT,{a:"end"});
+  [["#",320],["Planet",372],["Distance",640],["Score",770],["Likely Earth-like",920],["Caveat",1090],["Similarity with its uncertainty band",1330]].forEach(h=>s+=T(h[1],300,13,h[0],SOFT));
+  s+=L(320,312,1848,312,TEAL,{sw:1.5});
+  for(let i=0;i<18;i++){const y=312+i*36; if(i===0) s+=R(308,y+1,1552,35,"#F9E3F1");
+    s+=L(320,y+36,1848,y+36,LINE)+T(320,y+24,16,i+1,i===0?MAG:TEAL,{w:600})+R(372,y+11,150+((i*37)%70),12,i===0?TEAL:"#C9BE9F",{rx:2})+R(640,y+11,60,12,"#DDD3B8",{rx:2})+R(770,y+11,110-i*4,12,"#DDD3B8",{rx:2})+R(920,y+11,70,12,"#DDD3B8",{rx:2})+(i%3?R(1090,y+11,170,12,"#E6DCC2",{rx:2}):"")+R(1330,y+8,518,20,SLOT,{rx:2});}
+  s+=T(1589,650,15,"band chart slot, rows aligned with the table",SOFT,{a:"middle"});
+  s+=foot("Row 1 is highlighted in magenta: the page's one accent is the top-ranked target.")+next("How sure are we?  →");
+  document.getElementById("P2").innerHTML=s;
+})();
+(function(){
+  let s=shell(2,"03  HOW SURE ARE WE?  ·  method and data gaps","Sure about size and sunlight.","Much less sure about mass.","That is why mass is not in the definition, and why every rank comes with a range.",ctlTitle(448,"Show data for")+radio(486,["All planets","Earth-like 18"]));
+  s+=slot(296,224,620,400,"The Earth-like box","definition visual")+slot(932,224,480,400,"What is really measured?","data-quality visual")+slot(1428,224,444,400,"How large are the error bars?","uncertainty visual");
+  s+=slot(296,640,700,336,"Does the ranking hold?","stability visual");
+  s+=R(1012,640,860,336,TEAL,{rx:6})+T(1040,688,13,"HOW MISSING DATA WAS HANDLED",'#F4A6DA',{w:600});
+  [["676 planets cannot be judged.","Left out, not guessed."],["A missing error bar never counts as certainty.","It gets a wide default band."],["Missing sunlight hides no candidate.","Checked for 267 planets; none qualifies."],["The dataset's certainty labels look too sure.","Only 5 of 13 have real error bars."]].forEach((r,i)=>{const y=732+i*58;
+    s+=T(1040,y,26,i+1,'#F4A6DA',{ff:SERIF})+T(1078,y-6,17,r[0],BONE,{w:600})+T(1078,y+16,15,r[1],RAILSUB);});
+  s+=foot("Four numbered rules replace a paragraph of method text.")+next("Back to the shortlist  →");
+  document.getElementById("P3").innerHTML=s;
+})();
+(function(){
+  let s=shell(3,"PLANET CARD  ·  opened from the shortlist","TRAPPIST-1 e","Rank 2 of 18. 100% likely to be Earth-like.","Orbits TRAPPIST-1, a cool M dwarf, 40.5 light-years away. Found by transit in 2017.",ctlTitle(448,"This page opens when you")+T(32,474,13,"right-click a planet.",RAILSUB));
+  s+=R(1708,36,164,44,PANEL,{rx:6,s:TEAL})+T(1790,65,16,"←  Back",TEAL,{a:"middle",w:600});
+  s+=R(296,224,420,400,PANEL,{rx:6,s:LINE})+T(320,262,19,"Measured values",TEAL,{w:600});
+  [["Radius","0.920","Earth radii"],["Mass","0.692","Earth masses"],["Sunlight","0.646","× Earth's"],["Temperature","250","K"]].forEach((r,i)=>{const y=318+i*76;s+=L(320,y-28,692,y-28,LINE)+T(320,y,15,r[0],SOFT)+T(560,y+8,34,r[1],TEAL,{ff:SERIF,a:"end"})+T(574,y,15,r[2],SOFT)+R(320,y+16,150,10,"#E6DCC2",{rx:2});});
+  s+=slot(732,224,560,400,"Where in the habitable zone?","position visual")+slot(1308,224,564,400,"Compared with Earth","comparison visual");
+  s+=slot(296,640,780,336,"How certain is it?","certainty visual")+slot(1092,640,780,336,"The TRAPPIST-1 system","sibling planets");
+  s+=foot("Same frame as the other pages, so the card reads as part of the report, not a pop-up.");
+  document.getElementById("P4").innerHTML=s;
+})();
+(function(){
+  let s=R(0,0,1920,520,BONE);
+  s+=T(48,56,19,"Navigation",TEAL,{w:600});
+  s+=R(48,76,264,196,TEAL,{rx:6})+R(48,92,264,52,"#174A3B")+R(48,92,6,52,MAG)+T(80,126,14,"02",'#F4A6DA')+T(114,126,17,"Selected",BONE,{w:600})+T(80,182,14,"03",RAILSUB)+T(114,182,17,"Resting",RAILSUB)+R(56,206,248,48,"#123F32",{rx:4,s:"#F4A6DA",sw:2})+T(80,238,14,"01",RAILSUB)+T(114,238,17,"Keyboard focus",BONE);
+  s+=T(380,56,19,"Buttons",TEAL,{w:600});
+  s+=R(380,84,260,52,MAG,{rx:6})+T(510,117,17,"Primary, one per page","#fff",{a:"middle",w:600})+R(380,152,260,52,PANEL,{rx:6,s:TEAL})+T(510,185,17,"Secondary",TEAL,{a:"middle",w:600})+R(380,220,260,52,"#A11F77",{rx:6})+T(510,253,17,"Primary, hover","#fff",{a:"middle",w:600});
+  s+=T(710,56,19,"Panels",TEAL,{w:600});
+  s+=R(710,76,300,196,PANEL,{rx:6,s:LINE})+T(734,114,17,"Standard panel",TEAL,{w:600})+T(734,140,14,"Lighter than the page, hairline edge",SOFT)+R(1030,76,300,196,TEAL,{rx:6})+T(1054,114,13,"TAKEAWAY PANEL",'#F4A6DA',{w:600})+T(1054,150,20,"One per page, for the",BONE,{ff:SERIF})+T(1054,178,20,"sentence to remember.",BONE,{ff:SERIF});
+  s+=T(1400,56,19,"Type",TEAL,{w:600});
+  s+=T(1400,112,40,"Headline 32 pt",TEAL,{ff:SERIF})+T(1400,152,26,"Key figure 20 pt",TEAL,{ff:SERIF})+T(1400,190,19,"Panel title 14 pt semibold",TEAL,{w:600})+T(1400,220,16,"Body and labels 12 pt",SOFT)+T(1400,250,13,"EYEBROW 10 PT",MAG,{w:600});
+  s+=T(48,336,19,"Colour roles",TEAL,{w:600});
+  [["Bone",BONE,"page","#F8F0DC"],["Panel",PANEL,"panels","#FFFAEC"],["Deep teal",TEAL,"rail, text, takeaway","#0E3B2E"],["Soft teal",SOFT,"secondary text","#4E6B60"],["Magenta",MAG,"the one accent","#C2278F"],["Rule",LINE,"hairlines","#D9CFB4"]].forEach((c,i)=>{const x=48+i*300;
+    s+=R(x,360,268,72,c[1],{rx:6,s:LINE})+T(x,460,16,c[0],TEAL,{w:600})+T(x,484,14,c[2]+" · "+c[3],SOFT);});
+  document.getElementById("K").innerHTML=s;
+})();
+</script></body></html>

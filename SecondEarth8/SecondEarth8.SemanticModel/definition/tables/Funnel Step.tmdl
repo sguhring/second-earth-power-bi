@@ -1,0 +1,31 @@
+table 'Funnel Step'
+	lineageTag: 88237e8f-2e4f-4ec1-aaac-cd6fdf4f7773
+
+	column Step
+		lineageTag: 3860ac28-58a5-4bb7-9fcc-6e7068a6d3c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: StepOrder
+
+	column StepOrder
+		lineageTag: 6cb5aa3e-f9be-4722-a6d8-145a7748f767
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StepOrder]
+
+	partition 'Funnel Step' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Step", STRING, "StepOrder", INTEGER,
+				    {
+				        { "All planets", 1 },
+				        { "Enough data", 2 },
+				        { "Habitable", 3 },
+				        { "Rocky size", 4 },
+				        { "Earth-like", 5 },
+				        { "At least 90% likely", 6 }
+				    }
+				)
+

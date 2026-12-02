@@ -1,0 +1,27 @@
+table 'Earth Compare'
+	lineageTag: 02d4c4d2-4d0b-41b3-8255-7175213fc454
+
+	column Metric
+		lineageTag: 44ca08aa-722f-47f1-a951-16c3a9668898
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: MetricOrder
+
+	column MetricOrder
+		lineageTag: ec30204a-7685-4fd8-b723-d93b9b233484
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MetricOrder]
+
+	partition 'Earth Compare' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Metric", STRING, "MetricOrder", INTEGER,
+				    {
+				        { "Radius", 1 }, { "Mass", 2 }, { "Insolation", 3 },
+				        { "Equilibrium temp.", 4 }, { "Orbital period", 5 }
+				    }
+				)
+

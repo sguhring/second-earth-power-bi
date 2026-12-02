@@ -1,0 +1,73 @@
+table System
+	lineageTag: 7bbce54a-a651-4090-a311-2143a8b7aec0
+
+	column 'Sys Key'
+		lineageTag: bfdb72a3-0002-45bf-8cc5-88ca6f0ea2ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys Key]
+
+	column 'Sys Name'
+		lineageTag: ba709c5e-5d69-4c2e-a9d0-f54bf6f4f3f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys Name]
+
+	column 'Sys StarKey'
+		lineageTag: 0884f921-0f7e-4171-927e-617441dfdea0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys StarKey]
+
+	column 'Sys Letter'
+		lineageTag: 11c8469b-b61b-4b97-90c9-1b29d3057aa8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys Letter]
+
+	column 'Sys Position Value'
+		lineageTag: 56b57110-2df3-4b98-8179-74315dc9a264
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys Position Value]
+
+	column 'Sys RadiusValue'
+		lineageTag: da6bd4f8-53bf-4598-ba98-e80cef97bccd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys RadiusValue]
+
+	column 'Sys SunValue'
+		lineageTag: ba81065a-a2c5-4cbe-90ea-bffc2e56c464
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys SunValue]
+
+	column 'Sys ZoneText'
+		lineageTag: f216ffe4-6fb5-48bd-a5de-a585bad9cdb3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys ZoneText]
+
+	column 'Sys SizeText'
+		lineageTag: 35254e2c-d099-46e3-8b82-8842b432a7d5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sys SizeText]
+
+	partition System = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    FactPlanet,
+				    "Sys Key", FactPlanet[PlanetKey],
+				    "Sys Name", FactPlanet[PlanetName],
+				    "Sys StarKey", FactPlanet[StarKey],
+				    "Sys Letter", FactPlanet[PlanetLetter],
+				    "Sys Position Value", IF ( FactPlanet[HZPosition] < 1000, FactPlanet[HZPosition] ),
+				    "Sys RadiusValue", FactPlanet[RadiusEarth],
+				    "Sys SunValue", FactPlanet[Insolation],
+				    "Sys ZoneText", FactPlanet[HZStatus],
+				    "Sys SizeText", FactPlanet[SizeClass]
+				)
+

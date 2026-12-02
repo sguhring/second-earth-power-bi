@@ -1,0 +1,3497 @@
+{
+  "name": "SecondEarth",
+  "compatibilityLevel": 1605,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": false,
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "FactPlanet",
+        "columns": [
+          {
+            "name": "PlanetKey",
+            "dataType": "int64",
+            "sourceColumn": "PlanetKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlanetName",
+            "dataType": "string",
+            "sourceColumn": "PlanetName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarKey",
+            "dataType": "int64",
+            "sourceColumn": "StarKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DiscoveryKey",
+            "dataType": "int64",
+            "sourceColumn": "DiscoveryKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DiscoveryYear",
+            "dataType": "int64",
+            "sourceColumn": "DiscoveryYear",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlanetLetter",
+            "dataType": "string",
+            "sourceColumn": "PlanetLetter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsControversial",
+            "dataType": "boolean",
+            "sourceColumn": "IsControversial",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitalPeriodDays",
+            "dataType": "double",
+            "sourceColumn": "OrbitalPeriodDays",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitalPeriodDaysUpper",
+            "dataType": "double",
+            "sourceColumn": "OrbitalPeriodDaysUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitalPeriodDaysLower",
+            "dataType": "double",
+            "sourceColumn": "OrbitalPeriodDaysLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitDistanceAU",
+            "dataType": "double",
+            "sourceColumn": "OrbitDistanceAU",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitDistanceAUUpper",
+            "dataType": "double",
+            "sourceColumn": "OrbitDistanceAUUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitDistanceAULower",
+            "dataType": "double",
+            "sourceColumn": "OrbitDistanceAULower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RadiusEarth",
+            "dataType": "double",
+            "sourceColumn": "RadiusEarth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RadiusEarthUpper",
+            "dataType": "double",
+            "sourceColumn": "RadiusEarthUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RadiusEarthLower",
+            "dataType": "double",
+            "sourceColumn": "RadiusEarthLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RadiusSource",
+            "dataType": "string",
+            "sourceColumn": "RadiusSource",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MassEarth",
+            "dataType": "double",
+            "sourceColumn": "MassEarth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MassEarthUpper",
+            "dataType": "double",
+            "sourceColumn": "MassEarthUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MassEarthLower",
+            "dataType": "double",
+            "sourceColumn": "MassEarthLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MassType",
+            "dataType": "string",
+            "sourceColumn": "MassType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MassSource",
+            "dataType": "string",
+            "sourceColumn": "MassSource",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Eccentricity",
+            "dataType": "double",
+            "sourceColumn": "Eccentricity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EccentricityUpper",
+            "dataType": "double",
+            "sourceColumn": "EccentricityUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EccentricityLower",
+            "dataType": "double",
+            "sourceColumn": "EccentricityLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Insolation",
+            "dataType": "double",
+            "sourceColumn": "Insolation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InsolationUpper",
+            "dataType": "double",
+            "sourceColumn": "InsolationUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InsolationLower",
+            "dataType": "double",
+            "sourceColumn": "InsolationLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InsolationSource",
+            "dataType": "string",
+            "sourceColumn": "InsolationSource",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EquilibriumTempK",
+            "dataType": "double",
+            "sourceColumn": "EquilibriumTempK",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EquilibriumTempKUpper",
+            "dataType": "double",
+            "sourceColumn": "EquilibriumTempKUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EquilibriumTempKLower",
+            "dataType": "double",
+            "sourceColumn": "EquilibriumTempKLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SnapshotDate",
+            "dataType": "string",
+            "sourceColumn": "SnapshotDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZStatus",
+            "dataType": "string",
+            "sourceColumn": "HZStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZPosition",
+            "dataType": "double",
+            "sourceColumn": "HZPosition",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZCertainty",
+            "dataType": "string",
+            "sourceColumn": "HZCertainty",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SizeBasis",
+            "dataType": "string",
+            "sourceColumn": "SizeBasis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SizeClass",
+            "dataType": "string",
+            "sourceColumn": "SizeClass",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RockyCertainty",
+            "dataType": "string",
+            "sourceColumn": "RockyCertainty",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsBaselineCandidate",
+            "dataType": "boolean",
+            "sourceColumn": "IsBaselineCandidate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CandidateConfidence",
+            "dataType": "string",
+            "sourceColumn": "CandidateConfidence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EarthSimilarity",
+            "dataType": "double",
+            "sourceColumn": "EarthSimilarity",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Box Group",
+            "dataType": "string",
+            "expression": [
+              "SWITCH (",
+              "    TRUE (),",
+              "    FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\" && FactPlanet[IsControversial] = FALSE (), \"Earth-like\",",
+              "    FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\", \"Disputed (watch list)\",",
+              "    FactPlanet[HZCertainty] IN { \"Entirely in zone\", \"Partly in zone\" }",
+              "        && FactPlanet[RockyCertainty] IN { \"Entirely rocky size\", \"Partly rocky size\" }, \"Near miss: error bars reach the box\",",
+              "    \"Other planets\"",
+              ")"
+            ],
+            "summarizeBy": "none",
+            "sortByColumn": "Box Group Order"
+          },
+          {
+            "type": "calculated",
+            "name": "Box Group Order",
+            "dataType": "int64",
+            "expression": [
+              "SWITCH (",
+              "    TRUE (),",
+              "    FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\" && FactPlanet[IsControversial] = FALSE (), 4,",
+              "    FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\", 3,",
+              "    FactPlanet[HZCertainty] IN { \"Entirely in zone\", \"Partly in zone\" }",
+              "        && FactPlanet[RockyCertainty] IN { \"Entirely rocky size\", \"Partly rocky size\" }, 2,",
+              "    1",
+              ")"
+            ],
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactPlanet",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"FactPlanet.csv\"), [Delimiter=\",\", Columns=42, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Infinity = Table.TransformColumns(Blanks, {{\"HZPosition\", each if _ = \"inf\" then #infinity else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Infinity, {{\"PlanetKey\", Int64.Type}, {\"PlanetName\", type text}, {\"StarKey\", Int64.Type}, {\"DiscoveryKey\", Int64.Type}, {\"DiscoveryYear\", Int64.Type}, {\"PlanetLetter\", type text}, {\"IsControversial\", type logical}, {\"OrbitalPeriodDays\", type number}, {\"OrbitalPeriodDaysUpper\", type number}, {\"OrbitalPeriodDaysLower\", type number}, {\"OrbitDistanceAU\", type number}, {\"OrbitDistanceAUUpper\", type number}, {\"OrbitDistanceAULower\", type number}, {\"RadiusEarth\", type number}, {\"RadiusEarthUpper\", type number}, {\"RadiusEarthLower\", type number}, {\"RadiusSource\", type text}, {\"MassEarth\", type number}, {\"MassEarthUpper\", type number}, {\"MassEarthLower\", type number}, {\"MassType\", type text}, {\"MassSource\", type text}, {\"Eccentricity\", type number}, {\"EccentricityUpper\", type number}, {\"EccentricityLower\", type number}, {\"Insolation\", type number}, {\"InsolationUpper\", type number}, {\"InsolationLower\", type number}, {\"InsolationSource\", type text}, {\"EquilibriumTempK\", type number}, {\"EquilibriumTempKUpper\", type number}, {\"EquilibriumTempKLower\", type number}, {\"SnapshotDate\", type text}, {\"HZStatus\", type text}, {\"HZPosition\", type number}, {\"HZCertainty\", type text}, {\"SizeBasis\", type text}, {\"SizeClass\", type text}, {\"RockyCertainty\", type text}, {\"IsBaselineCandidate\", type logical}, {\"CandidateConfidence\", type text}, {\"EarthSimilarity\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rocky Min Radius",
+            "expression": [
+              "0.5"
+            ],
+            "displayFolder": "01 Settings"
+          },
+          {
+            "name": "Rocky Max Radius",
+            "expression": [
+              "1.6"
+            ],
+            "displayFolder": "01 Settings"
+          },
+          {
+            "name": "Certainty Cut-off",
+            "expression": [
+              "0.9"
+            ],
+            "displayFolder": "01 Settings",
+            "formatString": "0%"
+          },
+          {
+            "name": "Default Error Percentile",
+            "expression": [
+              "0.9"
+            ],
+            "displayFolder": "01 Settings"
+          },
+          {
+            "name": "High Similarity Cut-off",
+            "expression": [
+              "0.8"
+            ],
+            "displayFolder": "01 Settings"
+          },
+          {
+            "name": "Planets",
+            "expression": [
+              "COUNTROWS ( FactPlanet )"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Host Stars",
+            "expression": [
+              "DISTINCTCOUNT ( FactPlanet[StarKey] )"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Multi-planet Systems",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER ( VALUES ( FactPlanet[StarKey] ), CALCULATE ( COUNTROWS ( FactPlanet ) ) >= 2 )",
+              ") + 0"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Disputed Planets",
+            "expression": [
+              "CALCULATE ( [Planets], FactPlanet[IsControversial] = TRUE () ) + 0"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Planets Within 100 ly",
+            "expression": [
+              "CALCULATE ( [Planets], DimStar[DistanceLy] > 0 && DimStar[DistanceLy] <= 100 ) + 0"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Nearest Distance (ly)",
+            "expression": [
+              "MINX ( FactPlanet, RELATED ( DimStar[DistanceLy] ) )"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "0.0\" ly\""
+          },
+          {
+            "name": "Median Distance (ly)",
+            "expression": [
+              "MEDIANX (",
+              "    FILTER ( FactPlanet, NOT ISBLANK ( RELATED ( DimStar[DistanceLy] ) ) ),",
+              "    RELATED ( DimStar[DistanceLy] )",
+              ")"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "0.0\" ly\""
+          },
+          {
+            "name": "Planets Cumulative",
+            "expression": [
+              "VAR _y = MAX ( DimYear[Year] )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _y ),",
+              "        CALCULATE ( [Planets], REMOVEFILTERS ( DimYear ), DimYear[Year] <= _y )",
+              "    )"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Share of Planets",
+            "expression": [
+              "DIVIDE ( [Planets], CALCULATE ( [Planets], REMOVEFILTERS ( DimDiscovery ) ) )"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Snapshot Date Text",
+            "expression": [
+              "VAR _d = CALCULATE ( FIRSTNONBLANK ( FactPlanet[SnapshotDate], 1 ), REMOVEFILTERS () )",
+              "RETURN IF ( ISTEXT ( _d ), _d, FORMAT ( _d, \"d mmm yyyy\" ) )"
+            ],
+            "displayFolder": "02 Census"
+          },
+          {
+            "name": "Census Headline",
+            "expression": [
+              "VAR _n = [Planets]",
+              "VAR _methods = ADDCOLUMNS ( VALUES ( DimDiscovery[DiscoveryMethod] ), \"@n\", [Planets] )",
+              "VAR _top = TOPN ( 1, _methods, [@n], DESC )",
+              "VAR _topName = CONCATENATEX ( _top, DimDiscovery[DiscoveryMethod], \" and \" )",
+              "VAR _topShare = DIVIDE ( MAXX ( _top, [@n] ), _n )",
+              "RETURN",
+              "    FORMAT ( _n, \"#,0\" ) & \" planets orbit \" & FORMAT ( [Host Stars], \"#,0\" ) & \" stars, and \"",
+              "        & FORMAT ( [Multi-planet Systems], \"#,0\" ) & \" of those stars have more than one. \"",
+              "        & _topName & \" found \" & FORMAT ( _topShare, \"0%\" ) & \" of them.\""
+            ],
+            "displayFolder": "02 Census"
+          },
+          {
+            "name": "Discovery Timeline Text",
+            "expression": [
+              "VAR _years = ADDCOLUMNS ( VALUES ( DimYear[Year] ), \"@n\", [Planets] )",
+              "VAR _peak = TOPN ( 1, _years, [@n], DESC )",
+              "VAR _peakYear = MAXX ( _peak, DimYear[Year] )",
+              "VAR _peakN = MAXX ( _peak, [@n] )",
+              "VAR _peakTransit =",
+              "    CALCULATE ( [Planets], DimYear[Year] = _peakYear, DimDiscovery[DiscoveryMethod] = \"Transit\" ) + 0",
+              "VAR _kepler = DIVIDE ( CALCULATE ( [Planets], DimDiscovery[Mission] IN { \"Kepler\", \"K2\" } ), [Planets] )",
+              "VAR _tess = DIVIDE ( CALCULATE ( [Planets], DimDiscovery[Mission] = \"TESS\" ), [Planets] )",
+              "RETURN",
+              "    \"The record year was \" & _peakYear & \": \" & FORMAT ( _peakN, \"#,0\" ) & \" planets, \"",
+              "        & FORMAT ( _peakTransit, \"#,0\" ) & \" of them by transit. The Kepler and K2 missions found \"",
+              "        & FORMAT ( _kepler, \"0%\" ) & \" of all planets, TESS \" & FORMAT ( _tess, \"0%\" ) & \".\""
+            ],
+            "displayFolder": "02 Census"
+          },
+          {
+            "name": "Habitable Zone Text",
+            "expression": [
+              "VAR _inZone = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\" ) + 0",
+              "VAR _inZoneG = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", DimStar[SpectralClass] = \"G\" ) + 0",
+              "VAR _rocky = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", FactPlanet[SizeClass] = \"Rocky\" ) + 0",
+              "VAR _rockyG =",
+              "    CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", FactPlanet[SizeClass] = \"Rocky\", DimStar[SpectralClass] = \"G\" ) + 0",
+              "VAR _rockyMK =",
+              "    CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", FactPlanet[SizeClass] = \"Rocky\", DimStar[SpectralClass] IN { \"M\", \"K\" } ) + 0",
+              "RETURN",
+              "    _inZone & \" planets sit in their star's habitable zone, \" & _inZoneG & \" of them around Sun-like G stars. \"",
+              "        & IF ( _rockyG = 0, \"None of those \" & _inZoneG & \" is rocky-sized: the \", _rockyG & \" of those are rocky-sized; the \" )",
+              "        & _rocky & \" rocky-sized ones \" & IF ( _rockyMK = _rocky, \"all orbit\", \"mostly orbit\" ) & \" cooler M and K dwarfs.\""
+            ],
+            "displayFolder": "02 Census"
+          },
+          {
+            "name": "Funnel Count",
+            "expression": [
+              "VAR _step = SELECTEDVALUE ( 'Funnel Step'[StepOrder] )",
+              "VAR _known =",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        NOT ISBLANK ( FactPlanet[RadiusEarth] )",
+              "            && NOT ISBLANK ( FactPlanet[Insolation] )",
+              "            && NOT ISBLANK ( RELATED ( DimStar[HZInnerFlux] ) )",
+              "    )",
+              "RETURN",
+              "    SWITCH (",
+              "        _step,",
+              "        1, [Planets],",
+              "        2, COUNTROWS ( _known ),",
+              "        3, COUNTROWS ( FILTER ( _known, FactPlanet[HZStatus] = \"In zone\" ) ),",
+              "        4, COUNTROWS ( FILTER ( _known, FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\" ) ),",
+              "        5, [Earth-like Planets],",
+              "        6, [Earth-like Planets Sure]",
+              "    )"
+            ],
+            "displayFolder": "02 Census",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Earth-like Planets",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        FactPlanet[HZStatus] = \"In zone\"",
+              "            && FactPlanet[SizeClass] = \"Rocky\"",
+              "            && FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              ") + 0"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Is Earth-like",
+            "expression": [
+              "HASONEVALUE ( FactPlanet[PlanetKey] ) && [Earth-like Planets] = 1"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Earth-like Planets All",
+            "expression": [
+              "CALCULATE ( [Earth-like Planets], REMOVEFILTERS () )"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Earth-like Planets Sure",
+            "expression": [
+              "VAR _pool =",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        FactPlanet[HZStatus] = \"In zone\"",
+              "            && FactPlanet[SizeClass] = \"Rocky\"",
+              "            && FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              "RETURN",
+              "    COUNTROWS ( FILTER ( _pool, [P Earth-like] >= [Certainty Cut-off] ) ) + 0"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Earth-like Planets Sure All",
+            "expression": [
+              "CALCULATE ( [Earth-like Planets Sure], REMOVEFILTERS () )"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Share Mass Not Measured",
+            "expression": [
+              "VAR _all = ALL ( FactPlanet )",
+              "VAR _notMeasured =",
+              "    FILTER (",
+              "        _all,",
+              "        NOT ISBLANK ( FactPlanet[MassEarth] )",
+              "            && ( FactPlanet[MassSource] <> \"Measured\"",
+              "                || FactPlanet[MassType] IN { \"Msini\", \"Msin(i)/sin(i)\" } )",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( COUNTROWS ( _notMeasured ), COUNTROWS ( _all ) )"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Definition Text",
+            "expression": [
+              "\"Earth-like means all three: (1) rocky size, \" & FORMAT ( [Rocky Min Radius], \"0.0\" ) & \" to \"",
+              "    & FORMAT ( [Rocky Max Radius], \"0.0\" ) & \" Earth radii; (2) inside its star's conservative habitable zone, \"",
+              "    & \"between the runaway-greenhouse and maximum-greenhouse limits; (3) not disputed in the archive. \"",
+              "    & \"Mass is not used, because \" & FORMAT ( [Share Mass Not Measured], \"0%\" )",
+              "    & \" of masses are estimates, limits or minimum masses.\""
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Eligibility Text",
+            "expression": [
+              "VAR _hz = SELECTEDVALUE ( FactPlanet[HZStatus] )",
+              "VAR _size = SELECTEDVALUE ( FactPlanet[SizeClass] )",
+              "VAR _disputed = SELECTEDVALUE ( FactPlanet[IsControversial] )",
+              "RETURN",
+              "    IF (",
+              "        HASONEVALUE ( FactPlanet[PlanetKey] ),",
+              "        SWITCH (",
+              "            TRUE (),",
+              "            [Is Earth-like], \"Meets all three Earth-like rules.\",",
+              "            _hz = \"Unknown\", \"Cannot be judged: insolation or the habitable-zone model is missing.\",",
+              "            _hz <> \"In zone\", \"Outside the habitable zone (\" & LOWER ( _hz ) & \").\",",
+              "            _size <> \"Rocky\", \"Not rocky size (\" & _size & \").\",",
+              "            _disputed, \"Disputed in the archive, so it stays on a watch list and is not ranked.\"",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "03 Earth-like definition and eligibility"
+          },
+          {
+            "name": "Planet Radius",
+            "expression": [
+              "SELECTEDVALUE ( FactPlanet[RadiusEarth] )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Planet Insolation",
+            "expression": [
+              "SELECTEDVALUE ( FactPlanet[Insolation] )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "ESI",
+            "expression": [
+              "SELECTEDVALUE ( FactPlanet[EarthSimilarity] )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0.000"
+          },
+          {
+            "name": "HZ Position",
+            "expression": [
+              "SELECTEDVALUE ( FactPlanet[HZPosition] )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Distance (ly)",
+            "expression": [
+              "IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[DistanceLy] ) ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0.0"
+          },
+          {
+            "name": "HZ Inner Flux",
+            "expression": [
+              "IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[HZInnerFlux] ) ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "HZ Outer Flux",
+            "expression": [
+              "IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[HZOuterFlux] ) ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Discovery Method",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( FactPlanet[PlanetKey] ),",
+              "    CONCATENATEX ( FactPlanet, RELATED ( DimDiscovery[DiscoveryMethod] ), \", \" )",
+              ")"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Method Colour",
+            "expression": [
+              "SWITCH (",
+              "    [Discovery Method],",
+              "    \"Transit\", \"#6F8FB0\",",
+              "    \"Radial Velocity\", \"#E5E9D5\",",
+              "    \"Microlensing\", \"#DAB593\",",
+              "    \"Imaging\", \"#96674C\",",
+              "    \"#A2C8F0\"",
+              ")"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Default Rel Error Radius",
+            "expression": [
+              "VAR _t =",
+              "    FILTER (",
+              "        ALL ( FactPlanet ),",
+              "        FactPlanet[SizeClass] = \"Rocky\"",
+              "            && FactPlanet[RadiusSource] = \"Measured\"",
+              "            && NOT ISBLANK ( FactPlanet[RadiusEarthUpper] )",
+              "            && NOT ISBLANK ( FactPlanet[RadiusEarthLower] )",
+              "            && NOT ( FactPlanet[RadiusEarthUpper] = 0 && FactPlanet[RadiusEarthLower] = 0 )",
+              "            && FactPlanet[RadiusEarth] > 0",
+              "    )",
+              "RETURN",
+              "    PERCENTILEX.INC (",
+              "        _t,",
+              "        DIVIDE ( ABS ( FactPlanet[RadiusEarthUpper] ) + ABS ( FactPlanet[RadiusEarthLower] ), 2 * FactPlanet[RadiusEarth] ),",
+              "        [Default Error Percentile]",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Default Rel Error Insolation",
+            "expression": [
+              "VAR _t =",
+              "    FILTER (",
+              "        ALL ( FactPlanet ),",
+              "        FactPlanet[SizeClass] = \"Rocky\"",
+              "            && NOT ISBLANK ( FactPlanet[InsolationUpper] )",
+              "            && NOT ISBLANK ( FactPlanet[InsolationLower] )",
+              "            && NOT ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 )",
+              "            && FactPlanet[Insolation] > 0",
+              "    )",
+              "RETURN",
+              "    PERCENTILEX.INC (",
+              "        _t,",
+              "        DIVIDE ( ABS ( FactPlanet[InsolationUpper] ) + ABS ( FactPlanet[InsolationLower] ), 2 * FactPlanet[Insolation] ),",
+              "        [Default Error Percentile]",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Radius Error Missing",
+            "expression": [
+              "VAR _u = SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] )",
+              "VAR _l = SELECTEDVALUE ( FactPlanet[RadiusEarthLower] )",
+              "RETURN ISBLANK ( _u ) || ISBLANK ( _l ) || ( _u = 0 && _l = 0 )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Insolation Error Missing",
+            "expression": [
+              "VAR _u = SELECTEDVALUE ( FactPlanet[InsolationUpper] )",
+              "VAR _l = SELECTEDVALUE ( FactPlanet[InsolationLower] )",
+              "RETURN ISBLANK ( _u ) || ISBLANK ( _l ) || ( _u = 0 && _l = 0 )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Radius Low",
+            "expression": [
+              "VAR _r = [Planet Radius]",
+              "VAR _lo =",
+              "    IF (",
+              "        [Radius Error Missing],",
+              "        _r * ( 1 - [Default Rel Error Radius] ),",
+              "        _r + SELECTEDVALUE ( FactPlanet[RadiusEarthLower] )",
+              "    )",
+              "RETURN IF ( NOT ISBLANK ( _r ), MAX ( _lo, 0.000001 ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Radius High",
+            "expression": [
+              "VAR _r = [Planet Radius]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _r ),",
+              "        IF (",
+              "            [Radius Error Missing],",
+              "            _r * ( 1 + [Default Rel Error Radius] ),",
+              "            _r + SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Insolation Low",
+            "expression": [
+              "VAR _s = [Planet Insolation]",
+              "VAR _lo =",
+              "    IF (",
+              "        [Insolation Error Missing],",
+              "        _s * ( 1 - [Default Rel Error Insolation] ),",
+              "        _s + SELECTEDVALUE ( FactPlanet[InsolationLower] )",
+              "    )",
+              "RETURN IF ( NOT ISBLANK ( _s ), MAX ( _lo, 0.000001 ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Insolation High",
+            "expression": [
+              "VAR _s = [Planet Insolation]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _s ),",
+              "        IF (",
+              "            [Insolation Error Missing],",
+              "            _s * ( 1 + [Default Rel Error Insolation] ),",
+              "            _s + SELECTEDVALUE ( FactPlanet[InsolationUpper] )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "ESI Low",
+            "expression": [
+              "VAR _rl = [Radius Low]",
+              "VAR _rh = [Radius High]",
+              "VAR _sl = [Insolation Low]",
+              "VAR _sh = [Insolation High]",
+              "VAR _frl = DIVIDE ( _rl - 1, _rl + 1 ) ^ 2",
+              "VAR _frh = DIVIDE ( _rh - 1, _rh + 1 ) ^ 2",
+              "VAR _fsl = DIVIDE ( _sl - 1, _sl + 1 ) ^ 2",
+              "VAR _fsh = DIVIDE ( _sh - 1, _sh + 1 ) ^ 2",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _rl ) && NOT ISBLANK ( _sl ),",
+              "        1 - SQRT ( 0.5 * ( MAX ( _frl, _frh ) + MAX ( _fsl, _fsh ) ) )",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0.000"
+          },
+          {
+            "name": "ESI High",
+            "expression": [
+              "VAR _rl = [Radius Low]",
+              "VAR _rh = [Radius High]",
+              "VAR _sl = [Insolation Low]",
+              "VAR _sh = [Insolation High]",
+              "VAR _frl = DIVIDE ( _rl - 1, _rl + 1 ) ^ 2",
+              "VAR _frh = DIVIDE ( _rh - 1, _rh + 1 ) ^ 2",
+              "VAR _fsl = DIVIDE ( _sl - 1, _sl + 1 ) ^ 2",
+              "VAR _fsh = DIVIDE ( _sh - 1, _sh + 1 ) ^ 2",
+              "VAR _minR = IF ( _rl <= 1 && _rh >= 1, 0, MIN ( _frl, _frh ) )",
+              "VAR _minS = IF ( _sl <= 1 && _sh >= 1, 0, MIN ( _fsl, _fsh ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _rl ) && NOT ISBLANK ( _sl ),",
+              "        1 - SQRT ( 0.5 * ( _minR + _minS ) )",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0.000"
+          },
+          {
+            "name": "ESI Band Text",
+            "expression": [
+              "IF ( NOT ISBLANK ( [ESI Low] ), FORMAT ( [ESI Low], \"0.000\" ) & \"–\" & FORMAT ( [ESI High], \"0.000\" ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "P Rocky Size",
+            "expression": [
+              "VAR _r = [Planet Radius]",
+              "VAR _sdLo = MAX ( _r - [Radius Low], 0.000001 )",
+              "VAR _sdHi = MAX ( [Radius High] - _r, 0.000001 )",
+              "VAR _a = [Rocky Min Radius]",
+              "VAR _b = [Rocky Max Radius]",
+              "VAR _cdfA = IF ( _a <= _r, NORM.DIST ( _a, _r, _sdLo, TRUE ), NORM.DIST ( _a, _r, _sdHi, TRUE ) )",
+              "VAR _cdfB = IF ( _b <= _r, NORM.DIST ( _b, _r, _sdLo, TRUE ), NORM.DIST ( _b, _r, _sdHi, TRUE ) )",
+              "RETURN IF ( NOT ISBLANK ( _r ), MAX ( 0, _cdfB - _cdfA ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0%"
+          },
+          {
+            "name": "P In Habitable Zone",
+            "expression": [
+              "VAR _s = [Planet Insolation]",
+              "VAR _sdLo = MAX ( _s - [Insolation Low], 0.000001 )",
+              "VAR _sdHi = MAX ( [Insolation High] - _s, 0.000001 )",
+              "VAR _a = [HZ Outer Flux]",
+              "VAR _b = [HZ Inner Flux]",
+              "VAR _cdfA = IF ( _a <= _s, NORM.DIST ( _a, _s, _sdLo, TRUE ), NORM.DIST ( _a, _s, _sdHi, TRUE ) )",
+              "VAR _cdfB = IF ( _b <= _s, NORM.DIST ( _b, _s, _sdLo, TRUE ), NORM.DIST ( _b, _s, _sdHi, TRUE ) )",
+              "RETURN IF ( NOT ISBLANK ( _s ) && NOT ISBLANK ( _a ), MAX ( 0, _cdfB - _cdfA ) )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0%"
+          },
+          {
+            "name": "P Earth-like",
+            "expression": [
+              "[P Rocky Size] * [P In Habitable Zone]"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities",
+            "formatString": "0%"
+          },
+          {
+            "name": "Flags Text",
+            "expression": [
+              "VAR _rs = SELECTEDVALUE ( FactPlanet[RadiusSource] )",
+              "VAR _massType = SELECTEDVALUE ( FactPlanet[MassType] )",
+              "VAR _massSource = SELECTEDVALUE ( FactPlanet[MassSource] )",
+              "VAR _model =",
+              "    IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), CONCATENATEX ( FactPlanet, RELATED ( DimStar[HZModelRange] ), \", \" ) )",
+              "VAR _f1 =",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        _rs = \"Missing\", \"Radius missing\",",
+              "        _rs = \"Estimated\" && _massType IN { \"Msini\", \"Msin(i)/sin(i)\" }, \"Radius inferred from a minimum mass\",",
+              "        _rs = \"Estimated\", \"Radius estimated from mass\",",
+              "        _rs = \"Lower limit\", \"Radius is a lower limit\",",
+              "        [Radius Error Missing], \"Radius without error bars\"",
+              "    )",
+              "VAR _f2 =",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        ISBLANK ( [Planet Insolation] ), \"Insolation missing\",",
+              "        [Insolation Error Missing], \"Insolation without error bars\"",
+              "    )",
+              "VAR _f3 = IF ( _model = \"Extrapolated\", \"Habitable-zone model extrapolated for this star\" )",
+              "VAR _f4 = IF ( _massSource = \"Upper limit\", \"Mass is an upper limit\" )",
+              "VAR _f5 = IF ( SELECTEDVALUE ( FactPlanet[IsControversial] ) = TRUE (), \"Disputed in the archive\" )",
+              "RETURN",
+              "    IF (",
+              "        HASONEVALUE ( FactPlanet[PlanetKey] ),",
+              "        CONCATENATEX ( FILTER ( { _f1, _f2, _f3, _f4, _f5 }, [Value] <> \"\" ), [Value], \" · \" )",
+              "    )"
+            ],
+            "displayFolder": "04 Planet values, error bands and probabilities"
+          },
+          {
+            "name": "Suitability Score",
+            "expression": [
+              "VAR _lens = SELECTEDVALUE ( 'Rank Lens'[LensOrder], 1 )",
+              "RETURN",
+              "    IF (",
+              "        [Is Earth-like],",
+              "        SWITCH ( _lens, 1, [ESI] * [P Earth-like], 2, [ESI Low], 3, [ESI] )",
+              "    )"
+            ],
+            "displayFolder": "05 Ranking",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Suitability Score Ranked",
+            "expression": [
+              "VAR _s = [Suitability Score]",
+              "RETURN IF ( NOT ISBLANK ( _s ), _s - [Distance (ly)] * 0.000000001 )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Shortlist Rank",
+            "expression": [
+              "VAR _pool =",
+              "    CALCULATETABLE (",
+              "        FactPlanet,",
+              "        REMOVEFILTERS ( FactPlanet ),",
+              "        FactPlanet[HZStatus] = \"In zone\",",
+              "        FactPlanet[SizeClass] = \"Rocky\",",
+              "        FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              "RETURN",
+              "    IF ( [Is Earth-like], RANKX ( _pool, [Suitability Score Ranked], , DESC, SKIP ) )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Rank Confidence-weighted",
+            "expression": [
+              "CALCULATE ( [Shortlist Rank], REMOVEFILTERS ( 'Rank Lens' ), 'Rank Lens'[LensOrder] = 1 )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Rank Cautious",
+            "expression": [
+              "CALCULATE ( [Shortlist Rank], REMOVEFILTERS ( 'Rank Lens' ), 'Rank Lens'[LensOrder] = 2 )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Rank Central",
+            "expression": [
+              "CALCULATE ( [Shortlist Rank], REMOVEFILTERS ( 'Rank Lens' ), 'Rank Lens'[LensOrder] = 3 )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Rank Range Text",
+            "expression": [
+              "VAR _a = [Rank Confidence-weighted]",
+              "VAR _b = [Rank Cautious]",
+              "VAR _c = [Rank Central]",
+              "VAR _lo = MIN ( MIN ( _a, _b ), _c )",
+              "VAR _hi = MAX ( MAX ( _a, _b ), _c )",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( _a ), IF ( _lo = _hi, FORMAT ( _lo, \"0\" ), _lo & \"–\" & _hi ) )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Shortlist Size Value",
+            "expression": [
+              "SELECTEDVALUE ( 'Shortlist Size'[Shortlist Size], 25 )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "In Shortlist",
+            "expression": [
+              "VAR _r = [Shortlist Rank]",
+              "RETURN IF ( NOT ISBLANK ( _r ) && _r <= [Shortlist Size Value], 1 )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Closeness",
+            "expression": [
+              "VAR _d = [Distance (ly)]",
+              "RETURN IF ( _d > 0, DIVIDE ( 1, SQRT ( _d ) ) )"
+            ],
+            "displayFolder": "05 Ranking"
+          },
+          {
+            "name": "Shortlist Headline",
+            "expression": [
+              "VAR _pool =",
+              "    CALCULATETABLE (",
+              "        FactPlanet,",
+              "        REMOVEFILTERS ( FactPlanet ),",
+              "        FactPlanet[HZStatus] = \"In zone\",",
+              "        FactPlanet[SizeClass] = \"Rocky\",",
+              "        FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              "VAR _top = TOPN ( 1, _pool, [Suitability Score Ranked], DESC )",
+              "VAR _name = CONCATENATEX ( _top, FactPlanet[PlanetName], \", \" )",
+              "VAR _esi = MAXX ( _top, FactPlanet[EarthSimilarity] )",
+              "VAR _band = CONCATENATEX ( _top, [ESI Band Text], \", \" )",
+              "VAR _p = MAXX ( _top, [P Earth-like] )",
+              "VAR _lens = SELECTEDVALUE ( 'Rank Lens'[Lens], \"Confidence-weighted similarity\" )",
+              "RETURN",
+              "    [Earth-like Planets All] & \" planets meet our Earth-like definition, and \" & [Earth-like Planets Sure All]",
+              "        & \" of them are at least \" & FORMAT ( [Certainty Cut-off], \"0%\" ) & \" likely to truly qualify. Ranked by \"",
+              "        & LOWER ( _lens ) & \", \" & _name & \" comes first: Earth Similarity \" & FORMAT ( _esi, \"0.000\" )",
+              "        & \" (1σ band \" & _band & \"), \" & FORMAT ( _p, \"0%\" ) & \" likely Earth-like.\""
+            ],
+            "displayFolder": "06 Shortlist narrative"
+          },
+          {
+            "name": "Nearest Candidate Text",
+            "expression": [
+              "VAR _pool =",
+              "    CALCULATETABLE (",
+              "        FactPlanet,",
+              "        REMOVEFILTERS ( FactPlanet ),",
+              "        FactPlanet[HZStatus] = \"In zone\",",
+              "        FactPlanet[SizeClass] = \"Rocky\",",
+              "        FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              "VAR _near = TOPN ( 1, _pool, RELATED ( DimStar[DistanceLy] ), ASC )",
+              "VAR _name = CONCATENATEX ( _near, FactPlanet[PlanetName], \", \" )",
+              "VAR _dist = MAXX ( _near, RELATED ( DimStar[DistanceLy] ) )",
+              "VAR _rank = MAXX ( _near, [Shortlist Rank] )",
+              "VAR _flag = CONCATENATEX ( _near, [Flags Text], \", \" )",
+              "RETURN",
+              "    \"The nearest candidate, \" & _name & \" (\" & FORMAT ( _dist, \"0.0\" ) & \" light-years), ranks \" & _rank",
+              "        & IF ( _flag <> \"\", \". Caveat: \" & LOWER ( _flag ) & \".\", \".\" )"
+            ],
+            "displayFolder": "06 Shortlist narrative"
+          },
+          {
+            "name": "Trade-off Text",
+            "expression": [
+              "VAR _pool =",
+              "    CALCULATETABLE (",
+              "        FactPlanet,",
+              "        REMOVEFILTERS ( FactPlanet ),",
+              "        FactPlanet[HZStatus] = \"In zone\",",
+              "        FactPlanet[SizeClass] = \"Rocky\",",
+              "        FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              "VAR _rv = FILTER ( _pool, RELATED ( DimDiscovery[DiscoveryMethod] ) = \"Radial Velocity\" )",
+              "VAR _tr = FILTER ( _pool, RELATED ( DimDiscovery[DiscoveryMethod] ) = \"Transit\" )",
+              "VAR _rvN = COUNTROWS ( _rv ) + 0",
+              "VAR _rvMax = MAXX ( _rv, RELATED ( DimStar[DistanceLy] ) )",
+              "VAR _rvMeasured = COUNTROWS ( FILTER ( _rv, FactPlanet[RadiusSource] = \"Measured\" ) ) + 0",
+              "VAR _trN = COUNTROWS ( _tr ) + 0",
+              "VAR _trNear = COUNTROWS ( FILTER ( _tr, RELATED ( DimStar[DistanceLy] ) <= 50 ) ) + 0",
+              "RETURN",
+              "    \"The board faces a trade-off. \" & _rvN & \" candidates were found by radial velocity: all lie within \"",
+              "        & FORMAT ( _rvMax, \"0\" ) & \" light-years, and \" & IF ( _rvMeasured = 0, \"none\", _rvMeasured )",
+              "        & \" has a measured radius. The \" & _trN & \" transiting candidates have measured radii, but only \"",
+              "        & _trNear & \" lie within 50 light-years.\""
+            ],
+            "displayFolder": "06 Shortlist narrative"
+          },
+          {
+            "name": "Shortlist Missing Data Text",
+            "expression": [
+              "VAR _pool =",
+              "    CALCULATETABLE (",
+              "        FactPlanet,",
+              "        REMOVEFILTERS ( FactPlanet ),",
+              "        FactPlanet[HZStatus] = \"In zone\",",
+              "        FactPlanet[SizeClass] = \"Rocky\",",
+              "        FactPlanet[IsControversial] = FALSE ()",
+              "    )",
+              "VAR _rMiss = COUNTROWS ( FILTER ( _pool, [Radius Error Missing] ) ) + 0",
+              "VAR _sMiss = COUNTROWS ( FILTER ( _pool, [Insolation Error Missing] ) ) + 0",
+              "RETURN",
+              "    \"Error bars are missing for \" & _rMiss & \" radii and \" & _sMiss & \" insolation value\"",
+              "        & IF ( _sMiss = 1, \"\", \"s\" ) & \" on this list. They get the \"",
+              "        & FORMAT ( [Default Error Percentile] * 100, \"0\" ) & \"th-percentile error of measured rocky planets (±\"",
+              "        & FORMAT ( [Default Rel Error Radius], \"0.0%\" ) & \" radius, ±\" & FORMAT ( [Default Rel Error Insolation], \"0.0%\" )",
+              "        & \" insolation) instead of counting as exact. No dataset value was changed.\""
+            ],
+            "displayFolder": "06 Shortlist narrative"
+          },
+          {
+            "name": "Ranking Stability Text",
+            "expression": [
+              "VAR _pool =",
+              "    ADDCOLUMNS (",
+              "        CALCULATETABLE (",
+              "            FactPlanet,",
+              "            REMOVEFILTERS ( FactPlanet ),",
+              "            FactPlanet[HZStatus] = \"In zone\",",
+              "            FactPlanet[SizeClass] = \"Rocky\",",
+              "            FactPlanet[IsControversial] = FALSE ()",
+              "        ),",
+              "        \"@r1\", [Rank Confidence-weighted],",
+              "        \"@r2\", [Rank Cautious],",
+              "        \"@r3\", [Rank Central]",
+              "    )",
+              "VAR _top5 = FILTER ( _pool, [@r1] <= 5 && [@r2] <= 5 && [@r3] <= 5 )",
+              "VAR _top10 = COUNTROWS ( FILTER ( _pool, [@r1] <= 10 && [@r2] <= 10 && [@r3] <= 10 ) ) + 0",
+              "RETURN",
+              "    \"Does the ranking hold? Under all three lenses \" & _top10 & \" planets stay in the top 10 and \"",
+              "        & COUNTROWS ( _top5 ) + 0 & \" in the top 5 (\" & CONCATENATEX ( _top5, FactPlanet[PlanetName], \", \" )",
+              "        & \"). The order inside the list depends on how much weight certainty gets, so read each rank with its range.\""
+            ],
+            "displayFolder": "06 Shortlist narrative"
+          },
+          {
+            "name": "Quality Scope Rows",
+            "expression": [
+              "VAR _scope = SELECTEDVALUE ( 'Quality Scope'[ScopeOrder], 1 )",
+              "RETURN",
+              "    COUNTROWS (",
+              "        FILTER (",
+              "            FactPlanet,",
+              "            SWITCH (",
+              "                _scope,",
+              "                1, TRUE (),",
+              "                2, FactPlanet[SizeClass] = \"Rocky\",",
+              "                3, FactPlanet[HZStatus] = \"In zone\",",
+              "                4, FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\" && FactPlanet[IsControversial] = FALSE ()",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Quality Count",
+            "expression": [
+              "VAR _scope = SELECTEDVALUE ( 'Quality Scope'[ScopeOrder], 1 )",
+              "VAR _field = SELECTEDVALUE ( 'Quality Field'[FieldOrder] )",
+              "VAR _state = SELECTEDVALUE ( 'Quality State'[StateOrder] )",
+              "VAR _rows =",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        SWITCH (",
+              "            _scope,",
+              "            1, TRUE (),",
+              "            2, FactPlanet[SizeClass] = \"Rocky\",",
+              "            3, FactPlanet[HZStatus] = \"In zone\",",
+              "            4, FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\" && FactPlanet[IsControversial] = FALSE ()",
+              "        )",
+              "    )",
+              "RETURN",
+              "    COUNTROWS (",
+              "        FILTER (",
+              "            _rows,",
+              "            VAR _code =",
+              "                SWITCH (",
+              "                    _field,",
+              "                    1,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( FactPlanet[RadiusEarth] ), 4,",
+              "                            FactPlanet[RadiusSource] <> \"Measured\", 3,",
+              "                            ISBLANK ( FactPlanet[RadiusEarthUpper] ) || ISBLANK ( FactPlanet[RadiusEarthLower] )",
+              "                                || ( FactPlanet[RadiusEarthUpper] = 0 && FactPlanet[RadiusEarthLower] = 0 ), 2,",
+              "                            1",
+              "                        ),",
+              "                    2,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( FactPlanet[MassEarth] ), 4,",
+              "                            FactPlanet[MassSource] <> \"Measured\"",
+              "                                || FactPlanet[MassType] IN { \"Msini\", \"Msin(i)/sin(i)\" }, 3,",
+              "                            ISBLANK ( FactPlanet[MassEarthUpper] ) || ISBLANK ( FactPlanet[MassEarthLower] )",
+              "                                || ( FactPlanet[MassEarthUpper] = 0 && FactPlanet[MassEarthLower] = 0 ), 2,",
+              "                            1",
+              "                        ),",
+              "                    3,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( FactPlanet[Insolation] ), 4,",
+              "                            ISBLANK ( FactPlanet[InsolationUpper] ) || ISBLANK ( FactPlanet[InsolationLower] )",
+              "                                || ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 ), 2,",
+              "                            1",
+              "                        ),",
+              "                    4,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( FactPlanet[EquilibriumTempK] ), 4,",
+              "                            ISBLANK ( FactPlanet[EquilibriumTempKUpper] ) || ISBLANK ( FactPlanet[EquilibriumTempKLower] )",
+              "                                || ( FactPlanet[EquilibriumTempKUpper] = 0 && FactPlanet[EquilibriumTempKLower] = 0 ), 2,",
+              "                            1",
+              "                        ),",
+              "                    5,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( FactPlanet[OrbitalPeriodDays] ), 4,",
+              "                            ISBLANK ( FactPlanet[OrbitalPeriodDaysUpper] ) || ISBLANK ( FactPlanet[OrbitalPeriodDaysLower] )",
+              "                                || ( FactPlanet[OrbitalPeriodDaysUpper] = 0 && FactPlanet[OrbitalPeriodDaysLower] = 0 ), 2,",
+              "                            1",
+              "                        ),",
+              "                    6,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( RELATED ( DimStar[StarTempK] ) ), 4,",
+              "                            ISBLANK ( RELATED ( DimStar[StarTempKUpper] ) ) || ISBLANK ( RELATED ( DimStar[StarTempKLower] ) )",
+              "                                || ( RELATED ( DimStar[StarTempKUpper] ) = 0 && RELATED ( DimStar[StarTempKLower] ) = 0 ), 2,",
+              "                            1",
+              "                        ),",
+              "                    7,",
+              "                        SWITCH (",
+              "                            TRUE (),",
+              "                            ISBLANK ( RELATED ( DimStar[DistancePc] ) ), 4,",
+              "                            ISBLANK ( RELATED ( DimStar[DistancePcUpper] ) ) || ISBLANK ( RELATED ( DimStar[DistancePcLower] ) )",
+              "                                || ( RELATED ( DimStar[DistancePcUpper] ) = 0 && RELATED ( DimStar[DistancePcLower] ) = 0 ), 2,",
+              "                            1",
+              "                        )",
+              "                )",
+              "            RETURN _code = _state",
+              "        )",
+              "    ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Quality Share",
+            "expression": [
+              "DIVIDE ( [Quality Count], [Quality Scope Rows] )"
+            ],
+            "displayFolder": "07 Data gaps and certainty",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Relative Error",
+            "expression": [
+              "VAR _scope = SELECTEDVALUE ( 'Quality Scope'[ScopeOrder], 1 )",
+              "VAR _field = SELECTEDVALUE ( 'Quality Field'[FieldOrder] )",
+              "VAR _k = SELECTEDVALUE ( 'Error Stat'[Percentile], 0.5 )",
+              "VAR _rows =",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        SWITCH (",
+              "            _scope,",
+              "            1, TRUE (),",
+              "            2, FactPlanet[SizeClass] = \"Rocky\",",
+              "            3, FactPlanet[HZStatus] = \"In zone\",",
+              "            4, FactPlanet[HZStatus] = \"In zone\" && FactPlanet[SizeClass] = \"Rocky\" && FactPlanet[IsControversial] = FALSE ()",
+              "        )",
+              "    )",
+              "RETURN",
+              "    SWITCH (",
+              "        _field,",
+              "        1,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( FactPlanet[RadiusEarth] ) && NOT ISBLANK ( FactPlanet[RadiusEarthUpper] )",
+              "                        && NOT ISBLANK ( FactPlanet[RadiusEarthLower] )",
+              "                        && NOT ( FactPlanet[RadiusEarthUpper] = 0 && FactPlanet[RadiusEarthLower] = 0 )",
+              "                        && FactPlanet[RadiusEarth] <> 0 ),",
+              "                DIVIDE ( ABS ( FactPlanet[RadiusEarthUpper] ) + ABS ( FactPlanet[RadiusEarthLower] ), 2 * ABS ( FactPlanet[RadiusEarth] ) ),",
+              "                _k ),",
+              "        2,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( FactPlanet[MassEarth] ) && NOT ISBLANK ( FactPlanet[MassEarthUpper] )",
+              "                        && NOT ISBLANK ( FactPlanet[MassEarthLower] )",
+              "                        && NOT ( FactPlanet[MassEarthUpper] = 0 && FactPlanet[MassEarthLower] = 0 )",
+              "                        && FactPlanet[MassEarth] <> 0 ),",
+              "                DIVIDE ( ABS ( FactPlanet[MassEarthUpper] ) + ABS ( FactPlanet[MassEarthLower] ), 2 * ABS ( FactPlanet[MassEarth] ) ),",
+              "                _k ),",
+              "        3,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( FactPlanet[Insolation] ) && NOT ISBLANK ( FactPlanet[InsolationUpper] )",
+              "                        && NOT ISBLANK ( FactPlanet[InsolationLower] )",
+              "                        && NOT ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 )",
+              "                        && FactPlanet[Insolation] <> 0 ),",
+              "                DIVIDE ( ABS ( FactPlanet[InsolationUpper] ) + ABS ( FactPlanet[InsolationLower] ), 2 * ABS ( FactPlanet[Insolation] ) ),",
+              "                _k ),",
+              "        4,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( FactPlanet[EquilibriumTempK] ) && NOT ISBLANK ( FactPlanet[EquilibriumTempKUpper] )",
+              "                        && NOT ISBLANK ( FactPlanet[EquilibriumTempKLower] )",
+              "                        && NOT ( FactPlanet[EquilibriumTempKUpper] = 0 && FactPlanet[EquilibriumTempKLower] = 0 )",
+              "                        && FactPlanet[EquilibriumTempK] <> 0 ),",
+              "                DIVIDE ( ABS ( FactPlanet[EquilibriumTempKUpper] ) + ABS ( FactPlanet[EquilibriumTempKLower] ), 2 * ABS ( FactPlanet[EquilibriumTempK] ) ),",
+              "                _k ),",
+              "        5,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( FactPlanet[OrbitalPeriodDays] ) && NOT ISBLANK ( FactPlanet[OrbitalPeriodDaysUpper] )",
+              "                        && NOT ISBLANK ( FactPlanet[OrbitalPeriodDaysLower] )",
+              "                        && NOT ( FactPlanet[OrbitalPeriodDaysUpper] = 0 && FactPlanet[OrbitalPeriodDaysLower] = 0 )",
+              "                        && FactPlanet[OrbitalPeriodDays] <> 0 ),",
+              "                DIVIDE ( ABS ( FactPlanet[OrbitalPeriodDaysUpper] ) + ABS ( FactPlanet[OrbitalPeriodDaysLower] ), 2 * ABS ( FactPlanet[OrbitalPeriodDays] ) ),",
+              "                _k ),",
+              "        6,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( RELATED ( DimStar[StarTempK] ) ) && NOT ISBLANK ( RELATED ( DimStar[StarTempKUpper] ) )",
+              "                        && NOT ISBLANK ( RELATED ( DimStar[StarTempKLower] ) )",
+              "                        && NOT ( RELATED ( DimStar[StarTempKUpper] ) = 0 && RELATED ( DimStar[StarTempKLower] ) = 0 )",
+              "                        && RELATED ( DimStar[StarTempK] ) <> 0 ),",
+              "                DIVIDE ( ABS ( RELATED ( DimStar[StarTempKUpper] ) ) + ABS ( RELATED ( DimStar[StarTempKLower] ) ), 2 * ABS ( RELATED ( DimStar[StarTempK] ) ) ),",
+              "                _k ),",
+              "        7,",
+              "            PERCENTILEX.INC (",
+              "                FILTER ( _rows,",
+              "                    NOT ISBLANK ( RELATED ( DimStar[DistancePc] ) ) && NOT ISBLANK ( RELATED ( DimStar[DistancePcUpper] ) )",
+              "                        && NOT ISBLANK ( RELATED ( DimStar[DistancePcLower] ) )",
+              "                        && NOT ( RELATED ( DimStar[DistancePcUpper] ) = 0 && RELATED ( DimStar[DistancePcLower] ) = 0 )",
+              "                        && RELATED ( DimStar[DistancePc] ) <> 0 ),",
+              "                DIVIDE ( ABS ( RELATED ( DimStar[DistancePcUpper] ) ) + ABS ( RELATED ( DimStar[DistancePcLower] ) ), 2 * ABS ( RELATED ( DimStar[DistancePc] ) ) ),",
+              "                _k )",
+              "    )"
+            ],
+            "displayFolder": "07 Data gaps and certainty",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Unrankable Planets",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        ISBLANK ( FactPlanet[RadiusEarth] )",
+              "            || ISBLANK ( FactPlanet[Insolation] )",
+              "            || ISBLANK ( RELATED ( DimStar[HZInnerFlux] ) )",
+              "    )",
+              ") + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Insolation Missing",
+            "expression": [
+              "CALCULATE ( [Planets], ISBLANK ( FactPlanet[Insolation] ) ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Insolation Missing Microlensing",
+            "expression": [
+              "CALCULATE ( [Insolation Missing], DimDiscovery[DiscoveryMethod] = \"Microlensing\" ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Insolation Derivable",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        ISBLANK ( FactPlanet[Insolation] )",
+              "            && NOT ISBLANK ( RELATED ( DimStar[StarLogLuminosity] ) )",
+              "            && (",
+              "                NOT ISBLANK ( FactPlanet[OrbitDistanceAU] )",
+              "                    || ( NOT ISBLANK ( RELATED ( DimStar[StarMassSun] ) ) && NOT ISBLANK ( FactPlanet[OrbitalPeriodDays] ) )",
+              "            )",
+              "    )",
+              ") + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Derived Insolation In Zone",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        VAR _logL = RELATED ( DimStar[StarLogLuminosity] )",
+              "        VAR _m = RELATED ( DimStar[StarMassSun] )",
+              "        VAR _p = FactPlanet[OrbitalPeriodDays]",
+              "        VAR _aCol = FactPlanet[OrbitDistanceAU]",
+              "        VAR _a =",
+              "            IF (",
+              "                NOT ISBLANK ( _aCol ),",
+              "                _aCol,",
+              "                IF ( NOT ISBLANK ( _m ) && NOT ISBLANK ( _p ), POWER ( _m * POWER ( _p / 365.25, 2 ), 1 / 3 ) )",
+              "            )",
+              "        VAR _s = IF ( NOT ISBLANK ( _logL ) && _a > 0, POWER ( 10, _logL ) / ( _a * _a ) )",
+              "        VAR _in = RELATED ( DimStar[HZInnerFlux] )",
+              "        VAR _out = RELATED ( DimStar[HZOuterFlux] )",
+              "        RETURN",
+              "            ISBLANK ( FactPlanet[Insolation] )",
+              "                && NOT ISBLANK ( _s )",
+              "                && NOT ISBLANK ( _in )",
+              "                && _s <= _in",
+              "                && _s >= _out",
+              "    )",
+              ") + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Derived Insolation Rocky In Zone",
+            "expression": [
+              "CALCULATE ( [Derived Insolation In Zone], FactPlanet[SizeClass] = \"Rocky\" ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Hidden Candidate Check Text",
+            "expression": [
+              "VAR _rocky = [Derived Insolation Rocky In Zone]",
+              "RETURN",
+              "    FORMAT ( [Insolation Missing], \"#,0\" ) & \" planets have no insolation value, \"",
+              "        & [Insolation Missing Microlensing] & \" of them found by microlensing. For \"",
+              "        & [Insolation Derivable] & \" we derived it from the star's luminosity and the orbit (Kepler's third law): \"",
+              "        & [Derived Insolation In Zone] & \" would sit in the habitable zone, \"",
+              "        & IF ( _rocky = 0, \"none of rocky size. Missing insolation hides no Earth-like candidate.\",",
+              "            _rocky & \" of rocky size; they are listed as unverified.\" )",
+              "        & \" Derived values are used only for this check.\""
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Entirely Rocky",
+            "expression": [
+              "CALCULATE ( [Planets], FactPlanet[RockyCertainty] = \"Entirely rocky size\" ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Entirely Rocky Without Error Bars",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        FactPlanet[RockyCertainty] = \"Entirely rocky size\"",
+              "            && ( ISBLANK ( FactPlanet[RadiusEarthUpper] ) || ISBLANK ( FactPlanet[RadiusEarthLower] ) )",
+              "    )",
+              ") + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Entirely In Zone",
+            "expression": [
+              "CALCULATE ( [Planets], FactPlanet[HZCertainty] = \"Entirely in zone\" ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Entirely In Zone Without Error Bars",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER (",
+              "        FactPlanet,",
+              "        FactPlanet[HZCertainty] = \"Entirely in zone\"",
+              "            && (",
+              "                ISBLANK ( FactPlanet[InsolationUpper] ) || ISBLANK ( FactPlanet[InsolationLower] )",
+              "                    || ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 )",
+              "            )",
+              "    )",
+              ") + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Certainty Column Caveat Text",
+            "expression": [
+              "\"The dataset's certainty columns treat a missing error bar as zero: \" & [Entirely Rocky Without Error Bars]",
+              "    & \" of the \" & [Entirely Rocky] & \" 'Entirely rocky size' planets and \" & [Entirely In Zone Without Error Bars]",
+              "    & \" of the \" & [Entirely In Zone] & \" 'Entirely in zone' planets have no error bar at all. We treat missing as unknown, not exact.\""
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "High Similarity Planets",
+            "expression": [
+              "COUNTROWS ( FILTER ( FactPlanet, FactPlanet[EarthSimilarity] >= [High Similarity Cut-off] ) ) + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "High Similarity Too Hot",
+            "expression": [
+              "COUNTROWS (",
+              "    FILTER ( FactPlanet, FactPlanet[EarthSimilarity] >= [High Similarity Cut-off] && FactPlanet[HZStatus] = \"Too hot\" )",
+              ") + 0"
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Similarity Trap Text",
+            "expression": [
+              "VAR _top = TOPN ( 1, FILTER ( FactPlanet, NOT ISBLANK ( FactPlanet[EarthSimilarity] ) ), FactPlanet[EarthSimilarity], DESC )",
+              "VAR _name = CONCATENATEX ( _top, FactPlanet[PlanetName], \", \" )",
+              "VAR _esi = MAXX ( _top, FactPlanet[EarthSimilarity] )",
+              "VAR _status = CONCATENATEX ( _top, LOWER ( FactPlanet[HZStatus] ), \", \" )",
+              "RETURN",
+              "    \"Earth Similarity alone misleads: the most Earth-similar planet in the archive, \" & _name & \" (\"",
+              "        & FORMAT ( _esi, \"0.000\" ) & \"), is \" & _status & \" for its habitable zone, and \" & [High Similarity Too Hot]",
+              "        & \" of the \" & [High Similarity Planets] & \" planets scoring \" & FORMAT ( [High Similarity Cut-off], \"0.0\" )",
+              "        & \" or more are too hot. So the definition checks the habitable zone first and uses Earth Similarity only to rank.\""
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Missing Data Rules Text",
+            "expression": [
+              "\"(1) No radius, insolation or habitable-zone model: the planet cannot be judged (\"",
+              "    & FORMAT ( [Unrankable Planets], \"#,0\" ) & \" planets). (2) Missing or zero error bars get the \"",
+              "    & FORMAT ( [Default Error Percentile] * 100, \"0\" ) & \"th-percentile error of measured rocky planets, never zero. \"",
+              "    & \"(3) Mass and equilibrium temperature are shown, not scored. (4) No dataset value was changed or filled in.\""
+            ],
+            "displayFolder": "07 Data gaps and certainty"
+          },
+          {
+            "name": "Card Title",
+            "expression": [
+              "VAR _name = SELECTEDVALUE ( FactPlanet[PlanetName] )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _name ),",
+              "        _name & IF ( [Is Earth-like], \" · rank \" & [Shortlist Rank] & \" of \" & [Earth-like Planets All], \" · not ranked\" )",
+              "    )"
+            ],
+            "displayFolder": "08 Planet card"
+          },
+          {
+            "name": "Card Radius Text",
+            "expression": [
+              "VAR _r = [Planet Radius]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _r ),",
+              "        FORMAT ( _r, \"0.00\" ) & \" Earth radii\"",
+              "            & IF (",
+              "                [Radius Error Missing],",
+              "                \", no error bars (band ±\" & FORMAT ( [Default Rel Error Radius], \"0%\" ) & \")\",",
+              "                \" (−\" & FORMAT ( ABS ( SELECTEDVALUE ( FactPlanet[RadiusEarthLower] ) ), \"0.000\" ) & \" / +\"",
+              "                    & FORMAT ( SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] ), \"0.000\" ) & \")\"",
+              "            ),",
+              "        \"Radius missing\"",
+              "    )"
+            ],
+            "displayFolder": "08 Planet card"
+          },
+          {
+            "name": "Card Insolation Text",
+            "expression": [
+              "VAR _s = [Planet Insolation]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _s ),",
+              "        FORMAT ( _s, \"0.00\" ) & \" × Earth's sunlight\"",
+              "            & IF (",
+              "                [Insolation Error Missing],",
+              "                \", no error bars (band ±\" & FORMAT ( [Default Rel Error Insolation], \"0%\" ) & \")\",",
+              "                \" (−\" & FORMAT ( ABS ( SELECTEDVALUE ( FactPlanet[InsolationLower] ) ), \"0.000\" ) & \" / +\"",
+              "                    & FORMAT ( SELECTEDVALUE ( FactPlanet[InsolationUpper] ), \"0.000\" ) & \")\"",
+              "            ),",
+              "        \"Insolation missing\"",
+              "    )"
+            ],
+            "displayFolder": "08 Planet card"
+          },
+          {
+            "name": "Card Mass Text",
+            "expression": [
+              "VAR _m = SELECTEDVALUE ( FactPlanet[MassEarth] )",
+              "VAR _type = SELECTEDVALUE ( FactPlanet[MassType] )",
+              "VAR _src = SELECTEDVALUE ( FactPlanet[MassSource] )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( _m ),",
+              "        FORMAT ( _m, \"0.00\" ) & \" Earth masses (\"",
+              "            & SWITCH (",
+              "                TRUE (),",
+              "                _src = \"Estimated\", \"estimated from the radius\",",
+              "                _src = \"Upper limit\", \"upper limit\",",
+              "                _src = \"Lower limit\", \"lower limit\",",
+              "                _type IN { \"Msini\", \"Msin(i)/sin(i)\" }, \"minimum mass: the orbit's tilt is unknown\",",
+              "                \"measured\"",
+              "            ) & \")\",",
+              "        \"Mass missing\"",
+              "    )"
+            ],
+            "displayFolder": "08 Planet card"
+          },
+          {
+            "name": "System Text",
+            "expression": [
+              "VAR _star = SELECTEDVALUE ( FactPlanet[StarKey] )",
+              "VAR _starName = LOOKUPVALUE ( DimStar[StarName], DimStar[StarKey], _star )",
+              "VAR _sib = CALCULATETABLE ( FactPlanet, REMOVEFILTERS ( FactPlanet ), FactPlanet[StarKey] = _star )",
+              "VAR _n = COUNTROWS ( _sib )",
+              "VAR _list =",
+              "    CONCATENATEX ( _sib, FactPlanet[PlanetName] & \" (\" & LOWER ( FactPlanet[HZStatus] ) & \")\", \", \", FactPlanet[PlanetName], ASC )",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( _star ), _starName & \" has \" & _n & IF ( _n = 1, \" known planet: \", \" known planets: \" ) & _list & \".\" )"
+            ],
+            "displayFolder": "08 Planet card"
+          },
+          {
+            "name": "Earth HZ Position",
+            "expression": [
+              "CALCULATE ( MAX ( RefSolarSystem[HZPosition] ), RefSolarSystem[PlanetName] = \"Earth\" )"
+            ],
+            "displayFolder": "08 Planet card"
+          },
+          {
+            "name": "Ratio to Earth",
+            "expression": [
+              "VAR _m = SELECTEDVALUE ( 'Earth Compare'[MetricOrder] )",
+              "VAR _earth =",
+              "    SWITCH (",
+              "        _m,",
+              "        1, CALCULATE ( MAX ( RefSolarSystem[RadiusEarth] ), RefSolarSystem[PlanetName] = \"Earth\" ),",
+              "        2, CALCULATE ( MAX ( RefSolarSystem[MassEarth] ), RefSolarSystem[PlanetName] = \"Earth\" ),",
+              "        3, CALCULATE ( MAX ( RefSolarSystem[Insolation] ), RefSolarSystem[PlanetName] = \"Earth\" ),",
+              "        4, CALCULATE ( MAX ( RefSolarSystem[EquilibriumTempK] ), RefSolarSystem[PlanetName] = \"Earth\" ),",
+              "        5, CALCULATE ( MAX ( RefSolarSystem[OrbitalPeriodDays] ), RefSolarSystem[PlanetName] = \"Earth\" )",
+              "    )",
+              "VAR _v =",
+              "    SWITCH (",
+              "        _m,",
+              "        1, [Planet Radius],",
+              "        2, SELECTEDVALUE ( FactPlanet[MassEarth] ),",
+              "        3, [Planet Insolation],",
+              "        4, SELECTEDVALUE ( FactPlanet[EquilibriumTempK] ),",
+              "        5, SELECTEDVALUE ( FactPlanet[OrbitalPeriodDays] )",
+              "    )",
+              "RETURN DIVIDE ( _v, _earth )"
+            ],
+            "displayFolder": "08 Planet card",
+            "formatString": "0.0##\"×\""
+          },
+          {
+            "name": "Alt Discovery Timeline",
+            "expression": [
+              "VAR _years = ADDCOLUMNS ( VALUES ( DimYear[Year] ), \"@n\", [Planets] )",
+              "VAR _peak = TOPN ( 1, _years, [@n], DESC )",
+              "RETURN",
+              "    \"Stacked columns: planets found per year by method. Peak \"",
+              "        & MAXX ( _peak, DimYear[Year] ) & \" with \" & FORMAT ( MAXX ( _peak, [@n] ), \"#,0\" )",
+              "        & \" planets. Total \" & FORMAT ( [Planets], \"#,0\" ) & \".\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Alt Methods",
+            "expression": [
+              "\"Bars: share of planets by discovery method. \"",
+              "    & CONCATENATEX (",
+              "        TOPN ( 4, ADDCOLUMNS ( VALUES ( DimDiscovery[DiscoveryMethod] ), \"@s\", [Share of Planets] ), [@s], DESC ),",
+              "        DimDiscovery[DiscoveryMethod] & \" \" & FORMAT ( [@s], \"0%\" ),",
+              "        \", \", [@s], DESC",
+              "    ) & \".\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Alt Funnel",
+            "expression": [
+              "\"Funnel from \" & FORMAT ( CALCULATE ( [Planets], REMOVEFILTERS () ), \"#,0\" ) & \" planets to \"",
+              "    & [Earth-like Planets All] & \" Earth-like candidates; \" & [Earth-like Planets Sure All]",
+              "    & \" are at least \" & FORMAT ( [Certainty Cut-off], \"0%\" ) & \" likely to qualify.\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Alt Shortlist Table",
+            "expression": [
+              "\"Table of the \" & [Earth-like Planets All] & \" Earth-like candidates ranked by \"",
+              "    & LOWER ( SELECTEDVALUE ( 'Rank Lens'[Lens], \"Confidence-weighted similarity\" ) )",
+              "    & \", with similarity band, probability of qualifying, distance and data flags.\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Stable Top 10",
+            "expression": [
+              "VAR _pool =",
+              "    ADDCOLUMNS (",
+              "        CALCULATETABLE (",
+              "            FactPlanet,",
+              "            REMOVEFILTERS ( FactPlanet ),",
+              "            FactPlanet[HZStatus] = \"In zone\",",
+              "            FactPlanet[SizeClass] = \"Rocky\",",
+              "            FactPlanet[IsControversial] = FALSE ()",
+              "        ),",
+              "        \"@r1\", [Rank Confidence-weighted],",
+              "        \"@r2\", [Rank Cautious],",
+              "        \"@r3\", [Rank Central]",
+              "    )",
+              "RETURN",
+              "    COUNTROWS ( FILTER ( _pool, [@r1] <= 10 && [@r2] <= 10 && [@r3] <= 10 ) ) + 0"
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Alt Ranking Stability",
+            "expression": [
+              "\"Lines: rank of each of the \" & [Earth-like Planets All] & \" candidates under three ranking lenses. \"",
+              "    & [Stable Top 10] & \" stay in the top 10 under all three; the rest move by several places.\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Alt Certainty Scatter",
+            "expression": [
+              "\"Scatter: Earth Similarity against the probability of meeting the definition; bigger bubbles are closer to us. \"",
+              "    & \"Nearby radial-velocity planets are less certain in size than distant transiting ones.\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Alt Earth-like Box",
+            "expression": [
+              "\"Scatter: radius against position in the habitable zone for \"",
+              "    & FORMAT ( CALCULATE ( [Funnel Count], 'Funnel Step'[StepOrder] = 2 ), \"#,0\" )",
+              "    & \" planets. The Earth-like box holds \" & [Earth-like Planets All] & \" undisputed planets.\""
+            ],
+            "displayFolder": "09 Alt text"
+          },
+          {
+            "name": "Shortlist Title Line 1",
+            "expression": [
+              "VAR _n = [Earth-like Planets All]",
+              "RETURN",
+              "    SWITCH ( _n, 0, \"No\", 1, \"One\", 2, \"Two\", 3, \"Three\", 4, \"Four\", 5, \"Five\", 6, \"Six\", 7, \"Seven\", 8, \"Eight\", 9, \"Nine\", 10, \"Ten\", 11, \"Eleven\", 12, \"Twelve\", 13, \"Thirteen\", 14, \"Fourteen\", 15, \"Fifteen\", 16, \"Sixteen\", 17, \"Seventeen\", 18, \"Eighteen\", 19, \"Nineteen\", 20, \"Twenty\", FORMAT ( _n, \"#,0\" ) ) & \" worlds pass the test.\""
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Shortlist Title Line 2",
+            "expression": [
+              "VAR _n = [Earth-like Planets Sure All]",
+              "RETURN",
+              "    SWITCH ( _n, 0, \"No\", 1, \"One\", 2, \"Two\", 3, \"Three\", 4, \"Four\", 5, \"Five\", 6, \"Six\", 7, \"Seven\", 8, \"Eight\", 9, \"Nine\", 10, \"Ten\", 11, \"Eleven\", 12, \"Twelve\", 13, \"Thirteen\", 14, \"Fourteen\", 15, \"Fifteen\", 16, \"Sixteen\", 17, \"Seventeen\", 18, \"Eighteen\", 19, \"Nineteen\", 20, \"Twenty\", FORMAT ( _n, \"#,0\" ) ) & \" of them almost certainly.\""
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Shortlist Subtitle",
+            "expression": [
+              "\"Earth-like = rocky size (\" & FORMAT ( [Rocky Min Radius], \"0.0\" ) & \" to \" & FORMAT ( [Rocky Max Radius], \"0.0\" )",
+              "    & \" Earth radii), inside the star's conservative habitable zone, not disputed in the archive.\""
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Lens Subtitle",
+            "expression": [
+              "SWITCH (",
+              "    SELECTEDVALUE ( 'Rank Lens'[LensOrder], 1 ),",
+              "    1, \"Score = Earth Similarity × the chance that the planet truly qualifies\",",
+              "    2, \"Score = low edge of the Earth Similarity band\",",
+              "    3, \"Score = Earth Similarity at the catalogue values\"",
+              ")"
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Likely Text",
+            "expression": [
+              "VAR _p = [P Earth-like]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( [Shortlist Rank] ),",
+              "        SWITCH ( TRUE (), _p >= [Certainty Cut-off], \"✓ \", _p >= 0.5, \"◐ \", \"✗ \" ) & FORMAT ( _p, \"0%\" )",
+              "    )"
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Found By",
+            "expression": [
+              "SWITCH ( [Discovery Method], \"Radial Velocity\", \"◆ Radial velocity\", BLANK (), BLANK (), \"● \" & [Discovery Method] )"
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Caveat Short",
+            "expression": [
+              "VAR _f = [Flags Text]",
+              "VAR _a = SUBSTITUTE ( _f, \"Radius inferred from a minimum mass\", \"Radius from minimum mass\" )",
+              "VAR _b = SUBSTITUTE ( _a, \"Radius estimated from mass\", \"Radius from mass\" )",
+              "VAR _c = SUBSTITUTE ( _b, \"Habitable-zone model extrapolated for this star\", \"Zone model extrapolated\" )",
+              "VAR _d = SUBSTITUTE ( _c, \"Insolation without error bars · Mass is\", \"No sunlight error · mass is\" )",
+              "RETURN SUBSTITUTE ( SUBSTITUTE ( _d, \"an upper limit\", \"a limit\" ), \"No sunlight error · mass is a limit\", \"No sunlight error, mass limit\" )"
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Rank 1 Tint",
+            "expression": [
+              "IF ( [Shortlist Rank] = 1, \"#3D4A2E\", \"#152436\" )"
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Earth-like Number",
+            "expression": [
+              "FORMAT ( COALESCE ( CALCULATE ( [Funnel Count], 'Funnel Step'[StepOrder] = 5 ), 0 ), \"0\" )"
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Band Start",
+            "expression": [
+              "[ESI Low]"
+            ],
+            "displayFolder": "06 Shortlist page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Band Below Transit",
+            "expression": [
+              "IF ( [Discovery Method] = \"Transit\", MAX ( 0, [ESI] - 0.003 - [ESI Low] ) )"
+            ],
+            "displayFolder": "06 Shortlist page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Band Below RV",
+            "expression": [
+              "IF ( [Discovery Method] = \"Radial Velocity\", MAX ( 0, [ESI] - 0.003 - [ESI Low] ) )"
+            ],
+            "displayFolder": "06 Shortlist page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Band Tick",
+            "expression": [
+              "IF ( NOT ISBLANK ( [ESI] ), 0.006 )"
+            ],
+            "displayFolder": "06 Shortlist page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Band Above Transit",
+            "expression": [
+              "IF ( [Discovery Method] = \"Transit\", MAX ( 0, [ESI High] - [ESI] - 0.003 ) )"
+            ],
+            "displayFolder": "06 Shortlist page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Band Above RV",
+            "expression": [
+              "IF ( [Discovery Method] = \"Radial Velocity\", MAX ( 0, [ESI High] - [ESI] - 0.003 ) )"
+            ],
+            "displayFolder": "06 Shortlist page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Alt Band",
+            "expression": [
+              "VAR _n = [Earth-like Planets All]",
+              "RETURN",
+              "    \"Range bars in rank order: the 1-sigma band of Earth Similarity for \" & _n",
+              "        & \" candidates, axis 0.5 to 1.0, where 1.0 is Earth. A dark tick marks the catalogue value. Widest band: \"",
+              "        & CONCATENATEX ( TOPN ( 1, FILTER ( ALL ( FactPlanet ), FactPlanet[Box Group] = \"Earth-like\" ), [ESI High] - [ESI Low], DESC ), FactPlanet[PlanetName], \", \" ) & \".\""
+            ],
+            "displayFolder": "06 Shortlist page"
+          },
+          {
+            "name": "Sure Title Line 1",
+            "expression": [
+              "VAR _s = CALCULATE ( [Quality Share], 'Quality Field'[FieldOrder] = 1, 'Quality State'[StateOrder] = 1 )",
+              "RETURN FORMAT ( _s, \"0%\" ) & \" of the sizes are measured with error bars.\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Sure Title Line 2",
+            "expression": [
+              "VAR _r = CALCULATE ( [Quality Share], 'Quality Field'[FieldOrder] = 1, 'Quality State'[StateOrder] = 1 )",
+              "VAR _m = CALCULATE ( [Quality Share], 'Quality Field'[FieldOrder] = 2, 'Quality State'[StateOrder] = 1 )",
+              "RETURN IF ( _m < _r, \"Only \", \"\" ) & FORMAT ( _m, \"0%\" ) & \" of the masses are.\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Scope Subtitle",
+            "expression": [
+              "\"Shown for: \" & LOWER ( SELECTEDVALUE ( 'Quality Scope'[Scope], \"All planets\" ) ) & \" (\" & FORMAT ( [Quality Scope Rows], \"#,0\" ) & \")\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Error Subtitle",
+            "expression": [
+              "\"Half-width, % of value; \" & LOWER ( SELECTEDVALUE ( 'Quality Scope'[Scope], \"All planets\" ) )"
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Error Axis Max",
+            "expression": [
+              "1.3 * MAXX ( CROSSJOIN ( ALL ( 'Quality Field' ), ALL ( 'Error Stat' ) ), [Relative Error] )"
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Box X",
+            "expression": [
+              "VAR _x = SELECTEDVALUE ( FactPlanet[HZPosition] )",
+              "VAR _y = SELECTEDVALUE ( FactPlanet[RadiusEarth] )",
+              "RETURN IF ( NOT ISBLANK ( _x ) && _x >= -0.6 && _x <= 1.5 && _y >= 0.4 && _y <= 4, _x )"
+            ],
+            "displayFolder": "07 How sure page",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Box Y",
+            "expression": [
+              "IF ( NOT ISBLANK ( [Box X] ), SELECTEDVALUE ( FactPlanet[RadiusEarth] ) )"
+            ],
+            "displayFolder": "07 How sure page",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Box Size",
+            "expression": [
+              "IF ( NOT ISBLANK ( [Box X] ), IF ( SELECTEDVALUE ( FactPlanet[Box Group] ) = \"Other planets\", 4, 12 ) )"
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Box Count",
+            "expression": [
+              "COUNTROWS ( FILTER ( FactPlanet, NOT ISBLANK ( FactPlanet[HZPosition] ) && FactPlanet[HZPosition] >= -0.6 && FactPlanet[HZPosition] <= 1.5",
+              "    && FactPlanet[RadiusEarth] >= 0.4 && FactPlanet[RadiusEarth] <= 4 ) ) + 0"
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Box Subtitle",
+            "expression": [
+              "\"Box: \" & FORMAT ( [Rocky Min Radius], \"0.0\" ) & \" to \" & FORMAT ( [Rocky Max Radius], \"0.0\" ) & \" Earth radii, inside the zone (\" & FORMAT ( [Box Count], \"#,0\" ) & \" planets nearby shown)\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Alt Box",
+            "expression": [
+              "\"Scatter: radius against position in the habitable zone for the \" & FORMAT ( [Box Count], \"#,0\" )",
+              "    & \" planets near the Earth-like box. The box, 0.5 to 1.6 Earth radii and inside the zone, holds \" & [Earth-like Planets All] & \" undisputed planets.\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Alt Quality",
+            "expression": [
+              "VAR _r = CALCULATE ( [Quality Share], 'Quality Field'[FieldOrder] = 1, 'Quality State'[StateOrder] = 1 )",
+              "VAR _m = CALCULATE ( [Quality Share], 'Quality Field'[FieldOrder] = 2, 'Quality State'[StateOrder] = 1 )",
+              "RETURN \"Stacked bars: how seven fields are known, \" & LOWER ( SELECTEDVALUE ( 'Quality Scope'[Scope], \"All planets\" ) )",
+              "    & \". Measured with error bars: radius \" & FORMAT ( _r, \"0%\" ) & \", mass \" & FORMAT ( _m, \"0%\" ) & \".\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Alt Errors",
+            "expression": [
+              "VAR _r = CALCULATE ( [Relative Error], 'Quality Field'[FieldOrder] = 1, 'Error Stat'[Percentile] = 0.5 )",
+              "VAR _m = CALCULATE ( [Relative Error], 'Quality Field'[FieldOrder] = 2, 'Error Stat'[Percentile] = 0.5 )",
+              "RETURN \"Bars: median and 90th-percentile size of the error bars for seven fields. Median: radius \" & FORMAT ( _r, \"0.0%\" ) & \", mass \" & FORMAT ( _m, \"0.0%\" ) & \".\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Bump Subtitle",
+            "expression": [
+              "[Stable Top 10] & \" planets (thick lines) stay in the top 10 under all three lenses\""
+            ],
+            "displayFolder": "07 How sure page"
+          },
+          {
+            "name": "Card Line 1",
+            "expression": [
+              "SELECTEDVALUE ( FactPlanet[PlanetName], \"Select one planet\" )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Card Line 2",
+            "expression": [
+              "VAR _p = FORMAT ( [P Earth-like], \"0%\" )",
+              "RETURN",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        NOT HASONEVALUE ( FactPlanet[PlanetKey] ), \"Open this page from a planet on the Shortlist.\",",
+              "        [Is Earth-like], \"Rank \" & [Shortlist Rank] & \" of \" & [Earth-like Planets All] & \". \" & _p & \" likely to be Earth-like.\",",
+              "        SELECTEDVALUE ( FactPlanet[IsControversial] ) = TRUE (), \"Not ranked: disputed in the archive.\",",
+              "        ISBLANK ( [P Earth-like] ), \"Not ranked: too little data to judge.\",",
+              "        \"Not ranked. \" & _p & \" likely to be Earth-like.\"",
+              "    )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Card Subhead",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( FactPlanet[PlanetKey] ),",
+              "    MAXX (",
+              "        FactPlanet,",
+              "        VAR _d = RELATED ( DimStar[DistanceLy] )",
+              "        VAR _t = RELATED ( DimStar[StarTempK] )",
+              "        VAR _c = RELATED ( DimStar[SpectralClass] )",
+              "        RETURN",
+              "            \"Orbits \" & RELATED ( DimStar[StarName] ) & IF ( LEN ( _c ) = 1, \", a class \" & _c & \" star\" )",
+              "                & IF ( NOT ISBLANK ( _t ), \" at \" & FORMAT ( _t, \"0\" ) & \" K\" )",
+              "                & IF ( NOT ISBLANK ( _d ), \", \" & FORMAT ( _d, \"#,0.0\" ) & \" light-years away\" )",
+              "                & \". Found by \" & LOWER ( RELATED ( DimDiscovery[DiscoveryMethod] ) ) & \" in \" & FactPlanet[DiscoveryYear] & \".\"",
+              "    ) & IF ( [Is Earth-like], \" Ranked by \" & LOWER ( SELECTEDVALUE ( 'Rank Lens'[Lens], \"Confidence-weighted similarity\" ) ) & \".\" )",
+              ")"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Card Value",
+            "expression": [
+              "SWITCH (",
+              "    SELECTEDVALUE ( 'Earth Compare'[MetricOrder] ),",
+              "    1, FORMAT ( [Planet Radius], \"0.000\" ),",
+              "    2, FORMAT ( SELECTEDVALUE ( FactPlanet[MassEarth] ), \"#,0.000\" ),",
+              "    3, FORMAT ( [Planet Insolation], \"#,0.000\" ),",
+              "    4, FORMAT ( SELECTEDVALUE ( FactPlanet[EquilibriumTempK] ), \"#,0\" ),",
+              "    5, FORMAT ( SELECTEDVALUE ( FactPlanet[OrbitalPeriodDays] ), \"#,0.00\" )",
+              ")"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Card Unit",
+            "expression": [
+              "SWITCH ( SELECTEDVALUE ( 'Earth Compare'[MetricOrder] ), 1, \"Earth radii\", 2, \"Earth masses\", 3, \"× Earth's\", 4, \"K\", 5, \"days\" )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Card Known",
+            "expression": [
+              "VAR _m = SELECTEDVALUE ( 'Earth Compare'[MetricOrder] )",
+              "VAR _u = SWITCH ( _m, 1, SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] ), 2, SELECTEDVALUE ( FactPlanet[MassEarthUpper] ), 3, SELECTEDVALUE ( FactPlanet[InsolationUpper] ), 4, SELECTEDVALUE ( FactPlanet[EquilibriumTempKUpper] ), 5, SELECTEDVALUE ( FactPlanet[OrbitalPeriodDaysUpper] ) )",
+              "VAR _l = ABS ( SWITCH ( _m, 1, SELECTEDVALUE ( FactPlanet[RadiusEarthLower] ), 2, SELECTEDVALUE ( FactPlanet[MassEarthLower] ), 3, SELECTEDVALUE ( FactPlanet[InsolationLower] ), 4, SELECTEDVALUE ( FactPlanet[EquilibriumTempKLower] ), 5, SELECTEDVALUE ( FactPlanet[OrbitalPeriodDaysLower] ) ) )",
+              "VAR _src = SWITCH ( _m, 1, SELECTEDVALUE ( FactPlanet[RadiusSource] ), 2, SELECTEDVALUE ( FactPlanet[MassSource] ) )",
+              "VAR _f = SWITCH ( _m, 4, \"0.0\", 5, \"0.00000\", \"0.000\" )",
+              "VAR _type = SELECTEDVALUE ( FactPlanet[MassType] )",
+              "VAR _bars = NOT ISBLANK ( _u ) && NOT ISBLANK ( _l ) && ( _u <> 0 || _l <> 0 )",
+              "RETURN",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        NOT HASONEVALUE ( FactPlanet[PlanetKey] ), BLANK (),",
+              "        [Card Value] = \"\", \"missing\",",
+              "        _src IN { \"Estimated\", \"Upper limit\", \"Lower limit\" }, LOWER ( _src ),",
+              "        NOT _bars, \"no error bars\",",
+              "        FORMAT ( _u, \"+\" & _f ) & \" / −\" & FORMAT ( _l, _f ) & IF ( _m = 2 && _type IN { \"Msini\", \"Msin(i)/sin(i)\" }, \", minimum\" )",
+              "    )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Same Star",
+            "expression": [
+              "VAR _star = SELECTEDVALUE ( FactPlanet[StarKey] )",
+              "RETURN HASONEVALUE ( FactPlanet[PlanetKey] ) && HASONEVALUE ( 'System'[Sys Key] ) && SELECTEDVALUE ( 'System'[Sys StarKey] ) = _star"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Radius",
+            "expression": [
+              "IF ( [Sys Same Star], SELECTEDVALUE ( 'System'[Sys RadiusValue] ) )"
+            ],
+            "displayFolder": "08 Planet card page",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Sys Sunlight",
+            "expression": [
+              "IF ( [Sys Same Star], SELECTEDVALUE ( 'System'[Sys SunValue] ) )"
+            ],
+            "displayFolder": "08 Planet card page",
+            "formatString": "#,0.000"
+          },
+          {
+            "name": "Sys Zone",
+            "expression": [
+              "VAR _z = SELECTEDVALUE ( 'System'[Sys ZoneText] )",
+              "RETURN IF ( [Sys Same Star], IF ( _z = \"In zone\", \"✓ In zone\", _z ) )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Size",
+            "expression": [
+              "IF ( [Sys Same Star], SELECTEDVALUE ( 'System'[Sys SizeText] ) )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Tint",
+            "expression": [
+              "IF ( [Sys Same Star] && SELECTEDVALUE ( 'System'[Sys Key] ) = SELECTEDVALUE ( FactPlanet[PlanetKey] ), \"#2B4058\", \"#152436\" )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Position",
+            "expression": [
+              "VAR _star = SELECTEDVALUE ( FactPlanet[StarKey] )",
+              "VAR _x = MAXX ( FILTER ( 'System', 'System'[Sys StarKey] = _star ), 'System'[Sys Position Value] )",
+              "RETURN IF ( HASONEVALUE ( FactPlanet[PlanetKey] ) && HASONEVALUE ( 'System'[Sys Letter] ) && NOT ISBLANK ( _x ) && _x >= -1 && _x <= 2.5, _x )"
+            ],
+            "displayFolder": "08 Planet card page",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Sys Y",
+            "expression": [
+              "IF ( NOT ISBLANK ( [Sys Position] ), 0.5 )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Dot Size",
+            "expression": [
+              "IF ( NOT ISBLANK ( [Sys Position] ), IF ( SELECTEDVALUE ( 'System'[Sys Letter] ) = SELECTEDVALUE ( FactPlanet[PlanetLetter] ), 12, 4 ) )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Colour",
+            "expression": [
+              "IF ( SELECTEDVALUE ( 'System'[Sys Letter] ) = SELECTEDVALUE ( FactPlanet[PlanetLetter] ), \"#FFD21F\", \"#A2C8F0\" )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Count",
+            "expression": [
+              "VAR _star = SELECTEDVALUE ( FactPlanet[StarKey] )",
+              "RETURN COUNTROWS ( FILTER ( 'System', 'System'[Sys StarKey] = _star ) ) + 0"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Shown",
+            "expression": [
+              "VAR _star = SELECTEDVALUE ( FactPlanet[StarKey] )",
+              "RETURN COUNTROWS ( FILTER ( 'System', 'System'[Sys StarKey] = _star && NOT ISBLANK ( 'System'[Sys Position Value] ) && 'System'[Sys Position Value] >= -1 && 'System'[Sys Position Value] <= 2.5 ) ) + 0"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Star",
+            "expression": [
+              "IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[StarName] ) ) )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Title",
+            "expression": [
+              "\"The \" & COALESCE ( [Sys Star], \"planet's\" ) & \" system\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Sys Subtitle",
+            "expression": [
+              "[Sys Count] & IF ( [Sys Count] = 1, \" known planet\", \" known planets\" ) & \" around this star; this planet is tinted\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Zone Subtitle",
+            "expression": [
+              "IF (",
+              "    ISBLANK ( [HZ Position] ) || [Sys Shown] = 0,",
+              "    \"No position on this scale for this planet\",",
+              "    [Sys Shown] & \" of \" & [Sys Count] & IF ( [Sys Count] = 1, \" planet\", \" planets\" ) & \" of the star on this scale, by letter. Yellow = this planet.\"",
+              "        & IF ( CONCATENATEX ( FactPlanet, RELATED ( DimStar[HZModelRange] ) ) = \"Extrapolated\", \" Zone edges extrapolated for this star.\" )",
+              ")"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Compare Axis Max",
+            "expression": [
+              "1.25 * MAX ( 1, MAXX ( ALL ( 'Earth Compare' ), [Ratio to Earth] ) )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "P Rule",
+            "expression": [
+              "SWITCH ( SELECTEDVALUE ( 'Certainty Rule'[RuleOrder] ), 1, [P Rocky Size], 2, [P In Habitable Zone], 3, [P Earth-like] )"
+            ],
+            "displayFolder": "08 Planet card page",
+            "formatString": "0%"
+          },
+          {
+            "name": "ESI Subtitle",
+            "expression": [
+              "IF ( ISBLANK ( [ESI] ), \"Earth Similarity not available\", FORMAT ( [ESI], \"0.000\" ) & IF ( NOT ISBLANK ( [ESI Low] ), \" (1σ band \" & FORMAT ( [ESI Low], \"0.000\" ) & \" to \" & FORMAT ( [ESI High], \"0.000\" ) & \")\" ) )",
+              "    & IF ( [Flags Text] <> \"\", \". Caveat: \" & [Flags Text] )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Alt Card Values",
+            "expression": [
+              "\"Table: radius, mass, sunlight, temperature and year length of \" & [Card Line 1] & \", with error bars. Radius \" & FORMAT ( [Planet Radius], \"0.00\" ) & \" Earth radii, sunlight \" & FORMAT ( [Planet Insolation], \"0.00\" ) & \" times Earth's.\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Alt Card Zone",
+            "expression": [
+              "\"Strip: planets of \" & [Sys Star] & \" by position in the habitable zone, 0 hot edge, 1 cold edge. \" & [Card Line 1] & IF ( ISBLANK ( [HZ Position] ), \" has no position.\", \" sits at \" & FORMAT ( [HZ Position], \"0.00\" ) & \".\" )"
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Alt Card Compare",
+            "expression": [
+              "\"Bars: \" & [Card Line 1] & \" relative to Earth. Radius \" & CALCULATE ( FORMAT ( [Ratio to Earth], \"0.00\" ), 'Earth Compare'[MetricOrder] = 1 ) & \", sunlight \" & CALCULATE ( FORMAT ( [Ratio to Earth], \"0.00\" ), 'Earth Compare'[MetricOrder] = 3 ) & \", year length \" & CALCULATE ( FORMAT ( [Ratio to Earth], \"0.000\" ), 'Earth Compare'[MetricOrder] = 5 ) & \" times Earth's.\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Alt Card Certainty",
+            "expression": [
+              "\"Bars: chance of rocky size \" & FORMAT ( [P Rocky Size], \"0%\" ) & \", in the habitable zone \" & FORMAT ( [P In Habitable Zone], \"0%\" ) & \", both \" & FORMAT ( [P Earth-like], \"0%\" ) & \".\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Alt Card ESI",
+            "expression": [
+              "\"Range bar: Earth Similarity of \" & [Card Line 1] & \": \" & FORMAT ( [ESI], \"0.000\" ) & \", band \" & FORMAT ( [ESI Low], \"0.000\" ) & \" to \" & FORMAT ( [ESI High], \"0.000\" ) & \".\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Alt Card System",
+            "expression": [
+              "\"Table of the \" & [Sys Count] & \" known planets of \" & [Sys Star] & \" with radius, sunlight, zone and size class.\""
+            ],
+            "displayFolder": "08 Planet card page"
+          },
+          {
+            "name": "Census Title Line 1",
+            "expression": [
+              "VAR _y0 = MIN ( FactPlanet[DiscoveryYear] )",
+              "VAR _y1 = MAX ( FactPlanet[DiscoveryYear] )",
+              "RETURN",
+              "    IF (",
+              "        ISFILTERED ( DimYear[Era] ),",
+              "        FORMAT ( [Planets], \"#,0\" ) & \" planets, found from \" & _y0 & \" to \" & _y1 & \".\",",
+              "        FORMAT ( [Planets], \"#,0\" ) & \" planets, found in \" & ( _y1 - _y0 ) & \" years.\"",
+              "    )"
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Census Title Line 2",
+            "expression": [
+              "VAR _n = [Earth-like Planets]",
+              "RETURN",
+              "    SWITCH ( _n, 0, \"No\", 1, \"One\", 2, \"Two\", 3, \"Three\", 4, \"Four\", 5, \"Five\", 6, \"Six\", 7, \"Seven\", 8, \"Eight\", 9, \"Nine\", 10, \"Ten\", 11, \"Eleven\", 12, \"Twelve\", 13, \"Thirteen\", 14, \"Fourteen\", 15, \"Fifteen\", 16, \"Sixteen\", 17, \"Seventeen\", 18, \"Eighteen\", 19, \"Nineteen\", 20, \"Twenty\", FORMAT ( _n, \"#,0\" ) ) & \" of them might be like Earth.\""
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Timeline Subtitle",
+            "expression": [
+              "VAR _years = ADDCOLUMNS ( VALUES ( DimYear[Year] ), \"@n\", [Planets] )",
+              "VAR _peak = TOPN ( 1, _years, [@n], DESC )",
+              "VAR _y = MAXX ( _peak, DimYear[Year] )",
+              "VAR _n = MAXX ( _peak, [@n] )",
+              "VAR _transit = CALCULATE ( [Planets], DimYear[Year] = _y, DimDiscovery[DiscoveryMethod] = \"Transit\" ) + 0",
+              "VAR _kepler = CALCULATE ( [Planets], DimYear[Year] = _y, DimDiscovery[Mission] IN { \"Kepler\", \"K2\" } ) + 0",
+              "RETURN",
+              "    \"Record year \" & _y & \": \" & FORMAT ( _n, \"#,0\" ) & \" planets, \" & FORMAT ( _transit, \"#,0\" ) & \" of them by transit, \"",
+              "        & FORMAT ( _kepler, \"#,0\" ) & \" from Kepler and K2\""
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Takeaway Line 1",
+            "expression": [
+              "VAR _z = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\" ) + 0",
+              "VAR _g = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", DimStar[SpectralClass] = \"G\" ) + 0",
+              "RETURN",
+              "    FORMAT ( _z, \"#,0\" ) & \" planets sit in their star's habitable zone, \" & _g & \" of them around Sun-like stars.\""
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Takeaway Line 2",
+            "expression": [
+              "VAR _g = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", DimStar[SpectralClass] = \"G\" ) + 0",
+              "VAR _rg = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", FactPlanet[SizeClass] = \"Rocky\", DimStar[SpectralClass] = \"G\" ) + 0",
+              "VAR _r = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", FactPlanet[SizeClass] = \"Rocky\" ) + 0",
+              "VAR _mk = CALCULATE ( [Planets], FactPlanet[HZStatus] = \"In zone\", FactPlanet[SizeClass] = \"Rocky\", DimStar[SpectralClass] IN { \"M\", \"K\" } ) + 0",
+              "RETURN",
+              "    IF ( _rg = 0, \"None of those \" & _g & \" is rocky-sized. \", _rg & \" of those are rocky-sized. \" )",
+              "        & IF ( _r > 0 && _mk = _r, \"Every rocky planet in a habitable zone orbits a cooler, smaller star.\",",
+              "            _mk & \" of the \" & _r & \" rocky planets in a habitable zone orbit a cooler, smaller star.\" )"
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Source Text",
+            "expression": [
+              "\"NASA Exoplanet Archive, frozen \" & FORMAT ( DATEVALUE ( CALCULATE ( MAX ( FactPlanet[SnapshotDate] ), REMOVEFILTERS () ) ), \"d mmm yyyy\" )",
+              "    & \" · \" & FORMAT ( CALCULATE ( [Planets], REMOVEFILTERS () ), \"#,0\" ) & \" planets\""
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "World Period",
+            "expression": [
+              "IF (",
+              "    SELECTEDVALUE ( World[World Group] ) = \"Earth\",",
+              "    CALCULATE ( MAX ( RefSolarSystem[OrbitalPeriodDays] ), RefSolarSystem[PlanetName] = \"Earth\" ),",
+              "    IF ( NOT ISBLANK ( SELECTEDVALUE ( World[World Key] ) ), CALCULATE ( MAX ( FactPlanet[OrbitalPeriodDays] ) ) )",
+              ")"
+            ],
+            "displayFolder": "02 Census page",
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "World Radius",
+            "expression": [
+              "IF (",
+              "    SELECTEDVALUE ( World[World Group] ) = \"Earth\",",
+              "    CALCULATE ( MAX ( RefSolarSystem[RadiusEarth] ), RefSolarSystem[PlanetName] = \"Earth\" ),",
+              "    IF ( NOT ISBLANK ( SELECTEDVALUE ( World[World Key] ) ), CALCULATE ( MAX ( FactPlanet[RadiusEarth] ) ) )",
+              ")"
+            ],
+            "displayFolder": "02 Census page",
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "World Size",
+            "expression": [
+              "IF ( SELECTEDVALUE ( World[World Group] ) = \"Earth\", 150, 4 )"
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Worlds Subtitle",
+            "expression": [
+              "VAR _far = COUNTROWS ( FILTER ( FactPlanet, FactPlanet[OrbitalPeriodDays] > 100000 && NOT ISBLANK ( FactPlanet[RadiusEarth] ) ) ) + 0",
+              "RETURN",
+              "    \"Each method sees a different slice\" & IF ( _far > 0, \" (\" & _far & \" with orbits over 100,000 days off the chart)\" )"
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Alt Worlds",
+            "expression": [
+              "\"Scatter on log axes: planet radius against orbital period by discovery method. Transit finds mostly close-in planets; radial velocity reaches longer orbits. Earth lies alone at long period and small radius.\""
+            ],
+            "displayFolder": "02 Census page"
+          },
+          {
+            "name": "Method Share",
+            "expression": "[Share of Planets]",
+            "displayFolder": "02 Census page",
+            "formatStringDefinition": {
+              "expression": "\"0.0%\" & \"\"\"   \" & FORMAT ( [Planets], \"#,0\" ) & \"\"\"\""
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimStar",
+        "columns": [
+          {
+            "name": "StarKey",
+            "dataType": "int64",
+            "sourceColumn": "StarKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarName",
+            "dataType": "string",
+            "sourceColumn": "StarName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarTempK",
+            "dataType": "double",
+            "sourceColumn": "StarTempK",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarTempKUpper",
+            "dataType": "double",
+            "sourceColumn": "StarTempKUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarTempKLower",
+            "dataType": "double",
+            "sourceColumn": "StarTempKLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarRadiusSun",
+            "dataType": "double",
+            "sourceColumn": "StarRadiusSun",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarMassSun",
+            "dataType": "double",
+            "sourceColumn": "StarMassSun",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarLogLuminosity",
+            "dataType": "double",
+            "sourceColumn": "StarLogLuminosity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarMetallicity",
+            "dataType": "double",
+            "sourceColumn": "StarMetallicity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarAgeGyr",
+            "dataType": "double",
+            "sourceColumn": "StarAgeGyr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SpectralTypeRaw",
+            "dataType": "string",
+            "sourceColumn": "SpectralTypeRaw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DistancePc",
+            "dataType": "double",
+            "sourceColumn": "DistancePc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DistancePcUpper",
+            "dataType": "double",
+            "sourceColumn": "DistancePcUpper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DistancePcLower",
+            "dataType": "double",
+            "sourceColumn": "DistancePcLower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VisualMagnitude",
+            "dataType": "double",
+            "sourceColumn": "VisualMagnitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RA",
+            "dataType": "double",
+            "sourceColumn": "RA",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dec",
+            "dataType": "double",
+            "sourceColumn": "Dec",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarsInSystem",
+            "dataType": "int64",
+            "sourceColumn": "StarsInSystem",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PlanetsInSystem",
+            "dataType": "int64",
+            "sourceColumn": "PlanetsInSystem",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SpectralClass",
+            "dataType": "string",
+            "sourceColumn": "SpectralClass",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DistanceLy",
+            "dataType": "double",
+            "sourceColumn": "DistanceLy",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZInnerFlux",
+            "dataType": "double",
+            "sourceColumn": "HZInnerFlux",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZOuterFlux",
+            "dataType": "double",
+            "sourceColumn": "HZOuterFlux",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZInnerAU",
+            "dataType": "double",
+            "sourceColumn": "HZInnerAU",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZOuterAU",
+            "dataType": "double",
+            "sourceColumn": "HZOuterAU",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZModelRange",
+            "dataType": "string",
+            "sourceColumn": "HZModelRange",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimStar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"DimStar.csv\"), [Delimiter=\",\", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Infinity = Blanks,",
+                "    Typed = Table.TransformColumnTypes(Infinity, {{\"StarKey\", Int64.Type}, {\"StarName\", type text}, {\"StarTempK\", type number}, {\"StarTempKUpper\", type number}, {\"StarTempKLower\", type number}, {\"StarRadiusSun\", type number}, {\"StarMassSun\", type number}, {\"StarLogLuminosity\", type number}, {\"StarMetallicity\", type number}, {\"StarAgeGyr\", type number}, {\"SpectralTypeRaw\", type text}, {\"DistancePc\", type number}, {\"DistancePcUpper\", type number}, {\"DistancePcLower\", type number}, {\"VisualMagnitude\", type number}, {\"RA\", type number}, {\"Dec\", type number}, {\"StarsInSystem\", Int64.Type}, {\"PlanetsInSystem\", Int64.Type}, {\"SpectralClass\", type text}, {\"DistanceLy\", type number}, {\"HZInnerFlux\", type number}, {\"HZOuterFlux\", type number}, {\"HZInnerAU\", type number}, {\"HZOuterAU\", type number}, {\"HZModelRange\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDiscovery",
+        "columns": [
+          {
+            "name": "DiscoveryKey",
+            "dataType": "int64",
+            "sourceColumn": "DiscoveryKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DiscoveryMethod",
+            "dataType": "string",
+            "sourceColumn": "DiscoveryMethod",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Facility",
+            "dataType": "string",
+            "sourceColumn": "Facility",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Telescope",
+            "dataType": "string",
+            "sourceColumn": "Telescope",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mission",
+            "dataType": "string",
+            "sourceColumn": "Mission",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Method Group",
+            "dataType": "string",
+            "expression": [
+              "IF (",
+              "    DimDiscovery[DiscoveryMethod] IN { \"Transit\", \"Radial Velocity\", \"Microlensing\", \"Imaging\" },",
+              "    DimDiscovery[DiscoveryMethod],",
+              "    \"Other (7 methods)\"",
+              ")"
+            ],
+            "summarizeBy": "none",
+            "sortByColumn": "Method Group Order"
+          },
+          {
+            "type": "calculated",
+            "name": "Method Group Order",
+            "dataType": "int64",
+            "expression": [
+              "SWITCH ( DimDiscovery[DiscoveryMethod], \"Transit\", 1, \"Radial Velocity\", 2, \"Microlensing\", 3, \"Imaging\", 4, 5 )"
+            ],
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "type": "calculated",
+            "name": "Method Group Short",
+            "dataType": "string",
+            "expression": [
+              "IF (",
+              "    DimDiscovery[DiscoveryMethod] IN { \"Transit\", \"Radial Velocity\" },",
+              "    DimDiscovery[DiscoveryMethod],",
+              "    \"Other methods\"",
+              ")"
+            ],
+            "summarizeBy": "none",
+            "sortByColumn": "Method Group Short Order"
+          },
+          {
+            "type": "calculated",
+            "name": "Method Group Short Order",
+            "dataType": "int64",
+            "expression": [
+              "SWITCH ( DimDiscovery[DiscoveryMethod], \"Transit\", 1, \"Radial Velocity\", 2, 3 )"
+            ],
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "type": "calculated",
+            "name": "Method Bar",
+            "dataType": "string",
+            "expression": [
+              "IF (",
+              "    DimDiscovery[DiscoveryMethod] IN { \"Transit\", \"Radial Velocity\", \"Microlensing\", \"Imaging\", \"Transit Timing Variations\" },",
+              "    DimDiscovery[DiscoveryMethod],",
+              "    \"6 other methods\"",
+              ")"
+            ],
+            "summarizeBy": "none",
+            "sortByColumn": "Method Bar Order"
+          },
+          {
+            "type": "calculated",
+            "name": "Method Bar Order",
+            "dataType": "int64",
+            "expression": [
+              "SWITCH ( DimDiscovery[DiscoveryMethod], \"Transit\", 1, \"Radial Velocity\", 2, \"Microlensing\", 3, \"Imaging\", 4, \"Transit Timing Variations\", 5, 6 )"
+            ],
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDiscovery",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"DimDiscovery.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Infinity = Blanks,",
+                "    Typed = Table.TransformColumnTypes(Infinity, {{\"DiscoveryKey\", Int64.Type}, {\"DiscoveryMethod\", type text}, {\"Facility\", type text}, {\"Telescope\", type text}, {\"Mission\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimYear",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Decade",
+            "dataType": "string",
+            "sourceColumn": "Decade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Era",
+            "dataType": "string",
+            "sourceColumn": "Era",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimYear",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"DimYear.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Infinity = Blanks,",
+                "    Typed = Table.TransformColumnTypes(Infinity, {{\"Year\", Int64.Type}, {\"Decade\", type text}, {\"Era\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RefSolarSystem",
+        "columns": [
+          {
+            "name": "PlanetName",
+            "dataType": "string",
+            "sourceColumn": "PlanetName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitalPeriodDays",
+            "dataType": "double",
+            "sourceColumn": "OrbitalPeriodDays",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrbitDistanceAU",
+            "dataType": "double",
+            "sourceColumn": "OrbitDistanceAU",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RadiusEarth",
+            "dataType": "double",
+            "sourceColumn": "RadiusEarth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MassEarth",
+            "dataType": "double",
+            "sourceColumn": "MassEarth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Eccentricity",
+            "dataType": "double",
+            "sourceColumn": "Eccentricity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EquilibriumTempK",
+            "dataType": "int64",
+            "sourceColumn": "EquilibriumTempK",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Insolation",
+            "dataType": "double",
+            "sourceColumn": "Insolation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarName",
+            "dataType": "string",
+            "sourceColumn": "StarName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StarTempK",
+            "dataType": "int64",
+            "sourceColumn": "StarTempK",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZInnerFlux",
+            "dataType": "double",
+            "sourceColumn": "HZInnerFlux",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZOuterFlux",
+            "dataType": "double",
+            "sourceColumn": "HZOuterFlux",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZStatus",
+            "dataType": "string",
+            "sourceColumn": "HZStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZPosition",
+            "dataType": "double",
+            "sourceColumn": "HZPosition",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HZCertainty",
+            "dataType": "string",
+            "sourceColumn": "HZCertainty",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SizeBasis",
+            "dataType": "string",
+            "sourceColumn": "SizeBasis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SizeClass",
+            "dataType": "string",
+            "sourceColumn": "SizeClass",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RockyCertainty",
+            "dataType": "string",
+            "sourceColumn": "RockyCertainty",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsBaselineCandidate",
+            "dataType": "boolean",
+            "sourceColumn": "IsBaselineCandidate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CandidateConfidence",
+            "dataType": "string",
+            "sourceColumn": "CandidateConfidence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EarthSimilarity",
+            "dataType": "double",
+            "sourceColumn": "EarthSimilarity",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RefSolarSystem",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"RefSolarSystem.csv\"), [Delimiter=\",\", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Blanks = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Infinity = Blanks,",
+                "    Typed = Table.TransformColumnTypes(Infinity, {{\"PlanetName\", type text}, {\"OrbitalPeriodDays\", type number}, {\"OrbitDistanceAU\", type number}, {\"RadiusEarth\", type number}, {\"MassEarth\", type number}, {\"Eccentricity\", type number}, {\"EquilibriumTempK\", Int64.Type}, {\"Insolation\", type number}, {\"StarName\", type text}, {\"StarTempK\", Int64.Type}, {\"HZInnerFlux\", type number}, {\"HZOuterFlux\", type number}, {\"HZStatus\", type text}, {\"HZPosition\", type number}, {\"HZCertainty\", type text}, {\"SizeBasis\", type text}, {\"SizeClass\", type text}, {\"RockyCertainty\", type text}, {\"IsBaselineCandidate\", type logical}, {\"CandidateConfidence\", type text}, {\"EarthSimilarity\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Rank Lens",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Lens",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Lens]",
+            "summarizeBy": "none",
+            "sortByColumn": "LensOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "LensOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[LensOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Rank Lens",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Lens\", STRING, \"LensOrder\", INTEGER,",
+                "    {",
+                "        { \"Confidence-weighted similarity\", 1 },",
+                "        { \"Cautious similarity (low edge)\", 2 },",
+                "        { \"Central similarity\", 3 }",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Shortlist Size",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Shortlist Size",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Shortlist Size]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Shortlist Size",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "SELECTCOLUMNS ( GENERATESERIES ( 5, 25, 1 ), \"Shortlist Size\", [Value] )"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Funnel Step",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Step",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Step]",
+            "summarizeBy": "none",
+            "sortByColumn": "StepOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "StepOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[StepOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Funnel Step",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Step\", STRING, \"StepOrder\", INTEGER,",
+                "    {",
+                "        { \"All planets\", 1 },",
+                "        { \"Enough data\", 2 },",
+                "        { \"Habitable\", 3 },",
+                "        { \"Rocky size\", 4 },",
+                "        { \"Earth-like\", 5 },",
+                "        { \"At least 90% likely\", 6 }",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Quality Field",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Field",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Field]",
+            "summarizeBy": "none",
+            "sortByColumn": "FieldOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "FieldOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[FieldOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality Field",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Field\", STRING, \"FieldOrder\", INTEGER,",
+                "    {",
+                "        { \"Radius\", 1 }, { \"Mass\", 2 }, { \"Insolation\", 3 }, { \"Equilibrium temp.\", 4 },",
+                "        { \"Orbital period\", 5 }, { \"Star temperature\", 6 }, { \"Distance\", 7 }",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Quality State",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "State",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[State]",
+            "summarizeBy": "none",
+            "sortByColumn": "StateOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "StateOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[StateOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality State",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"State\", STRING, \"StateOrder\", INTEGER,",
+                "    {",
+                "        { \"With error bars\", 1 },",
+                "        { \"No error bars\", 2 },",
+                "        { \"Estimate or limit\", 3 },",
+                "        { \"Missing\", 4 }",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Quality Scope",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Scope",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Scope]",
+            "summarizeBy": "none",
+            "sortByColumn": "ScopeOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "ScopeOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[ScopeOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality Scope",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Scope\", STRING, \"ScopeOrder\", INTEGER,",
+                "    {",
+                "        { \"All planets\", 1 }, { \"Rocky size\", 2 }, { \"In habitable zone\", 3 }, { \"Earth-like shortlist\", 4 }",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Error Stat",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Statistic",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Statistic]",
+            "summarizeBy": "none",
+            "sortByColumn": "Percentile"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Percentile",
+            "dataType": "double",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Percentile]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Error Stat",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Statistic\", STRING, \"Percentile\", DOUBLE,",
+                "    { { \"Median\", 0.5 }, { \"90th percentile\", 0.9 } }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Earth Compare",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Metric",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Metric]",
+            "summarizeBy": "none",
+            "sortByColumn": "MetricOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "MetricOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[MetricOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Earth Compare",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Metric\", STRING, \"MetricOrder\", INTEGER,",
+                "    {",
+                "        { \"Radius\", 1 }, { \"Mass\", 2 }, { \"Insolation\", 3 },",
+                "        { \"Equilibrium temp.\", 4 }, { \"Orbital period\", 5 }",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "World",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "World Key",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[World Key]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "World Name",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[World Name]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "World Group",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[World Group]",
+            "summarizeBy": "none",
+            "sortByColumn": "World Order"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "World Order",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[World Order]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "World",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "UNION (",
+                "    SELECTCOLUMNS (",
+                "        FILTER ( FactPlanet, NOT ISBLANK ( FactPlanet[OrbitalPeriodDays] ) && NOT ISBLANK ( FactPlanet[RadiusEarth] ) ),",
+                "        \"World Key\", FactPlanet[PlanetKey],",
+                "        \"World Name\", FactPlanet[PlanetName],",
+                "        \"World Group\", RELATED ( DimDiscovery[Method Group Short] ),",
+                "        \"World Order\", RELATED ( DimDiscovery[Method Group Short Order] )",
+                "    ),",
+                "    ROW ( \"World Key\", 0, \"World Name\", \"Earth\", \"World Group\", \"Earth\", \"World Order\", 4 )",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "System",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys Key",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys Key]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys Name",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys Name]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys StarKey",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys StarKey]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys Letter",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys Letter]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys Position Value",
+            "dataType": "double",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys Position Value]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys RadiusValue",
+            "dataType": "double",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys RadiusValue]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys SunValue",
+            "dataType": "double",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys SunValue]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys ZoneText",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys ZoneText]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sys SizeText",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Sys SizeText]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "System",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "SELECTCOLUMNS (",
+                "    FactPlanet,",
+                "    \"Sys Key\", FactPlanet[PlanetKey],",
+                "    \"Sys Name\", FactPlanet[PlanetName],",
+                "    \"Sys StarKey\", FactPlanet[StarKey],",
+                "    \"Sys Letter\", FactPlanet[PlanetLetter],",
+                "    \"Sys Position Value\", IF ( FactPlanet[HZPosition] < 1000, FactPlanet[HZPosition] ),",
+                "    \"Sys RadiusValue\", FactPlanet[RadiusEarth],",
+                "    \"Sys SunValue\", FactPlanet[Insolation],",
+                "    \"Sys ZoneText\", FactPlanet[HZStatus],",
+                "    \"Sys SizeText\", FactPlanet[SizeClass]",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Certainty Rule",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Rule",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Rule]",
+            "summarizeBy": "none",
+            "sortByColumn": "RuleOrder"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "RuleOrder",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[RuleOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Certainty Rule",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE (",
+                "    \"Rule\", STRING, \"RuleOrder\", INTEGER,",
+                "    { { \"Rocky size\", 1 }, { \"In habitable zone\", 2 }, { \"Both: Earth-like\", 3 } }",
+                ")"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel0",
+        "fromTable": "FactPlanet",
+        "fromColumn": "StarKey",
+        "toTable": "DimStar",
+        "toColumn": "StarKey"
+      },
+      {
+        "name": "rel1",
+        "fromTable": "FactPlanet",
+        "fromColumn": "DiscoveryKey",
+        "toTable": "DimDiscovery",
+        "toColumn": "DiscoveryKey"
+      },
+      {
+        "name": "rel2",
+        "fromTable": "FactPlanet",
+        "fromColumn": "DiscoveryYear",
+        "toTable": "DimYear",
+        "toColumn": "Year"
+      },
+      {
+        "name": "rel3",
+        "fromTable": "FactPlanet",
+        "fromColumn": "PlanetKey",
+        "toTable": "World",
+        "toColumn": "World Key"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\Users\\shoxx\\Downloads\\DatavizWC_Round2\\data\\\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+table World
+	lineageTag: 5aee453f-460b-43ea-a3cb-39bf19d0c33d
+
+	column 'World Key'
+		lineageTag: 3c80a5e7-5a1f-4a04-a998-a0b9400222ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [World Key]
+
+	column 'World Name'
+		lineageTag: 11f36a8b-2c0d-4548-9f63-88f7f0dbbead
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [World Name]
+
+	column 'World Group'
+		lineageTag: 0eb4a5d4-cfda-4af5-a12e-bd0d48096855
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [World Group]
+		sortByColumn: 'World Order'
+
+	column 'World Order'
+		lineageTag: b66f803a-a84b-4c34-93a3-c0fca8d10bb3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [World Order]
+
+	partition World = calculated
+		mode: import
+		source =
+				UNION (
+				    SELECTCOLUMNS (
+				        FILTER ( FactPlanet, NOT ISBLANK ( FactPlanet[OrbitalPeriodDays] ) && NOT ISBLANK ( FactPlanet[RadiusEarth] ) ),
+				        "World Key", FactPlanet[PlanetKey],
+				        "World Name", FactPlanet[PlanetName],
+				        "World Group", RELATED ( DimDiscovery[Method Group Short] ),
+				        "World Order", RELATED ( DimDiscovery[Method Group Short Order] )
+				    ),
+				    ROW ( "World Key", 0, "World Name", "Earth", "World Group", "Earth", "World Order", 4 )
+				)
+

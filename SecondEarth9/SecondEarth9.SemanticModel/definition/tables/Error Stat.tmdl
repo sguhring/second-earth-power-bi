@@ -1,0 +1,24 @@
+table 'Error Stat'
+	lineageTag: b61d0f32-e001-49b3-a841-2cd0bbef81b6
+
+	column Statistic
+		lineageTag: 22906f1e-c850-4abb-8e1b-32033669f6df
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Statistic]
+		sortByColumn: Percentile
+
+	column Percentile
+		lineageTag: b3188522-69f0-459e-a060-b9bf400db15a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Percentile]
+
+	partition 'Error Stat' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Statistic", STRING, "Percentile", DOUBLE,
+				    { { "Median", 0.5 }, { "90th percentile", 0.9 } }
+				)
+

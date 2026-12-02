@@ -1,0 +1,27 @@
+table 'Quality Field'
+	lineageTag: 1fd73d0a-be9b-4901-9deb-e9370cca0d39
+
+	column Field
+		lineageTag: 4998affb-d053-4021-8732-f8f6e1bff059
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Field]
+		sortByColumn: FieldOrder
+
+	column FieldOrder
+		lineageTag: 5e860f40-c61f-4d83-9838-1c8528e0d9b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FieldOrder]
+
+	partition 'Quality Field' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Field", STRING, "FieldOrder", INTEGER,
+				    {
+				        { "Radius", 1 }, { "Mass", 2 }, { "Insolation", 3 }, { "Equilibrium temp.", 4 },
+				        { "Orbital period", 5 }, { "Star temperature", 6 }, { "Distance", 7 }
+				    }
+				)
+

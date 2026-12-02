@@ -1,0 +1,140 @@
+DiscoveryKey,DiscoveryMethod,Facility,Telescope,Mission
+35,Imaging,W. M. Keck Observatory,10 m Keck II Telescope,Ground-based
+36,Imaging,Wide-field Infrared Survey Explorer (WISE) Satellite Mission,0.4 m Telescope,Ground-based
+37,Microlensing,European Space Agency (ESA) Gaia Satellite,1.45 m x 0.5 m Telescope,Other space
+38,Microlensing,K2,0.95 m Kepler Telescope,K2
+39,Microlensing,KMTNet,1.6 m wide-field telescope,Ground-based
+40,Microlensing,MOA,1.8 m MOA Telescope,Ground-based
+41,Microlensing,Mauna Kea Observatory,3.8m United Kingdom Infrared Telescope (UKIRT),Ground-based
+42,Microlensing,Multiple Observatories,Multiple Telescopes,Ground-based
+43,Microlensing,OGLE,1.3 m Warsaw University Telescope,Ground-based
+44,Orbital Brightness Modulation,Kepler,0.95 m Kepler Telescope,Kepler
+45,Pulsar Timing,Arecibo Observatory,305 m Arecibo Radio Telescope,Ground-based
+46,Pulsar Timing,Hubble Space Telescope,2.4 m Hubble Space Telescope,Other space
+47,Pulsar Timing,Multiple Facilities,Multiple Telescopes,Ground-based
+48,Pulsar Timing,Parkes Observatory,64 m Parkes Radio Telescope,Ground-based
+49,Pulsar Timing,South African Radio Astronomy Observatory (SARAO),MeerKAT Telescope,Ground-based
+50,Pulsation Timing Variations,Kepler,0.95 m Kepler Telescope,Kepler
+51,Pulsation Timing Variations,Multiple Observatories,Multiple Telescopes,Ground-based
+52,Radial Velocity,Anglo-Australian Telescope,3.9 m Anglo-Australian Telescope,Ground-based
+87,Radial Velocity,Paranal Observatory,Very Large Telescope (Antu),Ground-based
+88,Radial Velocity,Roque de los Muchachos Observatory,3.58 m Telescopio Nazionale Galileo,Ground-based
+89,Radial Velocity,Subaru Telescope,8.2 m Subaru Telescope,Ground-based
+90,Radial Velocity,SuperWASP,Canon 200mm f/1.8L,Ground-based
+91,Radial Velocity,Thueringer Landessternwarte Tautenburg,2.0 m Alfred Jensch Telescope,Ground-based
+92,Radial Velocity,University of Canterbury Mt John Observatory,1.0 m McLellan telescope,Ground-based
+93,Radial Velocity,W. M. Keck Observatory,10 m Keck I Telescope,Ground-based
+94,Radial Velocity,Xinglong Station,2.16 m Telescope,Ground-based
+95,Transit,Acton Sky Portal Observatory,279mm RASA-11 wide-field telescope,Ground-based
+96,Transit,Acton Sky Portal Observatory,Rowe-Ackermann Schmidt Astrograph telescope,Ground-based
+97,Transit,Anglo-Australian Telescope,3.9 m Anglo-Australian Telescope,Ground-based
+98,Transit,CHaracterising ExOPlanets Satellite (CHEOPS),0.3 m Ritchey-Chretien Telescope,Other space
+99,Transit,Cerro Tololo Inter-American Observatory,MEarth-South telescope array,Ground-based
+100,Transit,CoRoT,0.27 m CoRoT Telescope,Other space
+101,Transit,European Space Agency (ESA) Gaia Satellite,1.45 m x 0.5 m Telescope,Other space
+102,Transit,Gemini Observatory,8.19 m Gemini North Telescope,Ground-based
+103,Transit,HATNet,Canon 200mm f/1.8L,Ground-based
+104,Transit,HATNet,Multiple Telescopes,Ground-based
+53,Radial Velocity,Apache Point Observatory,2.5m Sloan Digital Sky Survey (SDSS) Telescope,Ground-based
+54,Radial Velocity,Bohyunsan Optical Astronomical Observatory,1.8 m Telescope,Ground-based
+55,Radial Velocity,CHaracterising ExOPlanets Satellite (CHEOPS),0.3 m Ritchey-Chretien Telescope,Other space
+56,Radial Velocity,Calar Alto Observatory,3.5 m telescope,Ground-based
+57,Radial Velocity,Cerro Tololo Inter-American Observatory,1.5 m SMARTS telescope,Ground-based
+58,Radial Velocity,CoRoT,0.27 m CoRoT Telescope,Other space
+59,Radial Velocity,European Southern Observatory,Multiple Telescopes,Ground-based
+60,Radial Velocity,Fred Lawrence Whipple Observatory,1.5 m Tillinghast Reflector Telescope,Ground-based
+61,Radial Velocity,Gemini Observatory,8.19 m Gemini North Telescope,Ground-based
+62,Radial Velocity,HATSouth,0.18 m Takahashi Epsilon Astrograph,Ground-based
+63,Radial Velocity,Haute-Provence Observatory,1.93 m Telescope,Ground-based
+64,Radial Velocity,Kitt Peak National Observatory,0.9 m KPNO Coude Feed Telescope,Ground-based
+65,Radial Velocity,La Silla Observatory,1.2 m Leonhard Euler Telescope,Ground-based
+66,Radial Velocity,La Silla Observatory,1.4 m CAT Telescope,Ground-based
+67,Radial Velocity,La Silla Observatory,1.52 m ESO Telescope,Ground-based
+68,Radial Velocity,La Silla Observatory,2.2 m MPG/ESO Telescope,Ground-based
+69,Radial Velocity,La Silla Observatory,3.6 m ESO Telescope,Ground-based
+18,Imaging,Hubble Space Telescope,2.4 m Hubble Space Telescope,Other space
+19,Imaging,Infrared Survey Facility,1.4 m IRSF Telescope,Ground-based
+20,Imaging,James Webb Space Telescope (JWST),6.5 m James Webb Space Telescope,Other space
+21,Imaging,Large Binocular Telescope Observatory,Large Binocular Telescope,Ground-based
+22,Imaging,Las Campanas Observatory,6.5 m Magellan I Baade Telescope,Ground-based
+23,Imaging,Las Campanas Observatory,6.5 m Magellan II Clay Telescope,Ground-based
+24,Imaging,Mauna Kea Observatory,3.58 m Canada-France-Hawaii Telescope (CFHT),Ground-based
+25,Imaging,Multiple Observatories,Multiple Telescopes,Ground-based
+26,Imaging,NASA Infrared Telescope Facility (IRTF),3.2 m telescope,Ground-based
+27,Imaging,Palomar Observatory,5.1 m Hale Telescope,Ground-based
+28,Imaging,Paranal Observatory,4 m ESO Vista Telescope,Ground-based
+29,Imaging,Paranal Observatory,8.2 m ESO VLT UT3 Melipal Telescope,Ground-based
+30,Imaging,Paranal Observatory,8.2 m ESO VLT UT4 Yepun Telescope,Ground-based
+31,Imaging,Spitzer Space Telescope,0.85 m Spitzer Space Telescope,Other space
+32,Imaging,Subaru Telescope,8.2 m Subaru Telescope,Ground-based
+33,Imaging,Teide Observatory,4.20 m William Herschel Telescope,Ground-based
+34,Imaging,The 2 (Two) Micron All Sky Survey (2MASS),Fred Lawrence Whipple Observatory,Ground-based
+1,Astrometry,European Space Agency (ESA) Gaia Satellite,1.45 m x 0.5 m Telescope,Other space
+2,Astrometry,Paranal Observatory,8.2 m ESO VLT UT1 Antu Telescope,Ground-based
+3,Astrometry,Very Long Baseline Array,Multiple Telescopes,Ground-based
+4,Disk Kinematics,Atacama Large Millimeter Array (ALMA),Atacama Large Millimeter Array (ALMA),Ground-based
+5,Eclipse Timing Variations,Kepler,0.95 m Kepler Telescope,Kepler
+6,Eclipse Timing Variations,Leoncito Astronomical Complex,2.15 m Jorge Sahade Telescope,Ground-based
+7,Eclipse Timing Variations,Multiple Facilities,Multiple Telescopes,Ground-based
+8,Eclipse Timing Variations,Multiple Observatories,Multiple Telescopes,Ground-based
+9,Eclipse Timing Variations,Winer Observatory,0.51 m Telescope,Ground-based
+10,Eclipse Timing Variations,Yunnan Astronomical Observatory,2.4 m Lijiang Station Telescope,Ground-based
+11,Imaging,Apache Point Observatory,ARC 3.5m Telescope,Ground-based
+12,Imaging,Cerro Tololo Inter-American Observatory,1.5 m CTIO Telescope,Ground-based
+13,Imaging,European Southern Observatory,8.2 m ESO VLT UT4 Yepun Telescope,Ground-based
+14,Imaging,European Southern Observatory,Multiple Telescopes,Ground-based
+15,Imaging,European Space Agency (ESA) Gaia Satellite,1.45 m x 0.5 m Telescope,Other space
+16,Imaging,Gemini Observatory,8.19 m Gemini North Telescope,Ground-based
+17,Imaging,Gemini Observatory,8.19 m Gemini South Telescope,Ground-based
+122,Transit,OGLE,1.3 m Warsaw University Telescope,Ground-based
+123,Transit,Paranal Observatory,8.2 m ESO VLT UT1 Antu Telescope,Ground-based
+124,Transit,Qatar,Canon 400mm f/2.8L,Ground-based
+125,Transit,SPECULOOS Southern Observatory,Multiple Telescopes,Ground-based
+126,Transit,Spitzer Space Telescope,0.85 m Spitzer Space Telescope,Other space
+127,Transit,SuperWASP,Canon 200mm f/1.8L,Ground-based
+128,Transit,SuperWASP-North,Canon 200mm f/1.8L,Ground-based
+129,Transit,SuperWASP-South,Canon 200mm f/1.8L,Ground-based
+130,Transit,TrES,0.10 m Schmidt Telescope,Ground-based
+131,Transit,Transiting Exoplanet Survey Satellite (TESS),0.1 m TESS Telescope,TESS
+132,Transit,United Kingdom Infrared Telescope,3.8 m United Kingdom Infrared Telescope,Ground-based
+133,Transit,WASP-South,Canon 200mm f/1.8L,Ground-based
+134,Transit,XO,Canon 200mm f/1.8L,Ground-based
+135,Transit,Zwicky Transient Facility,48-inch (1.2 m) Samuel Oschin telescope,Ground-based
+136,Transit Timing Variations,KOINet,Multiple Telescopes,Ground-based
+137,Transit Timing Variations,Kepler,0.95 m Kepler Telescope,Kepler
+138,Transit Timing Variations,Multiple Observatories,Multiple Telescopes,Ground-based
+139,Transit Timing Variations,Transiting Exoplanet Survey Satellite (TESS),0.1 m TESS Telescope,TESS
+105,Transit,HATSouth,0.18 m Takahashi Epsilon Astrograph,Ground-based
+106,Transit,HATSouth,Multiple Telescopes,Ground-based
+107,Transit,Haleakala Observatory,1.8-m Ritchey-Chretien Telescope,Ground-based
+108,Transit,Hubble Space Telescope,2.4 m Hubble Space Telescope,Other space
+109,Transit,K2,0.95 m Kepler Telescope,K2
+110,Transit,KELT,Mamiya 645 80mm f/1.9,Ground-based
+111,Transit,KELT,Multiple Telescopes,Ground-based
+112,Transit,KELT-North,Mamiya 645 80mm f/1.9,Ground-based
+113,Transit,KELT-South,Mamiya 645 80mm f/1.9,Ground-based
+114,Transit,Kepler,0.95 m Kepler Telescope,Kepler
+115,Transit,La Silla Observatory,0.60 m Transiting Planets and Planetesimals Small Telescope,Ground-based
+116,Transit,La Silla Observatory,2.2 m MPG/ESO Telescope,Ground-based
+117,Transit,Lowell Observatory,Perkins 1.8 m Telescope,Ground-based
+118,Transit,MEarth Project,0.4 m MEarth Telescope,Ground-based
+119,Transit,Multiple Facilities,Multiple Telescopes,Ground-based
+120,Transit,Multiple Observatories,Multiple Telescopes,Ground-based
+121,Transit,Next-Generation Transit Survey (NGTS),20 cm NGTS telescope,Ground-based
+70,Radial Velocity,La Silla Observatory,Multiple Telescopes,Ground-based
+71,Radial Velocity,Las Campanas Observatory,6.5 m Magellan II Clay Telescope,Ground-based
+72,Radial Velocity,Las Campanas Observatory,Multiple Telescopes,Ground-based
+73,Radial Velocity,Lick Observatory,0.6 m Coude Auxiliary Telescope,Ground-based
+74,Radial Velocity,Lick Observatory,2.4 m Automated Planet Finder Telescope,Ground-based
+75,Radial Velocity,Lick Observatory,3.0 m C. Donald Shane Telescope,Ground-based
+76,Radial Velocity,Lick Observatory,Automated Planet Finder Telescope,Ground-based
+77,Radial Velocity,Lick Observatory,Coude Auxiliary Telescope,Ground-based
+78,Radial Velocity,Lowell Observatory,4.3 m Lowell Discovery Telescope,Ground-based
+79,Radial Velocity,Mauna Kea Observatory,3.58 m Canada-France-Hawaii Telescope (CFHT),Ground-based
+80,Radial Velocity,McDonald Observatory,2.7 m Harlan J. Smith Telescope,Ground-based
+81,Radial Velocity,McDonald Observatory,2.7m Harlan J. Smith Telescope,Ground-based
+82,Radial Velocity,McDonald Observatory,9.2 m Hobby-Eberly Telescope,Ground-based
+83,Radial Velocity,Multiple Facilities,Multiple Telescopes,Ground-based
+84,Radial Velocity,Multiple Observatories,Multiple Telescopes,Ground-based
+85,Radial Velocity,Okayama Astrophysical Observatory,1.88 m Telescope,Ground-based
+86,Radial Velocity,Paranal Observatory,8.2 m ESO VLT UT3 Melipal Telescope,Ground-based

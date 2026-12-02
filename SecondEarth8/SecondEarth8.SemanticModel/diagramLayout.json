@@ -1,0 +1,242 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3240.800048828125,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.41380766789575,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Certainty Rule",
+          "nodeLineageTag": "f6c1f7cd-6003-400d-aa8a-3247c2d9b568",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.000000000000014,
+            "y": 309.7723647246105
+          },
+          "nodeIndex": "DimDiscovery",
+          "nodeLineageTag": "112e2706-f036-40f9-bccc-cc13ceac6499",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.41380766789575,
+            "y": 16.355748801196569
+          },
+          "nodeIndex": "DimStar",
+          "nodeLineageTag": "3cdc8180-67ac-486e-b9ef-02dddd0f95c1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 466.59080430777442,
+            "y": 526.41494986159069
+          },
+          "nodeIndex": "DimYear",
+          "nodeLineageTag": "6cbcbfd5-f9a3-4c39-bf57-4543ba298b6a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.4138076678958,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Earth Compare",
+          "nodeLineageTag": "02d4c4d2-4d0b-41b3-8255-7175213fc454",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.4138076678958,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Error Stat",
+          "nodeLineageTag": "b61d0f32-e001-49b3-a841-2cd0bbef81b6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.21157036419743,
+            "y": 176.2139843509369
+          },
+          "nodeIndex": "FactPlanet",
+          "nodeLineageTag": "567de259-a600-477b-bfb9-35052683aadf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.4138076678958,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Funnel Step",
+          "nodeLineageTag": "88237e8f-2e4f-4ec1-aaac-cd6fdf4f7773",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.4138076678958,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Quality Field",
+          "nodeLineageTag": "1fd73d0a-be9b-4901-9deb-e9370cca0d39",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.4138076678955,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Quality Scope",
+          "nodeLineageTag": "3bbd9cad-f0df-4a75-be8d-ea10844f0c3f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556.4138076678955,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Quality State",
+          "nodeLineageTag": "7be28fc6-3e7c-4413-8060-c5a8da5fd591",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840.4138076678955,
+            "y": 300.20747493079534
+          },
+          "nodeIndex": "Rank Lens",
+          "nodeLineageTag": "23648079-ace6-40ab-9ba2-003b8f4592ba",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124.4138076678955,
+            "y": 214.20747493079534
+          },
+          "nodeIndex": "RefSolarSystem",
+          "nodeLineageTag": "ea19ce09-012f-4673-9a88-acdb0d882cd9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408.4138076678955,
+            "y": 264.20747493079534
+          },
+          "nodeIndex": "Shortlist Size",
+          "nodeLineageTag": "894f7e3b-a4b4-498d-9749-74b956b861e0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692.4138076678955,
+            "y": 216.20747493079534
+          },
+          "nodeIndex": "System",
+          "nodeLineageTag": "7bbce54a-a651-4090-a311-2143a8b7aec0",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 194.24051583292507,
+            "y": -50
+          },
+          "nodeIndex": "World",
+          "nodeLineageTag": "5aee453f-460b-43ea-a3cb-39bf19d0c33d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3926.4138076678955,
+            "y": 264.20747493079534
+          },
+          "nodeIndex": "Funnel Bridge",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Alle Tabellen",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Alle Tabellen",
+  "defaultDiagram": "Alle Tabellen"
+}

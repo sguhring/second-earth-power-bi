@@ -1,0 +1,1239 @@
+// =====================================================================================
+//  Find Us a Second Earth · Power BI Dataviz World Champs 2027, Round 2
+//  Measure drafts for Simon's entry. Companion to PLAN.md (same folder).
+//
+//  HOW TO USE (Power BI Desktop, November 2026 build)
+//  1. Load the five CSVs (or open the starter .pbix). Tables are expected to be named
+//     FactPlanet, DimStar, DimDiscovery, DimYear, RefSolarSystem, with the CSV column names.
+//  2. Relationships (Model view), all single-direction, many-to-one:
+//        FactPlanet[StarKey]       -> DimStar[StarKey]
+//        FactPlanet[DiscoveryKey]  -> DimDiscovery[DiscoveryKey]
+//        FactPlanet[DiscoveryYear] -> DimYear[Year]
+//     RefSolarSystem and every table from step 3 stay unrelated (disconnected).
+//  3. PART A below: create each calculated table with Modeling > New table, and the one
+//     calculated column with Modeling > New column on DimDiscovery. Set "Sort by column"
+//     (Lens by LensOrder, Step by StepOrder, Field by FieldOrder, State by StateOrder,
+//     Scope by ScopeOrder, Metric by MetricOrder, Statistic by Percentile).
+//  4. PART B: paste this whole file into DAX query view, press Run, compare the EVALUATE
+//     results with the expected values in PART C, then click "Update model with changes"
+//     to save the measures. Afterwards move them to display folders as named in the headers.
+//  5. If IsControversial was loaded as text instead of True/False, replace
+//     "FactPlanet[IsControversial] = FALSE ()" with "FactPlanet[IsControversial] = "False"".
+//
+//  Rules kept here: no dataset value is changed; nothing external is loaded; every number
+//  that appears as text on a page comes from a measure.
+// =====================================================================================
+
+// -------------------------------------------------------------------------------------
+//  PART A · calculated tables and column (create these first, one by one)
+// -------------------------------------------------------------------------------------
+/*
+Rank Lens =
+DATATABLE (
+    "Lens", STRING, "LensOrder", INTEGER,
+    {
+        { "Confidence-weighted similarity", 1 },
+        { "Cautious similarity (low edge)", 2 },
+        { "Central similarity", 3 }
+    }
+)
+
+Shortlist Size =
+SELECTCOLUMNS ( GENERATESERIES ( 5, 25, 1 ), "Shortlist Size", [Value] )
+
+Funnel Step =
+DATATABLE (
+    "Step", STRING, "StepOrder", INTEGER,
+    {
+        { "All planets", 1 },
+        { "Enough data", 2 },
+        { "Habitable", 3 },
+        { "Rocky size", 4 },
+        { "Earth-like", 5 },
+        { "At least 90% likely", 6 }
+    }
+)
+
+Quality Field =
+DATATABLE (
+    "Field", STRING, "FieldOrder", INTEGER,
+    {
+        { "Radius", 1 }, { "Mass", 2 }, { "Insolation", 3 }, { "Equilibrium temp.", 4 },
+        { "Orbital period", 5 }, { "Star temperature", 6 }, { "Distance", 7 }
+    }
+)
+
+Quality State =
+DATATABLE (
+    "State", STRING, "StateOrder", INTEGER,
+    {
+        { "With error bars", 1 },
+        { "No error bars", 2 },
+        { "Estimate or limit", 3 },
+        { "Missing", 4 }
+    }
+)
+
+Quality Scope =
+DATATABLE (
+    "Scope", STRING, "ScopeOrder", INTEGER,
+    {
+        { "All planets", 1 }, { "Rocky size", 2 }, { "In habitable zone", 3 }, { "Earth-like shortlist", 4 }
+    }
+)
+
+Error Stat =
+DATATABLE (
+    "Statistic", STRING, "Percentile", DOUBLE,
+    { { "Median", 0.5 }, { "90th percentile", 0.9 } }
+)
+
+Earth Compare =
+DATATABLE (
+    "Metric", STRING, "MetricOrder", INTEGER,
+    {
+        { "Radius", 1 }, { "Mass", 2 }, { "Insolation", 3 },
+        { "Equilibrium temp.", 4 }, { "Orbital period", 5 }
+    }
+)
+
+// calculated column on DimDiscovery (legend of the discovery timeline)
+Method Group =
+IF (
+    DimDiscovery[DiscoveryMethod] IN { "Transit", "Radial Velocity", "Microlensing", "Imaging" },
+    DimDiscovery[DiscoveryMethod],
+    "Other (7 methods)"
+)
+
+// calculated column on DimDiscovery (legend of the period-radius scatter: at most 3 colours)
+Method Group Short =
+IF (
+    DimDiscovery[DiscoveryMethod] IN { "Transit", "Radial Velocity" },
+    DimDiscovery[DiscoveryMethod],
+    "Other methods"
+)
+
+// calculated column on FactPlanet (legend of the Earth-like box scatter; adds a label, changes no value)
+// expected counts: Earth-like 18, Disputed 3, Near miss 7, Other planets 6,442
+Box Group =
+SWITCH (
+    TRUE (),
+    FactPlanet[HZStatus] = "In zone" && FactPlanet[SizeClass] = "Rocky" && FactPlanet[IsControversial] = FALSE (), "Earth-like",
+    FactPlanet[HZStatus] = "In zone" && FactPlanet[SizeClass] = "Rocky", "Disputed (watch list)",
+    FactPlanet[HZCertainty] IN { "Entirely in zone", "Partly in zone" }
+        && FactPlanet[RockyCertainty] IN { "Entirely rocky size", "Partly rocky size" }, "Near miss: error bars reach the box",
+    "Other planets"
+)
+*/
+
+// -------------------------------------------------------------------------------------
+//  PART B · measures (all homed on FactPlanet; move to a measure table later if wanted)
+// -------------------------------------------------------------------------------------
+DEFINE
+
+    // ===== 01 Settings: single source for the definition and the handling rules =====
+    MEASURE FactPlanet[Rocky Min Radius] = 0.5
+    MEASURE FactPlanet[Rocky Max Radius] = 1.6
+    MEASURE FactPlanet[Certainty Cut-off] = 0.9
+    MEASURE FactPlanet[Default Error Percentile] = 0.9
+    MEASURE FactPlanet[High Similarity Cut-off] = 0.8
+
+    // ===== 02 Census =====
+    MEASURE FactPlanet[Planets] = COUNTROWS ( FactPlanet )
+
+    MEASURE FactPlanet[Host Stars] = DISTINCTCOUNT ( FactPlanet[StarKey] )
+
+    MEASURE FactPlanet[Multi-planet Systems] =
+        COUNTROWS (
+            FILTER ( VALUES ( FactPlanet[StarKey] ), CALCULATE ( COUNTROWS ( FactPlanet ) ) >= 2 )
+        ) + 0
+
+    MEASURE FactPlanet[Disputed Planets] =
+        CALCULATE ( [Planets], FactPlanet[IsControversial] = TRUE () ) + 0
+
+    MEASURE FactPlanet[Planets Within 100 ly] =
+        CALCULATE ( [Planets], DimStar[DistanceLy] > 0 && DimStar[DistanceLy] <= 100 ) + 0
+
+    MEASURE FactPlanet[Nearest Distance (ly)] =
+        MINX ( FactPlanet, RELATED ( DimStar[DistanceLy] ) )
+
+    MEASURE FactPlanet[Median Distance (ly)] =
+        MEDIANX (
+            FILTER ( FactPlanet, NOT ISBLANK ( RELATED ( DimStar[DistanceLy] ) ) ),
+            RELATED ( DimStar[DistanceLy] )
+        )
+
+    MEASURE FactPlanet[Planets Cumulative] =
+        VAR _y = MAX ( DimYear[Year] )
+        RETURN
+            IF (
+                NOT ISBLANK ( _y ),
+                CALCULATE ( [Planets], REMOVEFILTERS ( DimYear ), DimYear[Year] <= _y )
+            )
+
+    MEASURE FactPlanet[Share of Planets] =
+        DIVIDE ( [Planets], CALCULATE ( [Planets], REMOVEFILTERS ( DimDiscovery ) ) )
+
+    MEASURE FactPlanet[Snapshot Date Text] =
+        VAR _d = CALCULATE ( FIRSTNONBLANK ( FactPlanet[SnapshotDate], 1 ), REMOVEFILTERS () )
+        RETURN IF ( ISTEXT ( _d ), _d, FORMAT ( _d, "d mmm yyyy" ) )
+
+    MEASURE FactPlanet[Census Headline] =
+        VAR _n = [Planets]
+        VAR _methods = ADDCOLUMNS ( VALUES ( DimDiscovery[DiscoveryMethod] ), "@n", [Planets] )
+        VAR _top = TOPN ( 1, _methods, [@n], DESC )
+        VAR _topName = CONCATENATEX ( _top, DimDiscovery[DiscoveryMethod], " and " )
+        VAR _topShare = DIVIDE ( MAXX ( _top, [@n] ), _n )
+        RETURN
+            FORMAT ( _n, "#,0" ) & " planets orbit " & FORMAT ( [Host Stars], "#,0" ) & " stars, and "
+                & FORMAT ( [Multi-planet Systems], "#,0" ) & " of those stars have more than one. "
+                & _topName & " found " & FORMAT ( _topShare, "0%" ) & " of them."
+
+    MEASURE FactPlanet[Discovery Timeline Text] =
+        VAR _years = ADDCOLUMNS ( VALUES ( DimYear[Year] ), "@n", [Planets] )
+        VAR _peak = TOPN ( 1, _years, [@n], DESC )
+        VAR _peakYear = MAXX ( _peak, DimYear[Year] )
+        VAR _peakN = MAXX ( _peak, [@n] )
+        VAR _peakTransit =
+            CALCULATE ( [Planets], DimYear[Year] = _peakYear, DimDiscovery[DiscoveryMethod] = "Transit" ) + 0
+        VAR _kepler = DIVIDE ( CALCULATE ( [Planets], DimDiscovery[Mission] IN { "Kepler", "K2" } ), [Planets] )
+        VAR _tess = DIVIDE ( CALCULATE ( [Planets], DimDiscovery[Mission] = "TESS" ), [Planets] )
+        RETURN
+            "The record year was " & _peakYear & ": " & FORMAT ( _peakN, "#,0" ) & " planets, "
+                & FORMAT ( _peakTransit, "#,0" ) & " of them by transit. The Kepler and K2 missions found "
+                & FORMAT ( _kepler, "0%" ) & " of all planets, TESS " & FORMAT ( _tess, "0%" ) & "."
+
+    MEASURE FactPlanet[Habitable Zone Text] =
+        VAR _inZone = CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone" ) + 0
+        VAR _inZoneG = CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone", DimStar[SpectralClass] = "G" ) + 0
+        VAR _rocky = CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone", FactPlanet[SizeClass] = "Rocky" ) + 0
+        VAR _rockyG =
+            CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone", FactPlanet[SizeClass] = "Rocky", DimStar[SpectralClass] = "G" ) + 0
+        VAR _rockyMK =
+            CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone", FactPlanet[SizeClass] = "Rocky", DimStar[SpectralClass] IN { "M", "K" } ) + 0
+        RETURN
+            _inZone & " planets sit in their star's habitable zone, " & _inZoneG & " of them around Sun-like G stars. "
+                & IF ( _rockyG = 0, "None of those " & _inZoneG & " is rocky-sized: the ", _rockyG & " of those are rocky-sized; the " )
+                & _rocky & " rocky-sized ones " & IF ( _rockyMK = _rocky, "all orbit", "mostly orbit" ) & " cooler M and K dwarfs."
+
+    MEASURE FactPlanet[Funnel Count] =
+        VAR _step = SELECTEDVALUE ( 'Funnel Step'[StepOrder] )
+        VAR _known =
+            FILTER (
+                FactPlanet,
+                NOT ISBLANK ( FactPlanet[RadiusEarth] )
+                    && NOT ISBLANK ( FactPlanet[Insolation] )
+                    && NOT ISBLANK ( RELATED ( DimStar[HZInnerFlux] ) )
+            )
+        RETURN
+            SWITCH (
+                _step,
+                1, [Planets],
+                2, COUNTROWS ( _known ),
+                3, COUNTROWS ( FILTER ( _known, FactPlanet[HZStatus] = "In zone" ) ),
+                4, COUNTROWS ( FILTER ( _known, FactPlanet[HZStatus] = "In zone" && FactPlanet[SizeClass] = "Rocky" ) ),
+                5, [Earth-like Planets],
+                6, [Earth-like Planets Sure]
+            )
+
+    // ===== 03 Earth-like definition and eligibility =====
+    MEASURE FactPlanet[Earth-like Planets] =
+        COUNTROWS (
+            FILTER (
+                FactPlanet,
+                FactPlanet[HZStatus] = "In zone"
+                    && FactPlanet[SizeClass] = "Rocky"
+                    && FactPlanet[IsControversial] = FALSE ()
+            )
+        ) + 0
+
+    MEASURE FactPlanet[Is Earth-like] =
+        HASONEVALUE ( FactPlanet[PlanetKey] ) && [Earth-like Planets] = 1
+
+    MEASURE FactPlanet[Earth-like Planets All] =
+        CALCULATE ( [Earth-like Planets], REMOVEFILTERS () )
+
+    MEASURE FactPlanet[Earth-like Planets Sure] =
+        VAR _pool =
+            FILTER (
+                FactPlanet,
+                FactPlanet[HZStatus] = "In zone"
+                    && FactPlanet[SizeClass] = "Rocky"
+                    && FactPlanet[IsControversial] = FALSE ()
+            )
+        RETURN
+            COUNTROWS ( FILTER ( _pool, [P Earth-like] >= [Certainty Cut-off] ) ) + 0
+
+    MEASURE FactPlanet[Earth-like Planets Sure All] =
+        CALCULATE ( [Earth-like Planets Sure], REMOVEFILTERS () )
+
+    MEASURE FactPlanet[Share Mass Not Measured] =
+        VAR _all = ALL ( FactPlanet )
+        VAR _notMeasured =
+            FILTER (
+                _all,
+                NOT ISBLANK ( FactPlanet[MassEarth] )
+                    && ( FactPlanet[MassSource] <> "Measured"
+                        || FactPlanet[MassType] IN { "Msini", "Msin(i)/sin(i)" } )
+            )
+        RETURN
+            DIVIDE ( COUNTROWS ( _notMeasured ), COUNTROWS ( _all ) )
+
+    MEASURE FactPlanet[Definition Text] =
+        "Earth-like means all three: (1) rocky size, " & FORMAT ( [Rocky Min Radius], "0.0" ) & " to "
+            & FORMAT ( [Rocky Max Radius], "0.0" ) & " Earth radii; (2) inside its star's conservative habitable zone, "
+            & "between the runaway-greenhouse and maximum-greenhouse limits; (3) not disputed in the archive. "
+            & "Mass is not used, because " & FORMAT ( [Share Mass Not Measured], "0%" )
+            & " of masses are estimates, limits or minimum masses."
+
+    MEASURE FactPlanet[Eligibility Text] =
+        VAR _hz = SELECTEDVALUE ( FactPlanet[HZStatus] )
+        VAR _size = SELECTEDVALUE ( FactPlanet[SizeClass] )
+        VAR _disputed = SELECTEDVALUE ( FactPlanet[IsControversial] )
+        RETURN
+            IF (
+                HASONEVALUE ( FactPlanet[PlanetKey] ),
+                SWITCH (
+                    TRUE (),
+                    [Is Earth-like], "Meets all three Earth-like rules.",
+                    _hz = "Unknown", "Cannot be judged: insolation or the habitable-zone model is missing.",
+                    _hz <> "In zone", "Outside the habitable zone (" & LOWER ( _hz ) & ").",
+                    _size <> "Rocky", "Not rocky size (" & _size & ").",
+                    _disputed, "Disputed in the archive, so it stays on a watch list and is not ranked."
+                )
+            )
+
+    // ===== 04 Planet values, error bands and probabilities =====
+    MEASURE FactPlanet[Planet Radius] = SELECTEDVALUE ( FactPlanet[RadiusEarth] )
+
+    MEASURE FactPlanet[Planet Insolation] = SELECTEDVALUE ( FactPlanet[Insolation] )
+
+    MEASURE FactPlanet[ESI] = SELECTEDVALUE ( FactPlanet[EarthSimilarity] )
+
+    MEASURE FactPlanet[HZ Position] = SELECTEDVALUE ( FactPlanet[HZPosition] )
+
+    MEASURE FactPlanet[Distance (ly)] =
+        IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[DistanceLy] ) ) )
+
+    MEASURE FactPlanet[HZ Inner Flux] =
+        IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[HZInnerFlux] ) ) )
+
+    MEASURE FactPlanet[HZ Outer Flux] =
+        IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), MAXX ( FactPlanet, RELATED ( DimStar[HZOuterFlux] ) ) )
+
+    MEASURE FactPlanet[Discovery Method] =
+        IF (
+            HASONEVALUE ( FactPlanet[PlanetKey] ),
+            CONCATENATEX ( FactPlanet, RELATED ( DimDiscovery[DiscoveryMethod] ), ", " )
+        )
+
+    MEASURE FactPlanet[Method Colour] =
+        SWITCH (
+            [Discovery Method],
+            "Transit", "#76944C",
+            "Radial Velocity", "#2A78D6",
+            "Microlensing", "#C0457E",
+            "Imaging", "#7A4A00",
+            "#3A382F"
+        )
+
+    // default relative error = 90th percentile of the measured errors (data-derived, global)
+    MEASURE FactPlanet[Default Rel Error Radius] =
+        VAR _t =
+            FILTER (
+                ALL ( FactPlanet ),
+                FactPlanet[SizeClass] = "Rocky"
+                    && FactPlanet[RadiusSource] = "Measured"
+                    && NOT ISBLANK ( FactPlanet[RadiusEarthUpper] )
+                    && NOT ISBLANK ( FactPlanet[RadiusEarthLower] )
+                    && NOT ( FactPlanet[RadiusEarthUpper] = 0 && FactPlanet[RadiusEarthLower] = 0 )
+                    && FactPlanet[RadiusEarth] > 0
+            )
+        RETURN
+            PERCENTILEX.INC (
+                _t,
+                DIVIDE ( ABS ( FactPlanet[RadiusEarthUpper] ) + ABS ( FactPlanet[RadiusEarthLower] ), 2 * FactPlanet[RadiusEarth] ),
+                [Default Error Percentile]
+            )
+
+    MEASURE FactPlanet[Default Rel Error Insolation] =
+        VAR _t =
+            FILTER (
+                ALL ( FactPlanet ),
+                FactPlanet[SizeClass] = "Rocky"
+                    && NOT ISBLANK ( FactPlanet[InsolationUpper] )
+                    && NOT ISBLANK ( FactPlanet[InsolationLower] )
+                    && NOT ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 )
+                    && FactPlanet[Insolation] > 0
+            )
+        RETURN
+            PERCENTILEX.INC (
+                _t,
+                DIVIDE ( ABS ( FactPlanet[InsolationUpper] ) + ABS ( FactPlanet[InsolationLower] ), 2 * FactPlanet[Insolation] ),
+                [Default Error Percentile]
+            )
+
+    MEASURE FactPlanet[Radius Error Missing] =
+        VAR _u = SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] )
+        VAR _l = SELECTEDVALUE ( FactPlanet[RadiusEarthLower] )
+        RETURN ISBLANK ( _u ) || ISBLANK ( _l ) || ( _u = 0 && _l = 0 )
+
+    MEASURE FactPlanet[Insolation Error Missing] =
+        VAR _u = SELECTEDVALUE ( FactPlanet[InsolationUpper] )
+        VAR _l = SELECTEDVALUE ( FactPlanet[InsolationLower] )
+        RETURN ISBLANK ( _u ) || ISBLANK ( _l ) || ( _u = 0 && _l = 0 )
+
+    MEASURE FactPlanet[Radius Low] =
+        VAR _r = [Planet Radius]
+        VAR _lo =
+            IF (
+                [Radius Error Missing],
+                _r * ( 1 - [Default Rel Error Radius] ),
+                _r + SELECTEDVALUE ( FactPlanet[RadiusEarthLower] )
+            )
+        RETURN IF ( NOT ISBLANK ( _r ), MAX ( _lo, 0.000001 ) )
+
+    MEASURE FactPlanet[Radius High] =
+        VAR _r = [Planet Radius]
+        RETURN
+            IF (
+                NOT ISBLANK ( _r ),
+                IF (
+                    [Radius Error Missing],
+                    _r * ( 1 + [Default Rel Error Radius] ),
+                    _r + SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] )
+                )
+            )
+
+    MEASURE FactPlanet[Insolation Low] =
+        VAR _s = [Planet Insolation]
+        VAR _lo =
+            IF (
+                [Insolation Error Missing],
+                _s * ( 1 - [Default Rel Error Insolation] ),
+                _s + SELECTEDVALUE ( FactPlanet[InsolationLower] )
+            )
+        RETURN IF ( NOT ISBLANK ( _s ), MAX ( _lo, 0.000001 ) )
+
+    MEASURE FactPlanet[Insolation High] =
+        VAR _s = [Planet Insolation]
+        RETURN
+            IF (
+                NOT ISBLANK ( _s ),
+                IF (
+                    [Insolation Error Missing],
+                    _s * ( 1 + [Default Rel Error Insolation] ),
+                    _s + SELECTEDVALUE ( FactPlanet[InsolationUpper] )
+                )
+            )
+
+    // Earth Similarity (radius + insolation form, as in the dataset) at the corners of the 1-sigma box
+    MEASURE FactPlanet[ESI Low] =
+        VAR _rl = [Radius Low]
+        VAR _rh = [Radius High]
+        VAR _sl = [Insolation Low]
+        VAR _sh = [Insolation High]
+        VAR _frl = DIVIDE ( _rl - 1, _rl + 1 ) ^ 2
+        VAR _frh = DIVIDE ( _rh - 1, _rh + 1 ) ^ 2
+        VAR _fsl = DIVIDE ( _sl - 1, _sl + 1 ) ^ 2
+        VAR _fsh = DIVIDE ( _sh - 1, _sh + 1 ) ^ 2
+        RETURN
+            IF (
+                NOT ISBLANK ( _rl ) && NOT ISBLANK ( _sl ),
+                1 - SQRT ( 0.5 * ( MAX ( _frl, _frh ) + MAX ( _fsl, _fsh ) ) )
+            )
+
+    MEASURE FactPlanet[ESI High] =
+        VAR _rl = [Radius Low]
+        VAR _rh = [Radius High]
+        VAR _sl = [Insolation Low]
+        VAR _sh = [Insolation High]
+        VAR _frl = DIVIDE ( _rl - 1, _rl + 1 ) ^ 2
+        VAR _frh = DIVIDE ( _rh - 1, _rh + 1 ) ^ 2
+        VAR _fsl = DIVIDE ( _sl - 1, _sl + 1 ) ^ 2
+        VAR _fsh = DIVIDE ( _sh - 1, _sh + 1 ) ^ 2
+        VAR _minR = IF ( _rl <= 1 && _rh >= 1, 0, MIN ( _frl, _frh ) )
+        VAR _minS = IF ( _sl <= 1 && _sh >= 1, 0, MIN ( _fsl, _fsh ) )
+        RETURN
+            IF (
+                NOT ISBLANK ( _rl ) && NOT ISBLANK ( _sl ),
+                1 - SQRT ( 0.5 * ( _minR + _minS ) )
+            )
+
+    MEASURE FactPlanet[ESI Band Text] =
+        IF ( NOT ISBLANK ( [ESI Low] ), FORMAT ( [ESI Low], "0.000" ) & "–" & FORMAT ( [ESI High], "0.000" ) )
+
+    // two-piece normal: below the catalogue value use the lower error, above it the upper error
+    MEASURE FactPlanet[P Rocky Size] =
+        VAR _r = [Planet Radius]
+        VAR _sdLo = MAX ( _r - [Radius Low], 0.000001 )
+        VAR _sdHi = MAX ( [Radius High] - _r, 0.000001 )
+        VAR _a = [Rocky Min Radius]
+        VAR _b = [Rocky Max Radius]
+        VAR _cdfA = IF ( _a <= _r, NORM.DIST ( _a, _r, _sdLo, TRUE ), NORM.DIST ( _a, _r, _sdHi, TRUE ) )
+        VAR _cdfB = IF ( _b <= _r, NORM.DIST ( _b, _r, _sdLo, TRUE ), NORM.DIST ( _b, _r, _sdHi, TRUE ) )
+        RETURN IF ( NOT ISBLANK ( _r ), MAX ( 0, _cdfB - _cdfA ) )
+
+    MEASURE FactPlanet[P In Habitable Zone] =
+        VAR _s = [Planet Insolation]
+        VAR _sdLo = MAX ( _s - [Insolation Low], 0.000001 )
+        VAR _sdHi = MAX ( [Insolation High] - _s, 0.000001 )
+        VAR _a = [HZ Outer Flux]
+        VAR _b = [HZ Inner Flux]
+        VAR _cdfA = IF ( _a <= _s, NORM.DIST ( _a, _s, _sdLo, TRUE ), NORM.DIST ( _a, _s, _sdHi, TRUE ) )
+        VAR _cdfB = IF ( _b <= _s, NORM.DIST ( _b, _s, _sdLo, TRUE ), NORM.DIST ( _b, _s, _sdHi, TRUE ) )
+        RETURN IF ( NOT ISBLANK ( _s ) && NOT ISBLANK ( _a ), MAX ( 0, _cdfB - _cdfA ) )
+
+    MEASURE FactPlanet[P Earth-like] = [P Rocky Size] * [P In Habitable Zone]
+
+    MEASURE FactPlanet[Flags Text] =
+        VAR _rs = SELECTEDVALUE ( FactPlanet[RadiusSource] )
+        VAR _massType = SELECTEDVALUE ( FactPlanet[MassType] )
+        VAR _massSource = SELECTEDVALUE ( FactPlanet[MassSource] )
+        VAR _model =
+            IF ( HASONEVALUE ( FactPlanet[PlanetKey] ), CONCATENATEX ( FactPlanet, RELATED ( DimStar[HZModelRange] ), ", " ) )
+        VAR _f1 =
+            SWITCH (
+                TRUE (),
+                _rs = "Missing", "Radius missing",
+                _rs = "Estimated" && _massType IN { "Msini", "Msin(i)/sin(i)" }, "Radius inferred from a minimum mass",
+                _rs = "Estimated", "Radius estimated from mass",
+                _rs = "Lower limit", "Radius is a lower limit",
+                [Radius Error Missing], "Radius without error bars"
+            )
+        VAR _f2 =
+            SWITCH (
+                TRUE (),
+                ISBLANK ( [Planet Insolation] ), "Insolation missing",
+                [Insolation Error Missing], "Insolation without error bars"
+            )
+        VAR _f3 = IF ( _model = "Extrapolated", "Habitable-zone model extrapolated for this star" )
+        VAR _f4 = IF ( _massSource = "Upper limit", "Mass is an upper limit" )
+        VAR _f5 = IF ( SELECTEDVALUE ( FactPlanet[IsControversial] ) = TRUE (), "Disputed in the archive" )
+        RETURN
+            IF (
+                HASONEVALUE ( FactPlanet[PlanetKey] ),
+                CONCATENATEX ( FILTER ( { _f1, _f2, _f3, _f4, _f5 }, [Value] <> "" ), [Value], " · " )
+            )
+
+    // ===== 05 Ranking =====
+    MEASURE FactPlanet[Suitability Score] =
+        VAR _lens = SELECTEDVALUE ( 'Rank Lens'[LensOrder], 1 )
+        RETURN
+            IF (
+                [Is Earth-like],
+                SWITCH ( _lens, 1, [ESI] * [P Earth-like], 2, [ESI Low], 3, [ESI] )
+            )
+
+    // tie-break: the nearer planet ranks higher (1e-9 per light-year never outweighs a 0.001 score step)
+    MEASURE FactPlanet[Suitability Score Ranked] =
+        VAR _s = [Suitability Score]
+        RETURN IF ( NOT ISBLANK ( _s ), _s - [Distance (ly)] * 0.000000001 )
+
+    MEASURE FactPlanet[Shortlist Rank] =
+        VAR _pool =
+            CALCULATETABLE (
+                FactPlanet,
+                REMOVEFILTERS ( FactPlanet ),
+                FactPlanet[HZStatus] = "In zone",
+                FactPlanet[SizeClass] = "Rocky",
+                FactPlanet[IsControversial] = FALSE ()
+            )
+        RETURN
+            IF ( [Is Earth-like], RANKX ( _pool, [Suitability Score Ranked], , DESC, SKIP ) )
+
+    MEASURE FactPlanet[Rank Confidence-weighted] = CALCULATE ( [Shortlist Rank], REMOVEFILTERS ( 'Rank Lens' ), 'Rank Lens'[LensOrder] = 1 )
+
+    MEASURE FactPlanet[Rank Cautious] = CALCULATE ( [Shortlist Rank], REMOVEFILTERS ( 'Rank Lens' ), 'Rank Lens'[LensOrder] = 2 )
+
+    MEASURE FactPlanet[Rank Central] = CALCULATE ( [Shortlist Rank], REMOVEFILTERS ( 'Rank Lens' ), 'Rank Lens'[LensOrder] = 3 )
+
+    MEASURE FactPlanet[Rank Range Text] =
+        VAR _a = [Rank Confidence-weighted]
+        VAR _b = [Rank Cautious]
+        VAR _c = [Rank Central]
+        VAR _lo = MIN ( MIN ( _a, _b ), _c )
+        VAR _hi = MAX ( MAX ( _a, _b ), _c )
+        RETURN
+            IF ( NOT ISBLANK ( _a ), IF ( _lo = _hi, FORMAT ( _lo, "0" ), _lo & "–" & _hi ) )
+
+    MEASURE FactPlanet[Shortlist Size Value] = SELECTEDVALUE ( 'Shortlist Size'[Shortlist Size], 25 )
+
+    MEASURE FactPlanet[In Shortlist] =
+        VAR _r = [Shortlist Rank]
+        RETURN IF ( NOT ISBLANK ( _r ) && _r <= [Shortlist Size Value], 1 )
+
+    MEASURE FactPlanet[Closeness] =
+        VAR _d = [Distance (ly)]
+        RETURN IF ( _d > 0, DIVIDE ( 1, SQRT ( _d ) ) )
+
+    // ===== 06 Shortlist narrative =====
+    MEASURE FactPlanet[Shortlist Headline] =
+        VAR _pool =
+            CALCULATETABLE (
+                FactPlanet,
+                REMOVEFILTERS ( FactPlanet ),
+                FactPlanet[HZStatus] = "In zone",
+                FactPlanet[SizeClass] = "Rocky",
+                FactPlanet[IsControversial] = FALSE ()
+            )
+        VAR _top = TOPN ( 1, _pool, [Suitability Score Ranked], DESC )
+        VAR _name = CONCATENATEX ( _top, FactPlanet[PlanetName], ", " )
+        VAR _esi = MAXX ( _top, FactPlanet[EarthSimilarity] )
+        VAR _band = CONCATENATEX ( _top, [ESI Band Text], ", " )
+        VAR _p = MAXX ( _top, [P Earth-like] )
+        VAR _lens = SELECTEDVALUE ( 'Rank Lens'[Lens], "Confidence-weighted similarity" )
+        RETURN
+            [Earth-like Planets All] & " planets meet our Earth-like definition, and " & [Earth-like Planets Sure All]
+                & " of them are at least " & FORMAT ( [Certainty Cut-off], "0%" ) & " likely to truly qualify. Ranked by "
+                & LOWER ( _lens ) & ", " & _name & " comes first: Earth Similarity " & FORMAT ( _esi, "0.000" )
+                & " (1σ band " & _band & "), " & FORMAT ( _p, "0%" ) & " likely Earth-like."
+
+    MEASURE FactPlanet[Nearest Candidate Text] =
+        VAR _pool =
+            CALCULATETABLE (
+                FactPlanet,
+                REMOVEFILTERS ( FactPlanet ),
+                FactPlanet[HZStatus] = "In zone",
+                FactPlanet[SizeClass] = "Rocky",
+                FactPlanet[IsControversial] = FALSE ()
+            )
+        VAR _near = TOPN ( 1, _pool, RELATED ( DimStar[DistanceLy] ), ASC )
+        VAR _name = CONCATENATEX ( _near, FactPlanet[PlanetName], ", " )
+        VAR _dist = MAXX ( _near, RELATED ( DimStar[DistanceLy] ) )
+        VAR _rank = MAXX ( _near, [Shortlist Rank] )
+        VAR _flag = CONCATENATEX ( _near, [Flags Text], ", " )
+        RETURN
+            "The nearest candidate, " & _name & " (" & FORMAT ( _dist, "0.0" ) & " light-years), ranks " & _rank
+                & IF ( _flag <> "", ". Caveat: " & LOWER ( _flag ) & ".", "." )
+
+    MEASURE FactPlanet[Trade-off Text] =
+        VAR _pool =
+            CALCULATETABLE (
+                FactPlanet,
+                REMOVEFILTERS ( FactPlanet ),
+                FactPlanet[HZStatus] = "In zone",
+                FactPlanet[SizeClass] = "Rocky",
+                FactPlanet[IsControversial] = FALSE ()
+            )
+        VAR _rv = FILTER ( _pool, RELATED ( DimDiscovery[DiscoveryMethod] ) = "Radial Velocity" )
+        VAR _tr = FILTER ( _pool, RELATED ( DimDiscovery[DiscoveryMethod] ) = "Transit" )
+        VAR _rvN = COUNTROWS ( _rv ) + 0
+        VAR _rvMax = MAXX ( _rv, RELATED ( DimStar[DistanceLy] ) )
+        VAR _rvMeasured = COUNTROWS ( FILTER ( _rv, FactPlanet[RadiusSource] = "Measured" ) ) + 0
+        VAR _trN = COUNTROWS ( _tr ) + 0
+        VAR _trNear = COUNTROWS ( FILTER ( _tr, RELATED ( DimStar[DistanceLy] ) <= 50 ) ) + 0
+        RETURN
+            "The board faces a trade-off. " & _rvN & " candidates were found by radial velocity: all lie within "
+                & FORMAT ( _rvMax, "0" ) & " light-years, and " & IF ( _rvMeasured = 0, "none", _rvMeasured )
+                & " has a measured radius. The " & _trN & " transiting candidates have measured radii, but only "
+                & _trNear & " lie within 50 light-years."
+
+    MEASURE FactPlanet[Shortlist Missing Data Text] =
+        VAR _pool =
+            CALCULATETABLE (
+                FactPlanet,
+                REMOVEFILTERS ( FactPlanet ),
+                FactPlanet[HZStatus] = "In zone",
+                FactPlanet[SizeClass] = "Rocky",
+                FactPlanet[IsControversial] = FALSE ()
+            )
+        VAR _rMiss = COUNTROWS ( FILTER ( _pool, [Radius Error Missing] ) ) + 0
+        VAR _sMiss = COUNTROWS ( FILTER ( _pool, [Insolation Error Missing] ) ) + 0
+        RETURN
+            "Error bars are missing for " & _rMiss & " radii and " & _sMiss & " insolation value"
+                & IF ( _sMiss = 1, "", "s" ) & " on this list. They get the "
+                & FORMAT ( [Default Error Percentile] * 100, "0" ) & "th-percentile error of measured rocky planets (±"
+                & FORMAT ( [Default Rel Error Radius], "0.0%" ) & " radius, ±" & FORMAT ( [Default Rel Error Insolation], "0.0%" )
+                & " insolation) instead of counting as exact. No dataset value was changed."
+
+    MEASURE FactPlanet[Ranking Stability Text] =
+        VAR _pool =
+            ADDCOLUMNS (
+                CALCULATETABLE (
+                    FactPlanet,
+                    REMOVEFILTERS ( FactPlanet ),
+                    FactPlanet[HZStatus] = "In zone",
+                    FactPlanet[SizeClass] = "Rocky",
+                    FactPlanet[IsControversial] = FALSE ()
+                ),
+                "@r1", [Rank Confidence-weighted],
+                "@r2", [Rank Cautious],
+                "@r3", [Rank Central]
+            )
+        VAR _top5 = FILTER ( _pool, [@r1] <= 5 && [@r2] <= 5 && [@r3] <= 5 )
+        VAR _top10 = COUNTROWS ( FILTER ( _pool, [@r1] <= 10 && [@r2] <= 10 && [@r3] <= 10 ) ) + 0
+        RETURN
+            "Does the ranking hold? Under all three lenses " & _top10 & " planets stay in the top 10 and "
+                & COUNTROWS ( _top5 ) + 0 & " in the top 5 (" & CONCATENATEX ( _top5, FactPlanet[PlanetName], ", " )
+                & "). The order inside the list depends on how much weight certainty gets, so read each rank with its range."
+
+    // ===== 07 Data gaps and certainty =====
+    MEASURE FactPlanet[Quality Scope Rows] =
+        VAR _scope = SELECTEDVALUE ( 'Quality Scope'[ScopeOrder], 1 )
+        RETURN
+            COUNTROWS (
+                FILTER (
+                    FactPlanet,
+                    SWITCH (
+                        _scope,
+                        1, TRUE (),
+                        2, FactPlanet[SizeClass] = "Rocky",
+                        3, FactPlanet[HZStatus] = "In zone",
+                        4, FactPlanet[HZStatus] = "In zone" && FactPlanet[SizeClass] = "Rocky" && FactPlanet[IsControversial] = FALSE ()
+                    )
+                )
+            )
+
+    // state codes: 1 measured with error bars, 2 measured without, 3 estimate/limit/minimum, 4 missing
+    MEASURE FactPlanet[Quality Count] =
+        VAR _scope = SELECTEDVALUE ( 'Quality Scope'[ScopeOrder], 1 )
+        VAR _field = SELECTEDVALUE ( 'Quality Field'[FieldOrder] )
+        VAR _state = SELECTEDVALUE ( 'Quality State'[StateOrder] )
+        VAR _rows =
+            FILTER (
+                FactPlanet,
+                SWITCH (
+                    _scope,
+                    1, TRUE (),
+                    2, FactPlanet[SizeClass] = "Rocky",
+                    3, FactPlanet[HZStatus] = "In zone",
+                    4, FactPlanet[HZStatus] = "In zone" && FactPlanet[SizeClass] = "Rocky" && FactPlanet[IsControversial] = FALSE ()
+                )
+            )
+        RETURN
+            COUNTROWS (
+                FILTER (
+                    _rows,
+                    VAR _code =
+                        SWITCH (
+                            _field,
+                            1,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( FactPlanet[RadiusEarth] ), 4,
+                                    FactPlanet[RadiusSource] <> "Measured", 3,
+                                    ISBLANK ( FactPlanet[RadiusEarthUpper] ) || ISBLANK ( FactPlanet[RadiusEarthLower] )
+                                        || ( FactPlanet[RadiusEarthUpper] = 0 && FactPlanet[RadiusEarthLower] = 0 ), 2,
+                                    1
+                                ),
+                            2,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( FactPlanet[MassEarth] ), 4,
+                                    FactPlanet[MassSource] <> "Measured"
+                                        || FactPlanet[MassType] IN { "Msini", "Msin(i)/sin(i)" }, 3,
+                                    ISBLANK ( FactPlanet[MassEarthUpper] ) || ISBLANK ( FactPlanet[MassEarthLower] )
+                                        || ( FactPlanet[MassEarthUpper] = 0 && FactPlanet[MassEarthLower] = 0 ), 2,
+                                    1
+                                ),
+                            3,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( FactPlanet[Insolation] ), 4,
+                                    ISBLANK ( FactPlanet[InsolationUpper] ) || ISBLANK ( FactPlanet[InsolationLower] )
+                                        || ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 ), 2,
+                                    1
+                                ),
+                            4,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( FactPlanet[EquilibriumTempK] ), 4,
+                                    ISBLANK ( FactPlanet[EquilibriumTempKUpper] ) || ISBLANK ( FactPlanet[EquilibriumTempKLower] )
+                                        || ( FactPlanet[EquilibriumTempKUpper] = 0 && FactPlanet[EquilibriumTempKLower] = 0 ), 2,
+                                    1
+                                ),
+                            5,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( FactPlanet[OrbitalPeriodDays] ), 4,
+                                    ISBLANK ( FactPlanet[OrbitalPeriodDaysUpper] ) || ISBLANK ( FactPlanet[OrbitalPeriodDaysLower] )
+                                        || ( FactPlanet[OrbitalPeriodDaysUpper] = 0 && FactPlanet[OrbitalPeriodDaysLower] = 0 ), 2,
+                                    1
+                                ),
+                            6,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( RELATED ( DimStar[StarTempK] ) ), 4,
+                                    ISBLANK ( RELATED ( DimStar[StarTempKUpper] ) ) || ISBLANK ( RELATED ( DimStar[StarTempKLower] ) )
+                                        || ( RELATED ( DimStar[StarTempKUpper] ) = 0 && RELATED ( DimStar[StarTempKLower] ) = 0 ), 2,
+                                    1
+                                ),
+                            7,
+                                SWITCH (
+                                    TRUE (),
+                                    ISBLANK ( RELATED ( DimStar[DistancePc] ) ), 4,
+                                    ISBLANK ( RELATED ( DimStar[DistancePcUpper] ) ) || ISBLANK ( RELATED ( DimStar[DistancePcLower] ) )
+                                        || ( RELATED ( DimStar[DistancePcUpper] ) = 0 && RELATED ( DimStar[DistancePcLower] ) = 0 ), 2,
+                                    1
+                                )
+                        )
+                    RETURN _code = _state
+                )
+            ) + 0
+
+    MEASURE FactPlanet[Quality Share] = DIVIDE ( [Quality Count], [Quality Scope Rows] )
+
+    // half-width of the error bar relative to the value; the percentile comes from 'Error Stat'
+    MEASURE FactPlanet[Relative Error] =
+        VAR _scope = SELECTEDVALUE ( 'Quality Scope'[ScopeOrder], 1 )
+        VAR _field = SELECTEDVALUE ( 'Quality Field'[FieldOrder] )
+        VAR _k = SELECTEDVALUE ( 'Error Stat'[Percentile], 0.5 )
+        VAR _rows =
+            FILTER (
+                FactPlanet,
+                SWITCH (
+                    _scope,
+                    1, TRUE (),
+                    2, FactPlanet[SizeClass] = "Rocky",
+                    3, FactPlanet[HZStatus] = "In zone",
+                    4, FactPlanet[HZStatus] = "In zone" && FactPlanet[SizeClass] = "Rocky" && FactPlanet[IsControversial] = FALSE ()
+                )
+            )
+        RETURN
+            SWITCH (
+                _field,
+                1,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( FactPlanet[RadiusEarth] ) && NOT ISBLANK ( FactPlanet[RadiusEarthUpper] )
+                                && NOT ISBLANK ( FactPlanet[RadiusEarthLower] )
+                                && NOT ( FactPlanet[RadiusEarthUpper] = 0 && FactPlanet[RadiusEarthLower] = 0 )
+                                && FactPlanet[RadiusEarth] <> 0 ),
+                        DIVIDE ( ABS ( FactPlanet[RadiusEarthUpper] ) + ABS ( FactPlanet[RadiusEarthLower] ), 2 * ABS ( FactPlanet[RadiusEarth] ) ),
+                        _k ),
+                2,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( FactPlanet[MassEarth] ) && NOT ISBLANK ( FactPlanet[MassEarthUpper] )
+                                && NOT ISBLANK ( FactPlanet[MassEarthLower] )
+                                && NOT ( FactPlanet[MassEarthUpper] = 0 && FactPlanet[MassEarthLower] = 0 )
+                                && FactPlanet[MassEarth] <> 0 ),
+                        DIVIDE ( ABS ( FactPlanet[MassEarthUpper] ) + ABS ( FactPlanet[MassEarthLower] ), 2 * ABS ( FactPlanet[MassEarth] ) ),
+                        _k ),
+                3,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( FactPlanet[Insolation] ) && NOT ISBLANK ( FactPlanet[InsolationUpper] )
+                                && NOT ISBLANK ( FactPlanet[InsolationLower] )
+                                && NOT ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 )
+                                && FactPlanet[Insolation] <> 0 ),
+                        DIVIDE ( ABS ( FactPlanet[InsolationUpper] ) + ABS ( FactPlanet[InsolationLower] ), 2 * ABS ( FactPlanet[Insolation] ) ),
+                        _k ),
+                4,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( FactPlanet[EquilibriumTempK] ) && NOT ISBLANK ( FactPlanet[EquilibriumTempKUpper] )
+                                && NOT ISBLANK ( FactPlanet[EquilibriumTempKLower] )
+                                && NOT ( FactPlanet[EquilibriumTempKUpper] = 0 && FactPlanet[EquilibriumTempKLower] = 0 )
+                                && FactPlanet[EquilibriumTempK] <> 0 ),
+                        DIVIDE ( ABS ( FactPlanet[EquilibriumTempKUpper] ) + ABS ( FactPlanet[EquilibriumTempKLower] ), 2 * ABS ( FactPlanet[EquilibriumTempK] ) ),
+                        _k ),
+                5,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( FactPlanet[OrbitalPeriodDays] ) && NOT ISBLANK ( FactPlanet[OrbitalPeriodDaysUpper] )
+                                && NOT ISBLANK ( FactPlanet[OrbitalPeriodDaysLower] )
+                                && NOT ( FactPlanet[OrbitalPeriodDaysUpper] = 0 && FactPlanet[OrbitalPeriodDaysLower] = 0 )
+                                && FactPlanet[OrbitalPeriodDays] <> 0 ),
+                        DIVIDE ( ABS ( FactPlanet[OrbitalPeriodDaysUpper] ) + ABS ( FactPlanet[OrbitalPeriodDaysLower] ), 2 * ABS ( FactPlanet[OrbitalPeriodDays] ) ),
+                        _k ),
+                6,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( RELATED ( DimStar[StarTempK] ) ) && NOT ISBLANK ( RELATED ( DimStar[StarTempKUpper] ) )
+                                && NOT ISBLANK ( RELATED ( DimStar[StarTempKLower] ) )
+                                && NOT ( RELATED ( DimStar[StarTempKUpper] ) = 0 && RELATED ( DimStar[StarTempKLower] ) = 0 )
+                                && RELATED ( DimStar[StarTempK] ) <> 0 ),
+                        DIVIDE ( ABS ( RELATED ( DimStar[StarTempKUpper] ) ) + ABS ( RELATED ( DimStar[StarTempKLower] ) ), 2 * ABS ( RELATED ( DimStar[StarTempK] ) ) ),
+                        _k ),
+                7,
+                    PERCENTILEX.INC (
+                        FILTER ( _rows,
+                            NOT ISBLANK ( RELATED ( DimStar[DistancePc] ) ) && NOT ISBLANK ( RELATED ( DimStar[DistancePcUpper] ) )
+                                && NOT ISBLANK ( RELATED ( DimStar[DistancePcLower] ) )
+                                && NOT ( RELATED ( DimStar[DistancePcUpper] ) = 0 && RELATED ( DimStar[DistancePcLower] ) = 0 )
+                                && RELATED ( DimStar[DistancePc] ) <> 0 ),
+                        DIVIDE ( ABS ( RELATED ( DimStar[DistancePcUpper] ) ) + ABS ( RELATED ( DimStar[DistancePcLower] ) ), 2 * ABS ( RELATED ( DimStar[DistancePc] ) ) ),
+                        _k )
+            )
+
+    MEASURE FactPlanet[Unrankable Planets] =
+        COUNTROWS (
+            FILTER (
+                FactPlanet,
+                ISBLANK ( FactPlanet[RadiusEarth] )
+                    || ISBLANK ( FactPlanet[Insolation] )
+                    || ISBLANK ( RELATED ( DimStar[HZInnerFlux] ) )
+            )
+        ) + 0
+
+    MEASURE FactPlanet[Insolation Missing] =
+        CALCULATE ( [Planets], ISBLANK ( FactPlanet[Insolation] ) ) + 0
+
+    MEASURE FactPlanet[Insolation Missing Microlensing] =
+        CALCULATE ( [Insolation Missing], DimDiscovery[DiscoveryMethod] = "Microlensing" ) + 0
+
+    // check only: can missing insolation hide a candidate? S = L / a^2, a from Kepler's third law when the
+    // orbit distance is missing. The derived value never enters the ranking.
+    MEASURE FactPlanet[Insolation Derivable] =
+        COUNTROWS (
+            FILTER (
+                FactPlanet,
+                ISBLANK ( FactPlanet[Insolation] )
+                    && NOT ISBLANK ( RELATED ( DimStar[StarLogLuminosity] ) )
+                    && (
+                        NOT ISBLANK ( FactPlanet[OrbitDistanceAU] )
+                            || ( NOT ISBLANK ( RELATED ( DimStar[StarMassSun] ) ) && NOT ISBLANK ( FactPlanet[OrbitalPeriodDays] ) )
+                    )
+            )
+        ) + 0
+
+    MEASURE FactPlanet[Derived Insolation In Zone] =
+        COUNTROWS (
+            FILTER (
+                FactPlanet,
+                VAR _logL = RELATED ( DimStar[StarLogLuminosity] )
+                VAR _m = RELATED ( DimStar[StarMassSun] )
+                VAR _p = FactPlanet[OrbitalPeriodDays]
+                VAR _aCol = FactPlanet[OrbitDistanceAU]
+                VAR _a =
+                    IF (
+                        NOT ISBLANK ( _aCol ),
+                        _aCol,
+                        IF ( NOT ISBLANK ( _m ) && NOT ISBLANK ( _p ), POWER ( _m * POWER ( _p / 365.25, 2 ), 1 / 3 ) )
+                    )
+                VAR _s = IF ( NOT ISBLANK ( _logL ) && _a > 0, POWER ( 10, _logL ) / ( _a * _a ) )
+                VAR _in = RELATED ( DimStar[HZInnerFlux] )
+                VAR _out = RELATED ( DimStar[HZOuterFlux] )
+                RETURN
+                    ISBLANK ( FactPlanet[Insolation] )
+                        && NOT ISBLANK ( _s )
+                        && NOT ISBLANK ( _in )
+                        && _s <= _in
+                        && _s >= _out
+            )
+        ) + 0
+
+    MEASURE FactPlanet[Derived Insolation Rocky In Zone] =
+        CALCULATE ( [Derived Insolation In Zone], FactPlanet[SizeClass] = "Rocky" ) + 0
+
+    MEASURE FactPlanet[Hidden Candidate Check Text] =
+        VAR _rocky = [Derived Insolation Rocky In Zone]
+        RETURN
+            FORMAT ( [Insolation Missing], "#,0" ) & " planets have no insolation value, "
+                & [Insolation Missing Microlensing] & " of them found by microlensing. For "
+                & [Insolation Derivable] & " we derived it from the star's luminosity and the orbit (Kepler's third law): "
+                & [Derived Insolation In Zone] & " would sit in the habitable zone, "
+                & IF ( _rocky = 0, "none of rocky size. Missing insolation hides no Earth-like candidate.",
+                    _rocky & " of rocky size; they are listed as unverified." )
+                & " Derived values are used only for this check."
+
+    MEASURE FactPlanet[Entirely Rocky] =
+        CALCULATE ( [Planets], FactPlanet[RockyCertainty] = "Entirely rocky size" ) + 0
+
+    MEASURE FactPlanet[Entirely Rocky Without Error Bars] =
+        COUNTROWS (
+            FILTER (
+                FactPlanet,
+                FactPlanet[RockyCertainty] = "Entirely rocky size"
+                    && ( ISBLANK ( FactPlanet[RadiusEarthUpper] ) || ISBLANK ( FactPlanet[RadiusEarthLower] ) )
+            )
+        ) + 0
+
+    MEASURE FactPlanet[Entirely In Zone] =
+        CALCULATE ( [Planets], FactPlanet[HZCertainty] = "Entirely in zone" ) + 0
+
+    MEASURE FactPlanet[Entirely In Zone Without Error Bars] =
+        COUNTROWS (
+            FILTER (
+                FactPlanet,
+                FactPlanet[HZCertainty] = "Entirely in zone"
+                    && (
+                        ISBLANK ( FactPlanet[InsolationUpper] ) || ISBLANK ( FactPlanet[InsolationLower] )
+                            || ( FactPlanet[InsolationUpper] = 0 && FactPlanet[InsolationLower] = 0 )
+                    )
+            )
+        ) + 0
+
+    MEASURE FactPlanet[Certainty Column Caveat Text] =
+        "The dataset's certainty columns treat a missing error bar as zero: " & [Entirely Rocky Without Error Bars]
+            & " of the " & [Entirely Rocky] & " 'Entirely rocky size' planets and " & [Entirely In Zone Without Error Bars]
+            & " of the " & [Entirely In Zone] & " 'Entirely in zone' planets have no error bar at all. We treat missing as unknown, not exact."
+
+    MEASURE FactPlanet[High Similarity Planets] =
+        COUNTROWS ( FILTER ( FactPlanet, FactPlanet[EarthSimilarity] >= [High Similarity Cut-off] ) ) + 0
+
+    MEASURE FactPlanet[High Similarity Too Hot] =
+        COUNTROWS (
+            FILTER ( FactPlanet, FactPlanet[EarthSimilarity] >= [High Similarity Cut-off] && FactPlanet[HZStatus] = "Too hot" )
+        ) + 0
+
+    MEASURE FactPlanet[Similarity Trap Text] =
+        VAR _top = TOPN ( 1, FILTER ( FactPlanet, NOT ISBLANK ( FactPlanet[EarthSimilarity] ) ), FactPlanet[EarthSimilarity], DESC )
+        VAR _name = CONCATENATEX ( _top, FactPlanet[PlanetName], ", " )
+        VAR _esi = MAXX ( _top, FactPlanet[EarthSimilarity] )
+        VAR _status = CONCATENATEX ( _top, LOWER ( FactPlanet[HZStatus] ), ", " )
+        RETURN
+            "Earth Similarity alone misleads: the most Earth-similar planet in the archive, " & _name & " ("
+                & FORMAT ( _esi, "0.000" ) & "), is " & _status & " for its habitable zone, and " & [High Similarity Too Hot]
+                & " of the " & [High Similarity Planets] & " planets scoring " & FORMAT ( [High Similarity Cut-off], "0.0" )
+                & " or more are too hot. So the definition checks the habitable zone first and uses Earth Similarity only to rank."
+
+    MEASURE FactPlanet[Missing Data Rules Text] =
+        "(1) No radius, insolation or habitable-zone model: the planet cannot be judged ("
+            & FORMAT ( [Unrankable Planets], "#,0" ) & " planets). (2) Missing or zero error bars get the "
+            & FORMAT ( [Default Error Percentile] * 100, "0" ) & "th-percentile error of measured rocky planets, never zero. "
+            & "(3) Mass and equilibrium temperature are shown, not scored. (4) No dataset value was changed or filled in."
+
+    // ===== 08 Planet card (drillthrough) =====
+    MEASURE FactPlanet[Card Title] =
+        VAR _name = SELECTEDVALUE ( FactPlanet[PlanetName] )
+        RETURN
+            IF (
+                NOT ISBLANK ( _name ),
+                _name & IF ( [Is Earth-like], " · rank " & [Shortlist Rank] & " of " & [Earth-like Planets All], " · not ranked" )
+            )
+
+    MEASURE FactPlanet[Card Radius Text] =
+        VAR _r = [Planet Radius]
+        RETURN
+            IF (
+                NOT ISBLANK ( _r ),
+                FORMAT ( _r, "0.00" ) & " Earth radii"
+                    & IF (
+                        [Radius Error Missing],
+                        ", no error bars (band ±" & FORMAT ( [Default Rel Error Radius], "0%" ) & ")",
+                        " (−" & FORMAT ( ABS ( SELECTEDVALUE ( FactPlanet[RadiusEarthLower] ) ), "0.000" ) & " / +"
+                            & FORMAT ( SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] ), "0.000" ) & ")"
+                    ),
+                "Radius missing"
+            )
+
+    MEASURE FactPlanet[Card Insolation Text] =
+        VAR _s = [Planet Insolation]
+        RETURN
+            IF (
+                NOT ISBLANK ( _s ),
+                FORMAT ( _s, "0.00" ) & " × Earth's sunlight"
+                    & IF (
+                        [Insolation Error Missing],
+                        ", no error bars (band ±" & FORMAT ( [Default Rel Error Insolation], "0%" ) & ")",
+                        " (−" & FORMAT ( ABS ( SELECTEDVALUE ( FactPlanet[InsolationLower] ) ), "0.000" ) & " / +"
+                            & FORMAT ( SELECTEDVALUE ( FactPlanet[InsolationUpper] ), "0.000" ) & ")"
+                    ),
+                "Insolation missing"
+            )
+
+    MEASURE FactPlanet[Card Mass Text] =
+        VAR _m = SELECTEDVALUE ( FactPlanet[MassEarth] )
+        VAR _type = SELECTEDVALUE ( FactPlanet[MassType] )
+        VAR _src = SELECTEDVALUE ( FactPlanet[MassSource] )
+        RETURN
+            IF (
+                NOT ISBLANK ( _m ),
+                FORMAT ( _m, "0.00" ) & " Earth masses ("
+                    & SWITCH (
+                        TRUE (),
+                        _src = "Estimated", "estimated from the radius",
+                        _src = "Upper limit", "upper limit",
+                        _src = "Lower limit", "lower limit",
+                        _type IN { "Msini", "Msin(i)/sin(i)" }, "minimum mass: the orbit's tilt is unknown",
+                        "measured"
+                    ) & ")",
+                "Mass missing"
+            )
+
+    MEASURE FactPlanet[System Text] =
+        VAR _star = SELECTEDVALUE ( FactPlanet[StarKey] )
+        VAR _starName = LOOKUPVALUE ( DimStar[StarName], DimStar[StarKey], _star )
+        VAR _sib = CALCULATETABLE ( FactPlanet, REMOVEFILTERS ( FactPlanet ), FactPlanet[StarKey] = _star )
+        VAR _n = COUNTROWS ( _sib )
+        VAR _list =
+            CONCATENATEX ( _sib, FactPlanet[PlanetName] & " (" & LOWER ( FactPlanet[HZStatus] ) & ")", ", ", FactPlanet[PlanetName], ASC )
+        RETURN
+            IF ( NOT ISBLANK ( _star ), _starName & " has " & _n & IF ( _n = 1, " known planet: ", " known planets: " ) & _list & "." )
+
+    MEASURE FactPlanet[Earth HZ Position] =
+        CALCULATE ( MAX ( RefSolarSystem[HZPosition] ), RefSolarSystem[PlanetName] = "Earth" )
+
+    MEASURE FactPlanet[Ratio to Earth] =
+        VAR _m = SELECTEDVALUE ( 'Earth Compare'[MetricOrder] )
+        VAR _earth =
+            SWITCH (
+                _m,
+                1, CALCULATE ( MAX ( RefSolarSystem[RadiusEarth] ), RefSolarSystem[PlanetName] = "Earth" ),
+                2, CALCULATE ( MAX ( RefSolarSystem[MassEarth] ), RefSolarSystem[PlanetName] = "Earth" ),
+                3, CALCULATE ( MAX ( RefSolarSystem[Insolation] ), RefSolarSystem[PlanetName] = "Earth" ),
+                4, CALCULATE ( MAX ( RefSolarSystem[EquilibriumTempK] ), RefSolarSystem[PlanetName] = "Earth" ),
+                5, CALCULATE ( MAX ( RefSolarSystem[OrbitalPeriodDays] ), RefSolarSystem[PlanetName] = "Earth" )
+            )
+        VAR _v =
+            SWITCH (
+                _m,
+                1, [Planet Radius],
+                2, SELECTEDVALUE ( FactPlanet[MassEarth] ),
+                3, [Planet Insolation],
+                4, SELECTEDVALUE ( FactPlanet[EquilibriumTempK] ),
+                5, SELECTEDVALUE ( FactPlanet[OrbitalPeriodDays] )
+            )
+        RETURN DIVIDE ( _v, _earth )
+
+    // ===== 09 Alt text (keep each under 250 characters; bind with fx on Alt text) =====
+    MEASURE FactPlanet[Alt Discovery Timeline] =
+        VAR _years = ADDCOLUMNS ( VALUES ( DimYear[Year] ), "@n", [Planets] )
+        VAR _peak = TOPN ( 1, _years, [@n], DESC )
+        RETURN
+            "Stacked columns: planets found per year by method. Peak "
+                & MAXX ( _peak, DimYear[Year] ) & " with " & FORMAT ( MAXX ( _peak, [@n] ), "#,0" )
+                & " planets. Total " & FORMAT ( [Planets], "#,0" ) & "."
+
+    MEASURE FactPlanet[Alt Methods] =
+        "Bars: share of planets by discovery method. "
+            & CONCATENATEX (
+                TOPN ( 4, ADDCOLUMNS ( VALUES ( DimDiscovery[DiscoveryMethod] ), "@s", [Share of Planets] ), [@s], DESC ),
+                DimDiscovery[DiscoveryMethod] & " " & FORMAT ( [@s], "0%" ),
+                ", ", [@s], DESC
+            ) & "."
+
+    MEASURE FactPlanet[Alt Funnel] =
+        "Funnel from " & FORMAT ( CALCULATE ( [Planets], REMOVEFILTERS () ), "#,0" ) & " planets to "
+            & [Earth-like Planets All] & " Earth-like candidates; " & [Earth-like Planets Sure All]
+            & " are at least " & FORMAT ( [Certainty Cut-off], "0%" ) & " likely to qualify."
+
+    MEASURE FactPlanet[Alt Shortlist Table] =
+        "Table of the " & [Earth-like Planets All] & " Earth-like candidates ranked by "
+            & LOWER ( SELECTEDVALUE ( 'Rank Lens'[Lens], "Confidence-weighted similarity" ) )
+            & ", with similarity band, probability of qualifying, distance and data flags."
+
+    MEASURE FactPlanet[Stable Top 10] =
+        VAR _pool =
+            ADDCOLUMNS (
+                CALCULATETABLE (
+                    FactPlanet,
+                    REMOVEFILTERS ( FactPlanet ),
+                    FactPlanet[HZStatus] = "In zone",
+                    FactPlanet[SizeClass] = "Rocky",
+                    FactPlanet[IsControversial] = FALSE ()
+                ),
+                "@r1", [Rank Confidence-weighted],
+                "@r2", [Rank Cautious],
+                "@r3", [Rank Central]
+            )
+        RETURN
+            COUNTROWS ( FILTER ( _pool, [@r1] <= 10 && [@r2] <= 10 && [@r3] <= 10 ) ) + 0
+
+    MEASURE FactPlanet[Alt Ranking Stability] =
+        "Lines: rank of each of the " & [Earth-like Planets All] & " candidates under three ranking lenses. "
+            & [Stable Top 10] & " stay in the top 10 under all three; the rest move by several places."
+
+    MEASURE FactPlanet[Alt Certainty Scatter] =
+        "Scatter: Earth Similarity against the probability of meeting the definition; bigger bubbles are closer to us. "
+            & "Nearby radial-velocity planets are less certain in size than distant transiting ones."
+
+    MEASURE FactPlanet[Alt Earth-like Box] =
+        "Scatter: radius against position in the habitable zone for "
+            & FORMAT ( CALCULATE ( [Funnel Count], 'Funnel Step'[StepOrder] = 2 ), "#,0" )
+            & " planets. The Earth-like box holds " & [Earth-like Planets All] & " undisputed planets."
+
+// -------------------------------------------------------------------------------------
+//  PART C · checks. Run with the DEFINE block above; compare with the expected values.
+//  Expected values come from a pandas mirror of these measures on the 15.11.2026 CSVs.
+// -------------------------------------------------------------------------------------
+
+// Check 1 · expected: 6470 | 4862 | 1073 | 58 | 541 | 0.2792 | 0.2914 | 18 | 10 | 676 | 596 | 292 | 267 | 4 | 0
+EVALUATE
+ROW (
+    "Planets", [Planets],
+    "Host stars", [Host Stars],
+    "Multi-planet systems", [Multi-planet Systems],
+    "Disputed", [Disputed Planets],
+    "Within 100 ly", [Planets Within 100 ly],
+    "Default rel err radius", [Default Rel Error Radius],
+    "Default rel err insolation", [Default Rel Error Insolation],
+    "Earth-like", [Earth-like Planets],
+    "Earth-like >= 90%", [Earth-like Planets Sure],
+    "Unrankable", [Unrankable Planets],
+    "Insolation missing", [Insolation Missing],
+    "  of which microlensing", [Insolation Missing Microlensing],
+    "Insolation derivable", [Insolation Derivable],
+    "Derived in zone", [Derived Insolation In Zone],
+    "Derived rocky in zone", [Derived Insolation Rocky In Zone]
+)
+
+// Check 2 · funnel, expected 6470 | 5794 | 183 | 21 | 18 | 10
+EVALUATE
+ADDCOLUMNS ( VALUES ( 'Funnel Step'[Step] ), "Count", [Funnel Count] )
+
+// Check 3 · shortlist (default lens). Expected rank, planet, score, ESI band, P(Earth-like), rank range:
+//  1 Kepler-1649 c       0.856  0.722–0.913  0.954  1–10
+//  2 TRAPPIST-1 e        0.845  0.831–0.859  1.000  2–8
+//  3 GJ 1002 b           0.811  0.809–0.880  0.944  3–5
+//  4 Proxima Cen b       0.799  0.781–0.878  0.945  4–7
+//  5 Wolf 1069 b         0.790  0.801–0.866  0.930  5–6
+//  6 TOI-700 d           0.754  0.884–0.955  0.815  1–6
+//  7 GJ 1061 d           0.727  0.727–0.875  0.891  7–11
+//  8 Kepler-1229 b       0.724  0.710–0.793  0.965  8–13
+//  9 TRAPPIST-1 f        0.677  0.666–0.688  1.000  9–15
+// 10 Kepler-62 f         0.665  0.636–0.816  0.905  10–14
+// 11 Teegarden's Star c  0.623  0.628–0.675  0.945  11–16
+// 12 LP 890-9 c          0.612  0.869–0.897  0.692  2–12
+// 13 Kepler-442 b        0.597  0.556–0.933  0.726  9–17
+// 14 TOI-715 b           0.583  0.696–0.845  0.735  12–14
+// 15 TRAPPIST-1 g        0.574  0.566–0.585  0.999  15–18
+// 16 GJ 1002 c           0.504  0.552–0.595  0.868  16–18
+// 17 GJ 3378 b           0.397  0.806–1.000  0.443  2–17
+// 18 Kepler-1652 b       0.321  0.760–0.877  0.391  8–18
+EVALUATE
+VAR _pool =
+    CALCULATETABLE (
+        VALUES ( FactPlanet[PlanetName] ),
+        FactPlanet[HZStatus] = "In zone",
+        FactPlanet[SizeClass] = "Rocky",
+        FactPlanet[IsControversial] = FALSE ()
+    )
+RETURN
+    ADDCOLUMNS (
+        _pool,
+        "Rank", [Shortlist Rank],
+        "Score", [Suitability Score],
+        "ESI", [ESI],
+        "Band", [ESI Band Text],
+        "P rocky", [P Rocky Size],
+        "P HZ", [P In Habitable Zone],
+        "P Earth-like", [P Earth-like],
+        "Rank range", [Rank Range Text],
+        "Flags", [Flags Text]
+    )
+ORDER BY [Rank]
+
+// Check 4 · data quality, all planets. Expected shares (with error bars / no error bars / estimate / missing):
+//  Radius 69.4 / 5.9 / 23.9 / 0.8   Mass 34.6 / 0.3 / 64.6 / 0.5   Insolation 73.3 / 17.5 / 0 / 9.2
+//  Equilibrium temperature 42.8 / 48.8 / 0 / 8.3   Orbital period 86.7 / 7.8 / 0 / 5.5
+//  Star temperature 90.9 / 4.3 / 0 / 4.8   Distance 97.9 / 1.7 / 0 / 0.4
+EVALUATE
+SUMMARIZECOLUMNS ( 'Quality Field'[Field], 'Quality State'[State], "Share", [Quality Share] )
+
+// Check 5 · relative error (half-width / value), all planets. Expected median / 90th percentile in %:
+//  Radius 7.8 / 25.0   Mass 13.4 / 53.6   Insolation 6.8 / 30.9   Equilibrium temperature 2.3 / 7.2
+//  Orbital period 0.0 / 0.4   Star temperature 1.6 / 3.3   Distance 1.0 / 4.3
+EVALUATE
+SUMMARIZECOLUMNS ( 'Quality Field'[Field], 'Error Stat'[Statistic], "Relative error", [Relative Error] )
+
+// Check 6 · narrative text (read it once; every number in it must match PLAN.md section 1)
+EVALUATE
+ROW (
+    "Census", [Census Headline],
+    "Timeline", [Discovery Timeline Text],
+    "Habitable zone", [Habitable Zone Text],
+    "Definition", [Definition Text],
+    "Shortlist", [Shortlist Headline],
+    "Nearest", [Nearest Candidate Text],
+    "Trade-off", [Trade-off Text],
+    "Missing on list", [Shortlist Missing Data Text],
+    "Stability", [Ranking Stability Text],
+    "Hidden check", [Hidden Candidate Check Text],
+    "Caveat", [Certainty Column Caveat Text],
+    "Similarity trap", [Similarity Trap Text],
+    "Rules", [Missing Data Rules Text]
+)

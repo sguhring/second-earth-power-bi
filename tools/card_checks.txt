@@ -1,0 +1,10 @@
+EVALUATE
+ADDCOLUMNS ( CALCULATETABLE ( VALUES ( FactPlanet[PlanetName] ), FactPlanet[Box Group] = "Earth-like" || FactPlanet[Box Group] = "Disputed (watch list)" ), "l2", CALCULATE([Card Line 2]), "sub", CALCULATE([Card Subhead]), "z", CALCULATE([Zone Subtitle]), "n", CALCULATE([Sys Count]), "esi", CALCULATE([ESI Subtitle]) )
+----
+EVALUATE CALCULATETABLE ( ADDCOLUMNS ( 'Earth Compare', "v", [Card Value], "u", [Card Unit], "k", [Card Known], "r", [Ratio to Earth] ), FactPlanet[PlanetName] = "Proxima Cen b" )
+----
+EVALUATE CALCULATETABLE ( SUMMARIZECOLUMNS ( 'System'[Sys Name], "r", [Sys Radius], "s", [Sys Sunlight], "z", [Sys Zone], "k", [Sys Size] ), FactPlanet[PlanetName] = "Proxima Cen b" )
+----
+EVALUATE ROW ( "blank1", [Card Line 1], "b2", [Card Line 2], "b3", [Zone Subtitle], "b4", [Sys Title] )
+----
+EVALUATE VAR t = ADDCOLUMNS ( VALUES ( FactPlanet[PlanetName] ), "@a", CALCULATE ( LEN ( [Alt Card Values] ) ), "@b", CALCULATE ( LEN ( [Alt Card Zone] ) ), "@c", CALCULATE ( LEN ( [Alt Card Compare] ) ), "@d", CALCULATE ( LEN ( [Alt Card ESI] ) ), "@e", CALCULATE ( LEN ( [Alt Card System] ) ) ) RETURN ROW ( "a", MAXX(t,[@a]), "b", MAXX(t,[@b]), "c", MAXX(t,[@c]), "d", MAXX(t,[@d]), "e", MAXX(t,[@e]), "dupletters", COUNTROWS(FILTER(SUMMARIZE('System','System'[Sys StarKey],'System'[Sys Letter],"@n",COUNTROWS('System')),[@n]>1)), "dupnames", COUNTROWS(FactPlanet)-DISTINCTCOUNT(FactPlanet[PlanetName]) )

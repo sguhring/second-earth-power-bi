@@ -1,0 +1,171 @@
+table DimStar
+	lineageTag: 3cdc8180-67ac-486e-b9ef-02dddd0f95c1
+
+	column StarKey
+		dataType: int64
+		lineageTag: 2075ab12-24d9-498a-9995-e082e6f6e368
+		summarizeBy: none
+		sourceColumn: StarKey
+
+	column StarName
+		dataType: string
+		lineageTag: bba13a7c-65aa-4e10-b7a8-39750c769e98
+		summarizeBy: none
+		sourceColumn: StarName
+
+	column StarTempK
+		dataType: double
+		lineageTag: a97736e7-7708-485d-8a48-105dc40fcc62
+		summarizeBy: none
+		sourceColumn: StarTempK
+
+	column StarTempKUpper
+		dataType: double
+		lineageTag: 6ef3fb6e-d781-45e9-8de3-364867304422
+		summarizeBy: none
+		sourceColumn: StarTempKUpper
+
+	column StarTempKLower
+		dataType: double
+		lineageTag: 9ed70fc0-3298-4e14-ae08-3e39e5dc4c30
+		summarizeBy: none
+		sourceColumn: StarTempKLower
+
+	column StarRadiusSun
+		dataType: double
+		lineageTag: c5373f60-a94d-4522-a522-76ed7c241f11
+		summarizeBy: none
+		sourceColumn: StarRadiusSun
+
+	column StarMassSun
+		dataType: double
+		lineageTag: 9a3bdc62-1735-4dcf-bafe-3344c8b5170a
+		summarizeBy: none
+		sourceColumn: StarMassSun
+
+	column StarLogLuminosity
+		dataType: double
+		lineageTag: 571320a6-5988-4a60-b97e-a5c345a79f92
+		summarizeBy: none
+		sourceColumn: StarLogLuminosity
+
+	column StarMetallicity
+		dataType: double
+		lineageTag: 2c385273-bc28-4f53-be64-5ca21371a37f
+		summarizeBy: none
+		sourceColumn: StarMetallicity
+
+	column StarAgeGyr
+		dataType: double
+		lineageTag: b4bbf63a-1e27-4b29-a0ef-adcfb60b6a7a
+		summarizeBy: none
+		sourceColumn: StarAgeGyr
+
+	column SpectralTypeRaw
+		dataType: string
+		lineageTag: 8f41bebd-06cf-4e4e-9665-aeb86424452e
+		summarizeBy: none
+		sourceColumn: SpectralTypeRaw
+
+	column DistancePc
+		dataType: double
+		lineageTag: d2286ecc-ffc9-4bde-9772-324536f29634
+		summarizeBy: none
+		sourceColumn: DistancePc
+
+	column DistancePcUpper
+		dataType: double
+		lineageTag: db63ead0-4e9f-410d-acfe-b97e66396fb2
+		summarizeBy: none
+		sourceColumn: DistancePcUpper
+
+	column DistancePcLower
+		dataType: double
+		lineageTag: 5da52434-d5e3-4fff-8573-761a9f8341c8
+		summarizeBy: none
+		sourceColumn: DistancePcLower
+
+	column VisualMagnitude
+		dataType: double
+		lineageTag: 429ad071-d608-4931-8f0f-73ea5928d1ec
+		summarizeBy: none
+		sourceColumn: VisualMagnitude
+
+	column RA
+		dataType: double
+		lineageTag: f408d51f-f762-4bf7-ba15-70145957b5d3
+		summarizeBy: none
+		sourceColumn: RA
+
+	column Dec
+		dataType: double
+		lineageTag: a073da8e-9bea-482e-b171-cda34f751a98
+		summarizeBy: none
+		sourceColumn: Dec
+
+	column StarsInSystem
+		dataType: int64
+		lineageTag: 792e720b-c8c6-4008-b4a6-c98709ab027a
+		summarizeBy: none
+		sourceColumn: StarsInSystem
+
+	column PlanetsInSystem
+		dataType: int64
+		lineageTag: 3b48ba05-09ae-4bf8-a9a4-c2c726ce2616
+		summarizeBy: none
+		sourceColumn: PlanetsInSystem
+
+	column SpectralClass
+		dataType: string
+		lineageTag: f7d5f29c-99cd-4652-9e3d-1381b92b06ed
+		summarizeBy: none
+		sourceColumn: SpectralClass
+
+	column DistanceLy
+		dataType: double
+		lineageTag: 27307947-135b-4cc6-9341-015f0a0efc8d
+		summarizeBy: none
+		sourceColumn: DistanceLy
+
+	column HZInnerFlux
+		dataType: double
+		lineageTag: 2e379678-daac-437a-a103-4a3e33b44828
+		summarizeBy: none
+		sourceColumn: HZInnerFlux
+
+	column HZOuterFlux
+		dataType: double
+		lineageTag: ddc7e36d-406e-4b85-ad3f-ff5f33c3be4b
+		summarizeBy: none
+		sourceColumn: HZOuterFlux
+
+	column HZInnerAU
+		dataType: double
+		lineageTag: 3b40b919-ebb6-4e55-9162-bc4c483133a0
+		summarizeBy: none
+		sourceColumn: HZInnerAU
+
+	column HZOuterAU
+		dataType: double
+		lineageTag: ebd340ff-ee28-4d16-aa95-7e7595781593
+		summarizeBy: none
+		sourceColumn: HZOuterAU
+
+	column HZModelRange
+		dataType: string
+		lineageTag: e52726fe-81ce-4f6a-a300-721f4ed1504a
+		summarizeBy: none
+		sourceColumn: HZModelRange
+
+	partition DimStar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimStar.csv"), [Delimiter=",", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Infinity = Blanks,
+				    Typed = Table.TransformColumnTypes(Infinity, {{"StarKey", Int64.Type}, {"StarName", type text}, {"StarTempK", type number}, {"StarTempKUpper", type number}, {"StarTempKLower", type number}, {"StarRadiusSun", type number}, {"StarMassSun", type number}, {"StarLogLuminosity", type number}, {"StarMetallicity", type number}, {"StarAgeGyr", type number}, {"SpectralTypeRaw", type text}, {"DistancePc", type number}, {"DistancePcUpper", type number}, {"DistancePcLower", type number}, {"VisualMagnitude", type number}, {"RA", type number}, {"Dec", type number}, {"StarsInSystem", Int64.Type}, {"PlanetsInSystem", Int64.Type}, {"SpectralClass", type text}, {"DistanceLy", type number}, {"HZInnerFlux", type number}, {"HZOuterFlux", type number}, {"HZInnerAU", type number}, {"HZOuterAU", type number}, {"HZModelRange", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,13 @@
+table 'Shortlist Size'
+	lineageTag: 894f7e3b-a4b4-498d-9749-74b956b861e0
+
+	column 'Shortlist Size'
+		lineageTag: fef6d2da-2714-4465-b010-03a23333edd7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Shortlist Size]
+
+	partition 'Shortlist Size' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 5, 25, 1 ), "Shortlist Size", [Value] )
+

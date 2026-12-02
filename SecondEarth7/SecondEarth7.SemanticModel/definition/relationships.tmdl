@@ -1,0 +1,25 @@
+relationship rel0
+	fromColumn: FactPlanet.StarKey
+	toColumn: DimStar.StarKey
+
+relationship rel1
+	fromColumn: FactPlanet.DiscoveryKey
+	toColumn: DimDiscovery.DiscoveryKey
+
+relationship rel2
+	fromColumn: FactPlanet.DiscoveryYear
+	toColumn: DimYear.Year
+
+relationship rel3
+	fromColumn: FactPlanet.PlanetKey
+	toColumn: World.'World Key'
+
+relationship 0230aced-984d-7cf0-2302-ef4b2ee143e8
+	fromColumn: 'Funnel Bridge'.'Bridge Step'
+	toColumn: 'Funnel Step'.StepOrder
+
+relationship 48bb079e-3b7b-d3fc-e870-1233277ad223
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Funnel Bridge'.'Bridge Planet'
+	toColumn: FactPlanet.PlanetKey
+

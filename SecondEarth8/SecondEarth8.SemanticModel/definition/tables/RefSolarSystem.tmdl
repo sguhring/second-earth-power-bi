@@ -1,0 +1,141 @@
+table RefSolarSystem
+	lineageTag: ea19ce09-012f-4673-9a88-acdb0d882cd9
+
+	column PlanetName
+		dataType: string
+		lineageTag: 87fcad83-32f8-47f7-96be-e13df9039feb
+		summarizeBy: none
+		sourceColumn: PlanetName
+
+	column OrbitalPeriodDays
+		dataType: double
+		lineageTag: ef5d3f5c-05de-4c61-a8f2-9e6b08dc1f52
+		summarizeBy: none
+		sourceColumn: OrbitalPeriodDays
+
+	column OrbitDistanceAU
+		dataType: double
+		lineageTag: 9c39c14d-a58c-44d7-bdff-78c7c297594c
+		summarizeBy: none
+		sourceColumn: OrbitDistanceAU
+
+	column RadiusEarth
+		dataType: double
+		lineageTag: 59b3f11c-b5c5-462b-bced-5a1f50e734d8
+		summarizeBy: none
+		sourceColumn: RadiusEarth
+
+	column MassEarth
+		dataType: double
+		lineageTag: ac5eecf6-16e4-4719-9544-e4d343c7c21d
+		summarizeBy: none
+		sourceColumn: MassEarth
+
+	column Eccentricity
+		dataType: double
+		lineageTag: c32398a7-e48f-41e2-80be-8f47356fb05d
+		summarizeBy: none
+		sourceColumn: Eccentricity
+
+	column EquilibriumTempK
+		dataType: int64
+		lineageTag: c9fb4f55-c238-4a73-9e4a-0914cea7d179
+		summarizeBy: none
+		sourceColumn: EquilibriumTempK
+
+	column Insolation
+		dataType: double
+		lineageTag: 66d2a0c3-c2a4-4614-bec0-b178dccc0ad4
+		summarizeBy: none
+		sourceColumn: Insolation
+
+	column StarName
+		dataType: string
+		lineageTag: ab01de00-32ff-4832-bcfe-9bf5aa193ba3
+		summarizeBy: none
+		sourceColumn: StarName
+
+	column StarTempK
+		dataType: int64
+		lineageTag: 6ba4d29b-fa67-4560-825d-c839acdc9f6a
+		summarizeBy: none
+		sourceColumn: StarTempK
+
+	column HZInnerFlux
+		dataType: double
+		lineageTag: 12cd0f17-b76b-407d-8973-2af36dad7333
+		summarizeBy: none
+		sourceColumn: HZInnerFlux
+
+	column HZOuterFlux
+		dataType: double
+		lineageTag: ab38c59e-7600-4c03-802f-9e5939e1e6b5
+		summarizeBy: none
+		sourceColumn: HZOuterFlux
+
+	column HZStatus
+		dataType: string
+		lineageTag: f3ac6b09-7ebb-4145-9787-beb5bbadb0c7
+		summarizeBy: none
+		sourceColumn: HZStatus
+
+	column HZPosition
+		dataType: double
+		lineageTag: ea722425-90f3-4094-9c54-c12b3c658f16
+		summarizeBy: none
+		sourceColumn: HZPosition
+
+	column HZCertainty
+		dataType: string
+		lineageTag: ce4637f3-e1b5-4d6f-a2db-a3c63f9b1195
+		summarizeBy: none
+		sourceColumn: HZCertainty
+
+	column SizeBasis
+		dataType: string
+		lineageTag: c440af17-8872-4e87-a292-c3d5ca6418a9
+		summarizeBy: none
+		sourceColumn: SizeBasis
+
+	column SizeClass
+		dataType: string
+		lineageTag: 12df217e-2344-4f9c-be3c-365f176a414c
+		summarizeBy: none
+		sourceColumn: SizeClass
+
+	column RockyCertainty
+		dataType: string
+		lineageTag: 62c2e2ad-7191-498a-812a-fb3535a6bba1
+		summarizeBy: none
+		sourceColumn: RockyCertainty
+
+	column IsBaselineCandidate
+		dataType: boolean
+		lineageTag: 5b497bd1-d4bb-41bc-9c30-72237f8455b1
+		summarizeBy: none
+		sourceColumn: IsBaselineCandidate
+
+	column CandidateConfidence
+		dataType: string
+		lineageTag: ed721c31-7464-4768-bfd4-0504cc95ada4
+		summarizeBy: none
+		sourceColumn: CandidateConfidence
+
+	column EarthSimilarity
+		dataType: double
+		lineageTag: 3b1684f9-15c3-4d82-8dc3-7145af64b0c4
+		summarizeBy: none
+		sourceColumn: EarthSimilarity
+
+	partition RefSolarSystem = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "RefSolarSystem.csv"), [Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Infinity = Blanks,
+				    Typed = Table.TransformColumnTypes(Infinity, {{"PlanetName", type text}, {"OrbitalPeriodDays", type number}, {"OrbitDistanceAU", type number}, {"RadiusEarth", type number}, {"MassEarth", type number}, {"Eccentricity", type number}, {"EquilibriumTempK", Int64.Type}, {"Insolation", type number}, {"StarName", type text}, {"StarTempK", Int64.Type}, {"HZInnerFlux", type number}, {"HZOuterFlux", type number}, {"HZStatus", type text}, {"HZPosition", type number}, {"HZCertainty", type text}, {"SizeBasis", type text}, {"SizeClass", type text}, {"RockyCertainty", type text}, {"IsBaselineCandidate", type logical}, {"CandidateConfidence", type text}, {"EarthSimilarity", type number}}, "en-US")
+				in
+				    Typed
+

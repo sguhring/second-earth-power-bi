@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SecondEarth9"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a82b2456-4a31-4b8d-8a51-58443fdb640d"
+  }
+}

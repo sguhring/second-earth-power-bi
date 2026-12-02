@@ -1,0 +1,96 @@
+table DimDiscovery
+	lineageTag: 112e2706-f036-40f9-bccc-cc13ceac6499
+
+	column DiscoveryKey
+		dataType: int64
+		lineageTag: 69051d3c-3a31-4877-ac2a-05a0e9d1e3de
+		summarizeBy: none
+		sourceColumn: DiscoveryKey
+
+	column DiscoveryMethod
+		dataType: string
+		lineageTag: 62868921-aafc-4a8f-9906-b6ef2b36a479
+		summarizeBy: none
+		sourceColumn: DiscoveryMethod
+
+	column Facility
+		dataType: string
+		lineageTag: 95af2f57-be34-4a87-b37a-5f8648466d3d
+		summarizeBy: none
+		sourceColumn: Facility
+
+	column Telescope
+		dataType: string
+		lineageTag: b24fc3f6-5551-4ddd-81af-e70bfc39d73a
+		summarizeBy: none
+		sourceColumn: Telescope
+
+	column Mission
+		dataType: string
+		lineageTag: 931b8416-0e10-40c7-a4ff-0352ddd68db6
+		summarizeBy: none
+		sourceColumn: Mission
+
+	column 'Method Group' =
+			IF (
+			    DimDiscovery[DiscoveryMethod] IN { "Transit", "Radial Velocity", "Microlensing", "Imaging" },
+			    DimDiscovery[DiscoveryMethod],
+			    "Other (7 methods)"
+			)
+		dataType: string
+		lineageTag: bed0a511-cd2e-4e6b-8c54-32f6ac780431
+		summarizeBy: none
+		sortByColumn: 'Method Group Order'
+
+	column 'Method Group Order' = SWITCH ( DimDiscovery[DiscoveryMethod], "Transit", 1, "Radial Velocity", 2, "Microlensing", 3, "Imaging", 4, 5 )
+		dataType: int64
+		isHidden
+		lineageTag: ef97fddf-0a83-4bb0-b4cc-f4e42101d56c
+		summarizeBy: none
+
+	column 'Method Group Short' =
+			IF (
+			    DimDiscovery[DiscoveryMethod] IN { "Transit", "Radial Velocity" },
+			    DimDiscovery[DiscoveryMethod],
+			    "Other methods"
+			)
+		dataType: string
+		lineageTag: 8b83504f-452b-4c6e-9490-cbaace95afab
+		summarizeBy: none
+		sortByColumn: 'Method Group Short Order'
+
+	column 'Method Group Short Order' = SWITCH ( DimDiscovery[DiscoveryMethod], "Transit", 1, "Radial Velocity", 2, 3 )
+		dataType: int64
+		isHidden
+		lineageTag: 33d0f536-d8ea-42a9-b86f-03c7b6e3d90e
+		summarizeBy: none
+
+	column 'Method Bar' =
+			IF (
+			    DimDiscovery[DiscoveryMethod] IN { "Transit", "Radial Velocity", "Microlensing", "Imaging", "Transit Timing Variations" },
+			    DimDiscovery[DiscoveryMethod],
+			    "6 other methods"
+			)
+		dataType: string
+		lineageTag: 996d6d4a-6c4c-4551-bd10-0420df9dbeb1
+		summarizeBy: none
+		sortByColumn: 'Method Bar Order'
+
+	column 'Method Bar Order' = SWITCH ( DimDiscovery[DiscoveryMethod], "Transit", 1, "Radial Velocity", 2, "Microlensing", 3, "Imaging", 4, "Transit Timing Variations", 5, 6 )
+		dataType: int64
+		isHidden
+		lineageTag: 6a3194cb-100a-4f71-af6e-4ca169b104b4
+		summarizeBy: none
+
+	partition DimDiscovery = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimDiscovery.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Infinity = Blanks,
+				    Typed = Table.TransformColumnTypes(Infinity, {{"DiscoveryKey", Int64.Type}, {"DiscoveryMethod", type text}, {"Facility", type text}, {"Telescope", type text}, {"Mission", type text}}, "en-US")
+				in
+				    Typed
+

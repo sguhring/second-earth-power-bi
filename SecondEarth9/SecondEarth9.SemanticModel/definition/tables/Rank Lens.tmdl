@@ -1,0 +1,28 @@
+table 'Rank Lens'
+	lineageTag: 23648079-ace6-40ab-9ba2-003b8f4592ba
+
+	column Lens
+		lineageTag: c4851b40-c4dc-466a-b5be-2d7d589c426f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Lens]
+		sortByColumn: LensOrder
+
+	column LensOrder
+		lineageTag: 9c30e472-0070-43e1-8389-ae3476e2aabe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LensOrder]
+
+	partition 'Rank Lens' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Lens", STRING, "LensOrder", INTEGER,
+				    {
+				        { "Confidence-weighted similarity", 1 },
+				        { "Cautious similarity (low edge)", 2 },
+				        { "Central similarity", 3 }
+				    }
+				)
+

@@ -1,0 +1,33 @@
+table DimYear
+	lineageTag: 6cbcbfd5-f9a3-4c39-bf57-4543ba298b6a
+
+	column Year
+		dataType: int64
+		lineageTag: 0641d534-aae6-4e1a-abbf-5113f4dafcd5
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Decade
+		dataType: string
+		lineageTag: 6fa17be8-a378-4fca-a343-edbefe62b827
+		summarizeBy: none
+		sourceColumn: Decade
+
+	column Era
+		dataType: string
+		lineageTag: 241c4452-78ae-4b62-96a6-e618de7fedd1
+		summarizeBy: none
+		sourceColumn: Era
+
+	partition DimYear = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimYear.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Infinity = Blanks,
+				    Typed = Table.TransformColumnTypes(Infinity, {{"Year", Int64.Type}, {"Decade", type text}, {"Era", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,29 @@
+table 'Quality State'
+	lineageTag: 7be28fc6-3e7c-4413-8060-c5a8da5fd591
+
+	column State
+		lineageTag: 9f9d35b4-bed0-4081-9442-1cff86c1f02b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [State]
+		sortByColumn: StateOrder
+
+	column StateOrder
+		lineageTag: 77dabce6-3972-4454-b87d-7847d2bbfa6a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StateOrder]
+
+	partition 'Quality State' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "State", STRING, "StateOrder", INTEGER,
+				    {
+				        { "With error bars", 1 },
+				        { "No error bars", 2 },
+				        { "Estimate or limit", 3 },
+				        { "Missing", 4 }
+				    }
+				)
+

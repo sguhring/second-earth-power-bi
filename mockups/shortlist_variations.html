@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlist variations</title>
+<style>
+body{margin:0;background:#e9e7e1;color:#1a1a19;font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}
+h2{font-size:17px;font-weight:600;margin:36px 0 4px}
+p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#52514e;max-width:900px}
+svg{width:100%;height:auto;display:block;border:1px solid #c3c2b7}
+text{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>Shortlist page: three design variations</h1>
+<p>Each canvas is 1920 × 1080 and uses the 18 ranked planets from the data. Every element maps to a built-in Power BI visual, text box, shape or button. Circles are transit planets, diamonds are radial-velocity planets.</p>
+<h2>A · Observatory ledger</h2>
+<p>Dark, dense, one row per planet. The table and the uncertainty chart share one row grid; a left rail holds navigation and the ranking lens.</p>
+<svg id="A" viewBox="0 0 1920 1080" role="img" aria-label="Variation A: dark ledger layout"></svg>
+<h2>B · Paper briefing</h2>
+<p>Light, editorial. A serif statement and the definition on the left, one large ranked chart with direct labels on the right. Reads like a printed board paper.</p>
+<svg id="B" viewBox="0 0 1920 1080" role="img" aria-label="Variation B: light editorial layout"></svg>
+<h2>C · Field map</h2>
+<p>Dark, spatial. The hero is the Earth-like box itself: position in the habitable zone against size, with each planet numbered by rank. The ranked list sits beside it.</p>
+<svg id="C" viewBox="0 0 1920 1080" role="img" aria-label="Variation C: dark map layout"></svg>
+</main>
+<script>
+const D = [{"n": "Kepler-1649 c", "esi": 0.897, "lo": 0.722, "hi": 0.913, "p": 0.954, "d": 300.7, "m": "T", "r": 1.06, "rlo": 0.96, "rhi": 1.21, "fl": "", "sp": "M", "sc": 0.856, "k": 1, "k2": 10, "k3": 3, "rr": "1–10", "hz": 0.156}, {"n": "TRAPPIST-1 e", "esi": 0.845, "lo": 0.831, "hi": 0.859, "p": 1.0, "d": 40.5, "m": "T", "r": 0.92, "rlo": 0.908, "rhi": 0.933, "fl": "HZ model extrapolated", "sp": "M", "sc": 0.845, "k": 2, "k2": 3, "k3": 8, "rr": "2–8", "hz": 0.244}, {"n": "GJ 1002 b", "esi": 0.86, "lo": 0.809, "hi": 0.88, "p": 0.944, "d": 15.8, "m": "R", "r": 1.03, "rlo": 0.742, "rhi": 1.318, "fl": "radius from minimum mass", "sp": "M", "sc": 0.811, "k": 3, "k2": 4, "k3": 5, "rr": "3–5", "hz": 0.233}, {"n": "Proxima Cen b", "esi": 0.845, "lo": 0.781, "hi": 0.878, "p": 0.945, "d": 4.2, "m": "R", "r": 1.02, "rlo": 0.735, "rhi": 1.305, "fl": "radius from minimum mass", "sp": "M", "sc": 0.799, "k": 4, "k2": 7, "k3": 7, "rr": "4–7", "hz": 0.261}, {"n": "Wolf 1069 b", "esi": 0.849, "lo": 0.801, "hi": 0.866, "p": 0.93, "d": 31.3, "m": "R", "r": 1.08, "rlo": 0.778, "rhi": 1.382, "fl": "radius from minimum mass", "sp": "M", "sc": 0.79, "k": 5, "k2": 6, "k3": 6, "rr": "5–6", "hz": 0.257}, {"n": "TOI-700 d", "esi": 0.925, "lo": 0.884, "hi": 0.955, "p": 0.815, "d": 101.5, "m": "T", "r": 1.145, "rlo": 1.119, "rhi": 1.177, "fl": "", "sp": "M", "sc": 0.754, "k": 6, "k2": 1, "k3": 1, "rr": "1–6", "hz": 0.068}, {"n": "GJ 1061 d", "esi": 0.816, "lo": 0.727, "hi": 0.875, "p": 0.891, "d": 12.0, "m": "R", "r": 1.16, "rlo": 0.836, "rhi": 1.484, "fl": "radius from mass", "sp": "M", "sc": 0.727, "k": 7, "k2": 9, "k3": 11, "rr": "7–11", "hz": 0.311}, {"n": "Kepler-1229 b", "esi": 0.75, "lo": 0.71, "hi": 0.793, "p": 0.966, "d": 865.9, "m": "T", "r": 1.4, "rlo": 1.27, "rhi": 1.51, "fl": "", "sp": "K", "sc": 0.724, "k": 8, "k2": 11, "k3": 13, "rr": "8–13", "hz": 0.449}, {"n": "TRAPPIST-1 f", "esi": 0.677, "lo": 0.666, "hi": 0.688, "p": 1.0, "d": 40.5, "m": "T", "r": 1.045, "rlo": 1.033, "rhi": 1.058, "fl": "HZ model extrapolated", "sp": "M", "sc": 0.677, "k": 9, "k2": 13, "k3": 15, "rr": "9–15", "hz": 0.633}, {"n": "Kepler-62 f", "esi": 0.735, "lo": 0.636, "hi": 0.816, "p": 0.905, "d": 981.3, "m": "T", "r": 1.41, "rlo": 1.34, "rhi": 1.48, "fl": "insolation error missing; mass is an upper limit", "sp": "K", "sc": 0.665, "k": 10, "k2": 14, "k3": 14, "rr": "10–14", "hz": 0.589}, {"n": "Teegarden's Star c", "esi": 0.659, "lo": 0.628, "hi": 0.675, "p": 0.945, "d": 12.5, "m": "R", "r": 1.02, "rlo": 0.735, "rhi": 1.305, "fl": "radius from minimum mass", "sp": "M", "sc": 0.623, "k": 11, "k2": 15, "k3": 16, "rr": "11–16", "hz": 0.706}, {"n": "LP 890-9 c", "esi": 0.885, "lo": 0.869, "hi": 0.897, "p": 0.692, "d": 105.8, "m": "T", "r": 1.367, "rlo": 1.328, "rhi": 1.422, "fl": "mass is an upper limit", "sp": "M", "sc": 0.612, "k": 12, "k2": 2, "k3": 4, "rr": "2–12", "hz": 0.01}, {"n": "Kepler-442 b", "esi": 0.822, "lo": 0.556, "hi": 0.933, "p": 0.726, "d": 1193.6, "m": "T", "r": 1.34, "rlo": 1.16, "rhi": 1.45, "fl": "", "sp": "K", "sc": 0.597, "k": 13, "k2": 17, "k3": 9, "rr": "9–17", "hz": 0.309}, {"n": "TOI-715 b", "esi": 0.793, "lo": 0.696, "hi": 0.845, "p": 0.735, "d": 138.3, "m": "T", "r": 1.55, "rlo": 1.486, "rhi": 1.614, "fl": "", "sp": "M", "sc": 0.583, "k": 14, "k2": 12, "k3": 12, "rr": "12–14", "hz": 0.234}, {"n": "TRAPPIST-1 g", "esi": 0.575, "lo": 0.566, "hi": 0.585, "p": 0.999, "d": 40.5, "m": "T", "r": 1.129, "rlo": 1.116, "rhi": 1.144, "fl": "HZ model extrapolated", "sp": "M", "sc": 0.574, "k": 15, "k2": 16, "k3": 18, "rr": "15–18", "hz": 0.91}, {"n": "GJ 1002 c", "esi": 0.581, "lo": 0.552, "hi": 0.595, "p": 0.868, "d": 15.8, "m": "R", "r": 1.1, "rlo": 0.793, "rhi": 1.407, "fl": "radius from minimum mass", "sp": "M", "sc": 0.504, "k": 16, "k2": 18, "k3": 17, "rr": "16–18", "hz": 0.931}, {"n": "GJ 3378 b", "esi": 0.897, "lo": 0.806, "hi": 1.0, "p": 0.443, "d": 25.2, "m": "R", "r": 1.32, "rlo": 0.951, "rhi": 1.689, "fl": "radius from minimum mass", "sp": "M", "sc": 0.398, "k": 17, "k2": 5, "k3": 2, "rr": "2–17", "hz": 0.015}, {"n": "Kepler-1652 b", "esi": 0.821, "lo": 0.76, "hi": 0.877, "p": 0.392, "d": 821.9, "m": "T", "r": 1.6, "rlo": 1.42, "rhi": 1.78, "fl": "", "sp": "M", "sc": 0.321, "k": 18, "k2": 8, "k3": 10, "rr": "8–18", "hz": 0.109}];
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const R = (x,y,w,h,f,o={}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${o.rx??0}" ${o.s?`stroke="${o.s}" stroke-width="${o.sw??1}"`:""} ${o.op?`opacity="${o.op}"`:""} ${o.dash?`stroke-dasharray="${o.dash}"`:""}/>`;
+const T = (x,y,z,t,f,o={}) => `<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="${o.a??"start"}" font-weight="${o.w??400}" font-family="${o.ff??"Segoe UI, system-ui, sans-serif"}" ${o.ls?`letter-spacing="${o.ls}"`:""}>${esc(t)}</text>`;
+const L = (x1,y1,x2,y2,c,o={}) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${o.sw??1}" ${o.dash?`stroke-dasharray="${o.dash}"`:""} ${o.op?`opacity="${o.op}"`:""} ${o.cap?`stroke-linecap="${o.cap}"`:""}/>`;
+const mark = (x,y,r,m,c,o={}) => m==="T"
+  ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${o.hollow?o.bg:c}" stroke="${o.hollow?c:o.bg}" stroke-width="${o.hollow?3:2}"/>`
+  : `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${o.hollow?o.bg:c}" stroke="${o.hollow?c:o.bg}" stroke-width="${o.hollow?3:2}" transform="rotate(45 ${x} ${y})"/>`;
+const pct = v => Math.round(v*100) + "%";
+const sure = D.filter(d => d.p >= 0.9).length;
+const SERIF = "Georgia, 'Times New Roman', serif";
+
+/* ---------- A: Observatory ledger ---------- */
+(function(){
+  const BG="#0B1424", CARD="#15223A", INK="#F2F5FA", SUB="#B4BFD0", GRID="#2A3A57", BLUE="#3987E5", ORG="#D95926";
+  let s = R(0,0,1920,1080,BG);
+  s += R(0,0,252,1080,CARD) + L(252,0,252,1080,GRID);
+  s += T(28,58,24,"Second Earth",INK,{w:600}) + T(28,84,16,"Target selection panel",SUB);
+  ["Census","Shortlist","How sure are we?","Planet card"].forEach((n,i)=>{
+    const y=140+i*48, on=i===1;
+    if(on) s += R(16,y-28,220,40,"#22355A",{rx:6}) + R(16,y-28,4,40,BLUE);
+    s += T(36,y,17,n,on?INK:SUB,{w:on?600:400});
+  });
+  s += T(28,392,15,"Rank by",SUB);
+  [["Confidence-weighted","similarity × chance it qualifies"],["Cautious","low edge of the band"],["Central","catalogue value only"]].forEach((n,i)=>{
+    const y=430+i*66, on=i===0;
+    s += `<circle cx="38" cy="${y-6}" r="8" fill="none" stroke="${on?BLUE:SUB}" stroke-width="2"/>` + (on?`<circle cx="38" cy="${y-6}" r="4" fill="${BLUE}"/>`:"");
+    s += T(58,y,17,n[0],on?INK:SUB,{w:on?600:400}) + T(58,y+22,14,n[1],SUB);
+  });
+  s += T(28,664,15,"Show top",SUB) + L(28,694,224,694,GRID,{sw:4,cap:"round"}) + L(28,694,224,694,BLUE,{sw:4,cap:"round"}) + `<circle cx="224" cy="694" r="9" fill="${INK}"/>` + T(28,726,15,"5",SUB) + T(224,726,15,"18",INK,{a:"end",w:600});
+  s += T(28,1014,14,"NASA Exoplanet Archive",SUB) + T(28,1036,14,"frozen 15 Nov 2026 · 6,470 planets",SUB);
+  s += T(292,66,34,`${D.length} planets meet the Earth-like definition.`,INK,{w:600});
+  s += T(292,108,34,`${sure} are at least 90% likely to truly qualify.`,SUB,{w:400});
+  s += T(292,148,17,"Earth-like = rocky size (0.5–1.6 Earth radii), inside the star's conservative habitable zone, not disputed in the archive.",SUB);
+  const X={k:292,n:340,d:590,sc:700,p:870,fl:980,c0:1300,c1:1860}, Y0=212, RH=40;
+  const cx = v => X.c0 + (v-0.5)/0.5*(X.c1-X.c0);
+  s += R(276,172,1616,RH*18+56,CARD,{rx:8});
+  [["#",X.k],["Planet",X.n],["Light-years",X.d+70,"end"],["Score",X.sc],["Likely Earth-like",X.p],["Caveat",X.fl]].forEach(h=> s += T(h[1],200,14,h[0],SUB,{a:h[2]}));
+  s += T(X.c0,200,14,"Earth Similarity with its 1σ band",SUB) + T(X.c1,200,14,"1.0 = Earth",SUB,{a:"end"});
+  [0.5,0.6,0.7,0.8,0.9,1.0].forEach(v=> s += L(cx(v),Y0,cx(v),Y0+RH*18,GRID,{dash:v===1?"":"2 5"}));
+  D.forEach((d,i)=>{
+    const y=Y0+i*RH, c=d.m==="T"?BLUE:ORG, inf=/radius/.test(d.fl);
+    s += L(292,y,1876,y,GRID);
+    s += T(X.k,y+26,17,d.k,INK,{w:600}) + T(X.n,y+26,17,d.n,INK) + T(X.d+70,y+26,17,d.d.toFixed(1),SUB,{a:"end"});
+    s += R(X.sc,y+13,d.sc*90,14,"#4A5D80",{rx:2}) + T(X.sc+100,y+26,17,d.sc.toFixed(3),INK);
+    s += T(X.p,y+26,17,(d.p>=0.9?"✓ ":d.p>=0.5?"◐ ":"✗ ")+pct(d.p),d.p>=0.9?INK:SUB);
+    s += T(X.fl,y+26,15,inf?"radius inferred from mass":d.fl?d.fl.split(";")[0]:"",SUB);
+    s += L(cx(d.lo),y+20,cx(d.hi),y+20,c,{sw:4,cap:"round",op:.55,dash:inf?"2 8":""}) + mark(cx(d.esi),y+20,7,d.m,c,{bg:CARD,hollow:inf});
+  });
+  [0.5,0.6,0.7,0.8,0.9,1.0].forEach(v=> s += T(cx(v),Y0+RH*18+10,14,v.toFixed(1),SUB,{a:"middle"}));
+  const fy=968;
+  s += mark(300,fy,7,"T",BLUE,{bg:BG}) + T(316,fy+5,15,"Transit: radius measured",SUB) + mark(520,fy,6,"R",ORG,{bg:BG,hollow:true}) + T(538,fy+5,15,"Radial velocity: radius inferred, default ±28% band (dotted)",SUB);
+  s += T(292,1016,17,"The board faces a trade-off: the 7 radial-velocity candidates all lie within 31 light-years, but none has a measured radius.",INK);
+  s += T(292,1042,17,"The 11 transiting candidates have measured radii, but only 3 lie within 50 light-years.",SUB);
+  document.getElementById("A").innerHTML = s;
+})();
+
+/* ---------- B: Paper briefing ---------- */
+(function(){
+  const BG="#F7F5F0", INK="#1A1A19", SUB="#52514E", MUT="#898781", RULE="#D8D5CC", BLUE="#2A78D6", ORG="#EB6834";
+  let s = R(0,0,1920,1080,BG);
+  s += T(72,74,15,"Shortlist · briefing for the telescope board",SUB) + T(1440,74,15,"Census",SUB) + T(1520,74,15,"Shortlist",INK,{w:600}) + T(1612,74,15,"How sure are we?",SUB) + T(1848,74,15,"Planet card",SUB,{a:"end"}) + L(72,92,1848,92,INK,{sw:2});
+  ["Eighteen worlds","pass the test.","Ten of them","almost certainly."].forEach((t,i)=> s += T(72,176+i*62,54,t,i<2?INK:SUB,{ff:SERIF}));
+  s += T(72,446,15,"What we mean by Earth-like",SUB) + L(72,458,600,458,RULE);
+  [["1","Temperate","inside the star's conservative habitable zone"],["2","Rocky size","0.5 to 1.6 Earth radii"],["3","Real","not disputed in the archive"]].forEach((r,i)=>{
+    const y=496+i*58;
+    s += T(72,y,30,r[0],MUT,{ff:SERIF}) + T(112,y-6,19,r[1],INK,{w:600}) + T(112,y+18,16,r[2],SUB) + L(72,y+34,600,y+34,RULE);
+  });
+  [["6,470","planets in the archive"],["18","meet all three rules"],[String(sure),"at least 90% likely"],["4.2 ly","to the nearest, rank 4"]].forEach((k,i)=>{
+    const x=72+(i%2)*270, y=730+Math.floor(i/2)*96;
+    s += T(x,y,40,k[0],INK,{ff:SERIF}) + T(x,y+26,16,k[1],SUB);
+  });
+  s += T(72,946,16,"Ranked by Earth Similarity × the chance the planet truly",SUB) + T(72,970,16,"qualifies, worked out from each planet's own error bars.",SUB);
+  s += T(72,1014,16,"Where an error bar is missing we assume a wide one (±28% radius,",SUB) + T(72,1038,16,"±29% sunlight), never zero. Those bands are dotted.",SUB);
+  const X0=1010, X1=1760, Y0=176, RH=45, cx=v=>X0+(v-0.5)/0.5*(X1-X0);
+  s += T(700,128,22,"Most to least suitable",INK,{ff:SERIF}) + T(X1,128,15,"Earth Similarity, 1 = Earth. Bar = 1σ band.",SUB,{a:"end"});
+  [0.5,0.6,0.7,0.8,0.9,1.0].forEach(v=> s += L(cx(v),Y0-8,cx(v),Y0+RH*18,RULE) + T(cx(v),Y0+RH*18+24,15,v.toFixed(1),SUB,{a:"middle"}));
+  D.forEach((d,i)=>{
+    const y=Y0+i*RH+RH/2, c=d.m==="T"?BLUE:ORG, inf=/radius/.test(d.fl), top=d.p>=0.9;
+    s += T(736,y+8,i<3?30:22,d.k,i<3?INK:MUT,{ff:SERIF,a:"end"});
+    s += T(756,y+1,18,d.n,INK,{w:top?600:400}) + T(756,y+20,14,`${d.d.toFixed(1)} ly · ${pct(d.p)} likely${inf?" · radius inferred":""}`,SUB);
+    s += L(cx(d.lo),y,cx(d.hi),y,c,{sw:5,cap:"round",op:.45,dash:inf?"1 9":""}) + mark(cx(d.esi),y,8,d.m,c,{bg:BG,hollow:inf});
+    s += T(1848,y+6,16,d.sc.toFixed(3),top?INK:MUT,{a:"end"});
+  });
+  s += T(1848,Y0-14,14,"Score",SUB,{a:"end"});
+  s += mark(1016,1052,7,"T",BLUE,{bg:BG}) + T(1032,1057,15,"Transit, radius measured",SUB) + mark(1250,1052,6,"R",ORG,{bg:BG,hollow:true}) + T(1268,1057,15,"Radial velocity, radius inferred",SUB);
+  document.getElementById("B").innerHTML = s;
+})();
+
+/* ---------- C: Field map ---------- */
+(function(){
+  const BG="#0B1424", CARD="#15223A", INK="#F2F5FA", SUB="#B4BFD0", GRID="#2A3A57", BLUE="#3987E5", ORG="#D95926";
+  let s = R(0,0,1920,1080,BG);
+  s += T(48,62,30,"Where the 18 candidates sit inside the Earth-like box",INK,{w:600});
+  s += T(48,94,17,"Numbers are ranks. Bigger marks are closer to us. Vertical bars show the 1σ range of each radius.",SUB);
+  ["1 Census","2 Shortlist","3 How sure","4 Planet card"].forEach((n,i)=>{ const x=1392+i*124, on=i===1; s += R(x,34,116,36,on?BLUE:CARD,{rx:18}) + T(x+58,58,15,n,on?"#fff":SUB,{a:"middle"}); });
+  const PX0=130, PX1=1200, PY0=150, PY1=960, X=v=>PX0+v*(PX1-PX0), Y=v=>PY1-(Math.log(v)-Math.log(0.85))/(Math.log(1.72)-Math.log(0.85))*(PY1-PY0);
+  s += R(48,120,1196,912,CARD,{rx:8});
+  s += R(X(0),Y(1.6),X(1)-X(0),PY1-Y(1.6),"#1B2C4B") + L(X(0),Y(1.6),X(1),Y(1.6),SUB,{dash:"6 6"}) + L(X(0),Y(1.6),X(0),PY1,SUB,{dash:"6 6"}) + L(X(1),Y(1.6),X(1),PY1,SUB,{dash:"6 6"});
+  [0,0.25,0.5,0.75,1].forEach(v=> s += L(X(v),Y(1.6),X(v),PY1,GRID,{dash:"2 6"}) + T(X(v),PY1+28,15,v.toFixed(2),SUB,{a:"middle"}));
+  [0.9,1,1.1,1.2,1.3,1.4,1.5,1.6].forEach(v=> s += L(PX0,Y(v),PX1,Y(v),GRID,{dash:"2 6"}) + T(PX0-14,Y(v)+5,15,v.toFixed(2),SUB,{a:"end"}));
+  s += T(X(0)+10,Y(1.6)-12,15,"hot edge",SUB) + T(X(1)-10,Y(1.6)-12,15,"cold edge",SUB,{a:"end"}) + T(X(0.5),Y(1.6)-12,15,"rocky-size limit, 1.6 Earth radii",SUB,{a:"middle"}) + T(X(0.5),PY1-12,15,"the box continues down to 0.5 Earth radii; no candidate is smaller than 0.92",SUB,{a:"middle"});
+  s += T(X(0.5),PY1+58,16,"Position in the star's habitable zone",SUB,{a:"middle"}) + `<text x="78" y="${(PY0+PY1)/2}" font-size="16" fill="${SUB}" text-anchor="middle" transform="rotate(-90 78 ${(PY0+PY1)/2})" font-family="Segoe UI, sans-serif">Radius (Earth radii)</text>`;
+  s += L(PX0,Y(1),PX1,Y(1),SUB,{op:.5}) + `<path d="M ${X(0.09)} ${Y(1)-13} l 4 9 10 1 -8 7 3 10 -9 -6 -9 6 3 -10 -8 -7 10 -1 z" fill="${INK}"/>` + T(X(0.09)+20,Y(1)+26,16,"Earth",INK);
+  const off={"Kepler-1649 c":[-22,0,"end"],"GJ 1002 b":[-22,-4,"end"],"Proxima Cen b":[22,16],"Wolf 1069 b":[22,-6],"TRAPPIST-1 e":[22,4],"GJ 3378 b":[22,12],"LP 890-9 c":[22,-10],"Kepler-1652 b":[22,-12],"TOI-700 d":[22,-8],"TRAPPIST-1 g":[-22,-10,"end"],"GJ 1002 c":[-22,16,"end"],"Teegarden's Star c":[22,16],"TRAPPIST-1 f":[-22,0,"end"]};
+  D.forEach(d=>{
+    const c=d.m==="T"?BLUE:ORG, x=X(d.hz), y=Y(d.r), r=9+7*Math.min(1,4/Math.sqrt(d.d)), inf=/radius/.test(d.fl), o=off[d.n]||[22,0];
+    s += L(x,Y(Math.max(d.rlo,0.85)),x,Y(Math.min(d.rhi,1.72)),c,{sw:inf?2:3,op:inf?.3:.55,dash:inf?"2 6":""}) + mark(x,y,r,d.m,c,{bg:"#1B2C4B"});
+    s += T(x,y+4.5,12.5,d.k,"#fff",{a:"middle",w:600});
+    s += T(x+o[0],y+5+o[1],15,d.n,d.k<=10?INK:SUB,{a:o[2]});
+  });
+  s += R(1268,120,604,912,CARD,{rx:8});
+  s += T(1292,160,20,"Ranked shortlist",INK,{w:600}) + T(1292,186,15,"similarity × chance it truly qualifies",SUB);
+  s += T(1700,214,14,"Score",SUB,{a:"end"}) + T(1846,214,14,"Likely Earth-like",SUB,{a:"end"});
+  D.forEach((d,i)=>{
+    const y=228+i*37, c=d.m==="T"?BLUE:ORG;
+    s += L(1292,y,1848,y,GRID) + mark(1306,y+19,6,d.m,c,{bg:CARD}) + T(1340,y+25,16,d.k,INK,{a:"end",w:600}) + T(1352,y+25,16,d.n,INK);
+    s += R(1560,y+12,d.sc*90,12,"#4A5D80",{rx:2}) + T(1700,y+25,16,d.sc.toFixed(3),INK,{a:"end"}) + T(1846,y+25,16,pct(d.p),d.p>=0.9?INK:SUB,{a:"end"});
+  });
+  s += T(1292,926,16,"Nearest candidate: Proxima Cen b, 4.2 light-years, rank 4.",INK) + T(1292,950,16,"Its radius is inferred from a minimum mass.",SUB);
+  s += mark(1300,988,7,"T",BLUE,{bg:CARD}) + T(1316,993,15,"Transit",SUB) + mark(1410,988,6,"R",ORG,{bg:CARD}) + T(1426,993,15,"Radial velocity",SUB) + T(1570,993,15,"dotted bar = assumed error",SUB);
+  document.getElementById("C").innerHTML = s;
+})();
+</script></body></html>

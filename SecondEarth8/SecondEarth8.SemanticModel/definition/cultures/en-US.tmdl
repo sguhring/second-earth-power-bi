@@ -1,0 +1,924 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "factplanet.planets": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Planets"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "planets": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.host_stars": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Host Stars"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "host stars": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.multiplanet_systems": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Multi-planet Systems"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stars with several planets": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.planets_within_100_ly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Planets Within 100 ly"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "planets within 100 light-years": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.nearest_distance_ly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Nearest Distance (ly)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "to the nearest planet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.method_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Method Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of planets": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.planets_cumulative": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Planets Cumulative"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planets known by then": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.world_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "World Period"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Orbital period, days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.world_radius": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "World Radius"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Earth radii": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.planetname": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "PlanetName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.shortlist_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Shortlist Rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "#": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.esi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "ESI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Earth Similarity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.esi_band_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "ESI Band Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "1σ band": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.p_earthlike": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "P Earth-like"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Likely Earth-like": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.flags_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Flags Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Caveats": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.distance_ly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Distance (ly)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Light-years": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.found_by": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Found By"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Found by": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.suitability_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Suitability Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.likely_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Likely Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Likely Earth-like": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.rank_range_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Rank Range Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank range": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.caveat_short": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Caveat Short"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Caveat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.box_x": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Box X"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Position in the zone": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.box_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Box Y"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Earth radii": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.relative_error": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Relative Error"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Relative error": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.quality_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Quality Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of planets": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.quality_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Quality Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planets": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.p_rule": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "P Rule"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Chance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.ratio_to_earth": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Ratio to Earth"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Times Earth": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.sys_radius": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Sys Radius"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Earth radii": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.sys_sunlight": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Sys Sunlight"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sunlight, × Earth": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.sys_zone": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Sys Zone"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Zone": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.sys_size": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Sys Size"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Size": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.card_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Card Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.card_unit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Card Unit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.card_known": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Card Known"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Error bars or source": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.sys_position": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Sys Position"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Position in the zone": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.sys_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Sys Y"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "world.world_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "World",
+			          "ConceptualProperty": "World Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "system.sys_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "System",
+			          "ConceptualProperty": "Sys Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "system.sys_letter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "System",
+			          "ConceptualProperty": "Sys Letter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Planet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "earth_compare.metric": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Earth Compare",
+			          "ConceptualProperty": "Metric"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "factplanet.info_rank_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Info Rank Text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "factplanet.info_likely_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Info Likely Text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "factplanet.info_radius_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Info Radius Text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "factplanet.info_sunlight_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Info Sunlight Text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "factplanet.info_distance_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Info Distance Text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "factplanet.info_method_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FactPlanet",
+			          "ConceptualProperty": "Info Method Text"
+			        }
+			      },
+			      "State": "Generated"
+			    }
+			  }
+			}
+		contentType: json
+

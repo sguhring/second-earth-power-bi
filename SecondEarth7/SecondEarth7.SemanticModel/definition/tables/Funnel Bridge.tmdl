@@ -1,0 +1,52 @@
+table 'Funnel Bridge'
+	lineageTag: cead3cfd-8ea1-4039-a6f1-e13b81fd43d2
+
+	column 'Bridge Planet'
+		formatString: 0
+		lineageTag: 3fa8f4d8-5264-44f2-be48-9177f544eba6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bridge Planet]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bridge Step'
+		formatString: 0
+		lineageTag: 4d176f3a-971c-4e10-9a4d-a1e9b1e006ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bridge Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Funnel Bridge' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS (
+				    FILTER (
+				        CROSSJOIN (
+				            SELECTCOLUMNS (
+				                FactPlanet,
+				                "PK", FactPlanet[PlanetKey],
+				                "R", FactPlanet[RadiusEarth],
+				                "I", FactPlanet[Insolation],
+				                "H", RELATED ( DimStar[HZInnerFlux] ),
+				                "Z", FactPlanet[HZStatus],
+				                "S", FactPlanet[SizeClass],
+				                "D", FactPlanet[IsControversial]
+				            ),
+				            SELECTCOLUMNS ( GENERATESERIES ( 1, 5 ), "N", [Value] )
+				        ),
+				        [N] = 1
+				            || (
+				                NOT ISBLANK ( [R] ) && NOT ISBLANK ( [I] ) && NOT ISBLANK ( [H] )
+				                    && ( [N] = 2 || ( [Z] = "In zone" && ( [N] = 3 || ( [S] = "Rocky" && ( [N] = 4 || [D] = FALSE () ) ) ) ) )
+				            )
+				    ),
+				    "Bridge Planet", [PK],
+				    "Bridge Step", [N]
+				)
+
+	annotation PBI_Id = c3fd6ae9cf004a2f95143bf1389f7912
+

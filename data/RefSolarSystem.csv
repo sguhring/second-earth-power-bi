@@ -1,0 +1,9 @@
+PlanetName,OrbitalPeriodDays,OrbitDistanceAU,RadiusEarth,MassEarth,Eccentricity,EquilibriumTempK,Insolation,StarName,StarTempK,HZInnerFlux,HZOuterFlux,HZStatus,HZPosition,HZCertainty,SizeBasis,SizeClass,RockyCertainty,IsBaselineCandidate,CandidateConfidence,EarthSimilarity
+Mars,686.98,1.524,0.532,0.107,0.094,210,0.4306,Sun,5772,1.107,0.356,In zone,0.8323027681211641,Entirely in zone,Radius,Rocky,Entirely rocky size,True,High,0.645
+Earth,365.26,1.0,1.0,1.0,0.017,254,1.0,Sun,5772,1.107,0.356,In zone,0.08960388446436492,Entirely in zone,Radius,Rocky,Entirely rocky size,True,High,1.0
+Neptune,60182.0,30.07,3.88,17.1,0.01,47,0.0011,Sun,5772,1.107,0.356,Too cold,6.094518820713514,Outside zone,Radius,Neptune-like,Not rocky size,False,,0.18
+Uranus,30688.5,19.19,4.01,14.5,0.046,58,0.0027,Sun,5772,1.107,0.356,Too cold,5.3030169727833805,Outside zone,Radius,Neptune-like,Not rocky size,False,,0.178
+Jupiter,4332.59,5.203,11.21,317.8,0.049,110,0.0369,Sun,5772,1.107,0.356,Too cold,2.9980279710055227,Outside zone,Radius,Gas giant,Not rocky size,False,,0.116
+Mercury,87.97,0.387,0.383,0.0553,0.206,440,6.6769,Sun,5772,1.107,0.356,Too hot,-1.583988261132082,Outside zone,Radius,Too small,Not rocky size,False,,0.389
+Saturn,10759.22,9.537,9.45,95.2,0.057,81,0.011,Sun,5772,1.107,0.356,Too cold,4.0648763919512865,Outside zone,Radius,Gas giant,Not rocky size,False,,0.103
+Venus,224.7,0.723,0.949,0.815,0.007,184,1.913,Sun,5772,1.107,0.356,Too hot,-0.4821767715205136,Outside zone,Radius,Rocky,Entirely rocky size,False,,0.778

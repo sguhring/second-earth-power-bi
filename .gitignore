@@ -1,0 +1,4 @@
+*_backup_*.pbix
+SecondEarth-v8_14_35.pbix
+submission/_old_*/**/*.pbix
+SQLDUMPER_ERRORLOG.log

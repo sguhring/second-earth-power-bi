@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\shoxx\Downloads\DatavizWC_Round2\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ddfe4f33-fff8-4592-bcee-41767e34cd49
+
+	annotation PBI_ResultType = Text
+

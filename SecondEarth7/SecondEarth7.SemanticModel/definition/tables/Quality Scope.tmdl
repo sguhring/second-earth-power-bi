@@ -1,0 +1,26 @@
+table 'Quality Scope'
+	lineageTag: 3bbd9cad-f0df-4a75-be8d-ea10844f0c3f
+
+	column Scope
+		lineageTag: ba587a13-b9a1-4219-8427-0aeedc6c7b82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Scope]
+		sortByColumn: ScopeOrder
+
+	column ScopeOrder
+		lineageTag: d97b81b8-d514-4008-9b32-783aa3872dfa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ScopeOrder]
+
+	partition 'Quality Scope' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Scope", STRING, "ScopeOrder", INTEGER,
+				    {
+				        { "All planets", 1 }, { "Rocky size", 2 }, { "In habitable zone", 3 }, { "Earth-like shortlist", 4 }
+				    }
+				)
+

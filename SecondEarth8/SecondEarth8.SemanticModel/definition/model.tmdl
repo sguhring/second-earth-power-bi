@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FactPlanet","DimStar","DimDiscovery","DimYear","RefSolarSystem","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FactPlanet
+ref table DimStar
+ref table DimDiscovery
+ref table DimYear
+ref table RefSolarSystem
+ref table 'Rank Lens'
+ref table 'Shortlist Size'
+ref table 'Funnel Step'
+ref table 'Quality Field'
+ref table 'Quality State'
+ref table 'Quality Scope'
+ref table 'Error Stat'
+ref table 'Earth Compare'
+ref table World
+ref table System
+ref table 'Certainty Rule'
+ref table 'Funnel Bridge'
+
+ref cultureInfo en-US
+

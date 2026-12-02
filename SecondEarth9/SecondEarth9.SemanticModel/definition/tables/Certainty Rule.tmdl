@@ -1,0 +1,24 @@
+table 'Certainty Rule'
+	lineageTag: f6c1f7cd-6003-400d-aa8a-3247c2d9b568
+
+	column Rule
+		lineageTag: 44813eec-d3c4-4f34-a254-e7eae9976549
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rule]
+		sortByColumn: RuleOrder
+
+	column RuleOrder
+		lineageTag: 0c74f0bf-b039-4c7c-a4a4-1c96c9a34aa1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RuleOrder]
+
+	partition 'Certainty Rule' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Rule", STRING, "RuleOrder", INTEGER,
+				    { { "Rocky size", 1 }, { "In habitable zone", 2 }, { "Both: Earth-like", 3 } }
+				)
+
